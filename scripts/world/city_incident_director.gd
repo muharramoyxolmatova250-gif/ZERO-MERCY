@@ -118,6 +118,7 @@ func _dispatch_response(request: Dictionary) -> void:
 		return
 	var severity := float(request.get("severity", 0.5))
 	var confidence := float(request.get("confidence", 0.0))
+	var origin: Vector3 = request.get("origin", Vector3.ZERO)
 	# Weak evidence still creates a review response; severe incidents attract more units.
 	var count := 1
 	if severity >= 0.7 and confidence >= 0.35:
@@ -130,15 +131,18 @@ func _dispatch_response(request: Dictionary) -> void:
 		unit.name = "CityResponse_" + str(total_responses_dispatched + 1)
 		unit.set_script(RESPONSE_UNIT_SCRIPT)
 		var angle := TAU * float(i) / float(maxi(1, count)) + randf_range(-0.25, 0.25)
-		unit.position = Vector3(cos(angle), 0.0, sin(angle)) * randf_range(28.0, 42.0) + Vector3(request.origin)
-		unit.set("case_id", str(request.case_id))
-		unit.set("incident_kind", str(request.kind))
-		unit.set("target_position", request.origin)
+		unit.position = origin + Vector3(cos(angle), 0.0, sin(angle)) * randf_range(28.0, 42.0)
+		unit.set("case_id", str(request.get("case_id", "")))
+		unit.set("incident_kind", str(request.get("kind", "unknown")))
+		unit.set("target_position", origin)
 		unit.set("response_speed", 4.0 + severity * 1.4)
-		get_tree().current_scene.add_child(unit)
+		var scene := get_tree().current_scene
+		if scene == null:
+			return
+		scene.add_child(unit)
 		_active_units.append(unit)
 		total_responses_dispatched += 1
-	response_dispatched.emit(str(request.case_id), count)
+	response_dispatched.emit(str(request.get("case_id", "")), count)
 
 func _prune_units() -> void:
 	for i in range(_active_units.size() - 1, -1, -1):
