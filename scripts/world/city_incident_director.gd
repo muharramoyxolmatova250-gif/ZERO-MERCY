@@ -22,6 +22,8 @@ var _case_history: Array[Dictionary] = []
 var _case_sequence := 0
 var _player_reputation_by_city: Dictionary = {}
 var _recognized_citizen_memory: Dictionary = {}
+var _pending_witness_decisions: Dictionary = {}
+var _witness_decision_totals := {"reported": 0, "silent": 0, "concealed": 0, "false_report": 0}
 var total_incidents := 0
 var total_witnesses := 0
 var total_rumor_recipients := 0
@@ -100,6 +102,8 @@ func report_incident(origin: Vector3, kind: String, instigator: Node = null, sev
 		if witnesses >= max_direct_witnesses:
 			break
 	var confidence_score := clampf(evidence_strength / 3.0, 0.0, 1.0)
+	var witness_decisions: Dictionary = _pending_witness_decisions.get(case_id, {"reported": [], "silent": [], "concealed": [], "false_report": []})
+	_pending_witness_decisions.erase(case_id)
 	var case_record := {
 		"case_id": case_id,
 		"kind": kind,
@@ -108,6 +112,8 @@ func report_incident(origin: Vector3, kind: String, instigator: Node = null, sev
 		"witness_count": witnesses,
 		"witness_ids": direct_witness_ids,
 		"recognized_player_witnesses": recognized_ids,
+		"witness_decisions": witness_decisions,
+		"reported_by_witnesses": (witness_decisions.get("reported", []) as Array).size(),
 		"evidence_confidence": confidence_score,
 		"status": "reported" if witnesses > 0 else "unverified",
 		"created_at_seconds": now
@@ -230,6 +236,7 @@ func _save_intelligence() -> void:
 		"case_sequence": _case_sequence,
 		"player_reputation_by_city": _player_reputation_by_city,
 		"recognized_citizen_memory": _recognized_citizen_memory,
+		"witness_decision_totals": _witness_decision_totals,
 		"case_history": saved_cases
 	}
 	var file := FileAccess.open(INTELLIGENCE_SAVE_PATH, FileAccess.WRITE)
@@ -251,6 +258,10 @@ func _load_intelligence() -> void:
 	var reputation: Variant = parsed.get("player_reputation_by_city", {})
 	if typeof(reputation) == TYPE_DICTIONARY:
 		_player_reputation_by_city = reputation
+	var decision_totals: Variant = parsed.get("witness_decision_totals", {})
+	if typeof(decision_totals) == TYPE_DICTIONARY:
+		for key in _witness_decision_totals.keys():
+			_witness_decision_totals[key] = int(decision_totals.get(key, 0))
 	var identity_memory: Variant = parsed.get("recognized_citizen_memory", {})
 	if typeof(identity_memory) == TYPE_DICTIONARY:
 		_recognized_citizen_memory = identity_memory
@@ -267,6 +278,19 @@ func _load_intelligence() -> void:
 		_case_history.append(record)
 		if _case_history.size() >= 80:
 			break
+
+func record_witness_decision(case_id: String, citizen_id: String, decision: String, confidence: float = 0.5) -> void:
+	if case_id.is_empty() or citizen_id.is_empty():
+		return
+	if not _pending_witness_decisions.has(case_id):
+		_pending_witness_decisions[case_id] = {"reported": [], "silent": [], "concealed": [], "false_report": []}
+	var normalized := decision if decision in ["reported", "silent", "concealed", "false_report"] else "silent"
+	var decisions: Dictionary = _pending_witness_decisions[case_id]
+	var entries: Array = decisions.get(normalized, [])
+	entries.append({"citizen_id": citizen_id, "confidence": clampf(confidence, 0.0, 1.0)})
+	decisions[normalized] = entries
+	_pending_witness_decisions[case_id] = decisions
+	_witness_decision_totals[normalized] = int(_witness_decision_totals.get(normalized, 0)) + 1
 
 func get_recognition_for_citizen(citizen_id: String) -> Dictionary:
 	var memory: Variant = _recognized_citizen_memory.get(citizen_id, {})
@@ -305,5 +329,6 @@ func get_incident_snapshot() -> Dictionary:
 		"active_response_units": _active_units.size(),
 		"recognized_player_witnesses_total": _count_recognized_witnesses(),
 		"player_reputation_by_city": _player_reputation_by_city.duplicate(true),
+		"witness_decision_totals": _witness_decision_totals.duplicate(true),
 		"pending_dispatches": _dispatch_queue.size()
 	}
