@@ -9,6 +9,7 @@ const REGION_SCENE := preload("res://scenes/world/osm_region.tscn")
 const STREAMER_SCRIPT := preload("res://scripts/world/region_streamer.gd")
 const LIFE_SIM_SCRIPT := preload("res://scripts/world/world_life_sim.gd")
 const PHONE_UI_SCRIPT := preload("res://scripts/ui/phone_ui.gd")
+const INVENTORY_UI_SCRIPT := preload("res://scripts/ui/inventory_ui.gd")
 const MISSION_DIRECTOR_SCRIPT := preload("res://scripts/story/mission_objective_director.gd")
 const DIALOGUE_UI_SCRIPT := preload("res://scripts/ui/dialogue_ui.gd")
 const GRAPHICS_PROFILE_SCRIPT := preload("res://scripts/rendering/graphics_profile_manager.gd")
@@ -278,3 +279,10 @@ func _notification(what: int) -> void:
  if what == NOTIFICATION_WM_CLOSE_REQUEST or what == NOTIFICATION_PREDELETE:
   if is_instance_valid(_player):
    SaveManager.save_player_state(_player)
+
+
+func _start_inventory_ui() -> void:
+	var inventory_ui := CanvasLayer.new()
+	inventory_ui.name = "InventoryUI"
+	inventory_ui.set_script(INVENTORY_UI_SCRIPT)
+	add_child(inventory_ui)
