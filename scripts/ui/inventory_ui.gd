@@ -18,9 +18,7 @@ func _ready() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo:
 		if event.keycode == KEY_I:
-			_open = not _open
-			visible = _open
-			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE if _open else Input.MOUSE_MODE_CAPTURED
+			_set_open(not _open)
 			if _open:
 				_refresh(InventoryManager.get_snapshot())
 			get_viewport().set_input_as_handled()
@@ -90,6 +88,8 @@ func _set_open(value: bool) -> void:
 	_open = value
 	visible = value
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE if value else Input.MOUSE_MODE_CAPTURED
+	if is_instance_valid(_player):
+		_player.set_physics_process(not value)
 
 func _refresh(_items: Array) -> void:
 	if _grid == null:
