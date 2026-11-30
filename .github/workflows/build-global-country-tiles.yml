@@ -30,7 +30,7 @@ on:
       tile_degrees:
         description: Global grid tile width in degrees
         required: true
-        default: "0.25"
+        default: "0.1"
         type: string
   schedule:
     - cron: "*/5 * * * *"
@@ -126,7 +126,7 @@ jobs:
         env:
           REGION_ID: ${{ steps.select.outputs.region_id }}
           SAFE_REGION: ${{ steps.select.outputs.safe_region }}
-          TILE_DEGREES: ${{ inputs.tile_degrees || '0.25' }}
+          TILE_DEGREES: ${{ inputs.tile_degrees || '0.1' }}
         run: |
           python tools/geodata/build_osm_urban_tile_bboxes.py "data/osm/pbf/$SAFE_REGION.osm.pbf" \
             --queue data/world/global_country_queue.json --region-id "$REGION_ID" \
