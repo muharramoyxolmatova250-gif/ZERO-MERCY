@@ -198,18 +198,18 @@ func record_event(citizen_id: String, event_name: String) -> void:
 
 
 func record_relationship(citizen_id: String, other_id: String, affinity: float, trust: float) -> void:
-	if not resident_profiles.has(citizen_id) or other_id.is_empty():
-		return
-	var profile: Dictionary = resident_profiles[citizen_id]
-	var relationships: Dictionary = profile.get("relationships", {})
-	relationships[other_id] = {
-		"affinity": clampf(affinity, -1.0, 1.0),
-		"trust": clampf(trust, 0.0, 1.0),
-		"last_interaction_day": simulation_day
-	}
-	profile["relationships"] = relationships
-	resident_profiles[citizen_id] = profile
-	_dirty = true
+    if not resident_profiles.has(citizen_id) or other_id.is_empty():
+        return
+    var profile: Dictionary = resident_profiles[citizen_id]
+    var relationships: Dictionary = profile.get("relationships", {})
+    relationships[other_id] = {
+        "affinity": clampf(affinity, -1.0, 1.0),
+        "trust": clampf(trust, 0.0, 1.0),
+        "last_interaction_day": simulation_day
+    }
+    profile["relationships"] = relationships
+    resident_profiles[citizen_id] = profile
+    _dirty = true
 
 func advance_month() -> void:
     simulation_day += 30
