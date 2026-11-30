@@ -38,6 +38,7 @@ var _decision_timer := 0.0
 var _social_scan_timer := 0.0
 var _social_memory_decay_timer := 0.0
 var _economic_autonomy_timer := 0.0
+var _needs_sync_timer := 0.0
 var _social_target: Node3D
 var _stress := 0.15
 var _crime_flee_timer := 0.0
@@ -197,6 +198,10 @@ func _physics_process(delta: float) -> void:
 	if _social_memory_decay_timer >= 10.0:
 		_social_memory_decay_timer = 0.0
 		_cognition.decay_social_memories(int(life_profile.get("simulation_day", 0)))
+	_needs_sync_timer += delta
+	if _needs_sync_timer >= 15.0:
+		_needs_sync_timer = 0.0
+		_sync_live_needs_to_world()
 	_economic_autonomy_timer += delta
 	if _economic_autonomy_timer >= 45.0:
 		_economic_autonomy_timer = 0.0
@@ -342,6 +347,19 @@ func _initialize_personality() -> void:
 	_independent_mind.initialize(citizen_id, _personality_traits)
 	_independent_mind.form_belief("self", "I am " + str(life_profile.get("name", citizen_id)), 0.95, "identity_profile")
 
+
+
+func _sync_live_needs_to_world() -> void:
+    var life_sim := get_tree().get_first_node_in_group("world_life_sim")
+    if life_sim == null or not life_sim.has_method("update_resident_needs"):
+        return
+    life_sim.call("update_resident_needs", citizen_id, {
+        "hunger":_hunger,
+        "energy":_energy,
+        "social_need":_social_need,
+        "stress":_stress,
+        "curiosity":_curiosity
+    })
 
 
 func _process_autonomous_economic_life() -> void:
