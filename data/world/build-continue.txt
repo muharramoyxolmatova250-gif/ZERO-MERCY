@@ -1,1 +1,1 @@
-france 0 8
+germany 0 8
