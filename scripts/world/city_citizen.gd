@@ -37,6 +37,7 @@ var _curiosity := 0.5
 var _decision_timer := 0.0
 var _social_scan_timer := 0.0
 var _social_memory_decay_timer := 0.0
+var _economic_autonomy_timer := 0.0
 var _social_target: Node3D
 var _stress := 0.15
 var _crime_flee_timer := 0.0
@@ -196,6 +197,10 @@ func _physics_process(delta: float) -> void:
 	if _social_memory_decay_timer >= 10.0:
 		_social_memory_decay_timer = 0.0
 		_cognition.decay_social_memories(int(life_profile.get("simulation_day", 0)))
+	_economic_autonomy_timer += delta
+	if _economic_autonomy_timer >= 45.0:
+		_economic_autonomy_timer = 0.0
+		_process_autonomous_economic_life()
 	_age_refresh_timer += delta
 	if _age_refresh_timer >= 10.0:
 		_age_refresh_timer = 0.0
@@ -337,6 +342,29 @@ func _initialize_personality() -> void:
 	_independent_mind.initialize(citizen_id, _personality_traits)
 	_independent_mind.form_belief("self", "I am " + str(life_profile.get("name", citizen_id)), 0.95, "identity_profile")
 
+
+
+func _process_autonomous_economic_life() -> void:
+	var life_sim := get_tree().get_first_node_in_group("world_life_sim")
+	if life_sim == null:
+		return
+	if life_sim.has_method("process_resident_autonomy_economy"):
+		life_sim.call("process_resident_autonomy_economy", citizen_id, _personality_traits)
+	if not life_sim.has_method("process_autonomous_career_choice") or not life_sim.has_method("get_resident_career_snapshot"):
+		return
+	var career: Dictionary = life_sim.call("get_resident_career_snapshot", citizen_id)
+	var employment: Dictionary = life_sim.call("get_resident_employment_snapshot", citizen_id) if life_sim.has_method("get_resident_employment_snapshot") else {}
+	var financial_pressure := float(life_sim.call("get_resident_financial_pressure", citizen_id)) if life_sim.has_method("get_resident_financial_pressure") else 0.0
+	var dissatisfaction := 1.0 - float(career.get("satisfaction", 0.5))
+	var context := {"dissatisfaction":dissatisfaction,"financial_pressure":financial_pressure,"experience":float(career.get("career_progress", 0.0))}
+	var eligible_for_search := not bool(employment.get("employed", false)) or _self_direction.wants_new_job(context)
+	if not eligible_for_search or str(career.get("job_search_status", "")) == "application_pending":
+		return
+	var preference: Dictionary = _self_direction.career_preference(context)
+	var result: Dictionary = life_sim.call("process_autonomous_career_choice", citizen_id, preference)
+	if bool(result.get("changed", false)):
+		_cognition.remember_episode("career_decision", "Considered a new career path: " + str(result.get("choice", "career")), 0.55, global_position, str(result.get("choice", "")))
+		remember_event("career_decision:" + str(result.get("choice", "career")))
 
 func _update_needs() -> void:
 	_energy = clampf(_energy - 0.002, 0.0, 1.0)
