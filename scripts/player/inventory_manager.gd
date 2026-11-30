@@ -24,6 +24,16 @@ func add_item(item_id: String, display_name: String, quantity: int = 1, max_stac
 		return false
 	var remaining := quantity
 	var stack_limit := maxi(1, max_stack)
+	# Capacity check is atomic: never partially add an item while leaving its
+	# physical world pickup untouched (that would duplicate the partial amount).
+	var available := 0
+	for slot in items:
+		if str(slot.get("id", "")) == item_id:
+			available += maxi(0, int(slot.get("max_stack", stack_limit)) - int(slot.get("quantity", 0)))
+		elif slot.is_empty():
+			available += stack_limit
+	if available < quantity:
+		return false
 	for i in range(items.size()):
 		var slot: Dictionary = items[i]
 		if str(slot.get("id", "")) == item_id and int(slot.get("quantity", 0)) < int(slot.get("max_stack", stack_limit)):
