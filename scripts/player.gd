@@ -345,6 +345,9 @@ func _fire_weapon() -> void:
 		return
 	shot_cooldown = shot_interval
 	_trigger_muzzle_flash()
+	var incident_director := get_tree().get_first_node_in_group("city_incident_director")
+	if incident_director != null:
+		incident_director.call("report_incident", global_position, "gunshot", self, 0.72)
 	ammo_in_magazine -= 1
 	ammo_changed.emit(ammo_in_magazine, reserve_ammo)
 	var origin := camera.global_position
