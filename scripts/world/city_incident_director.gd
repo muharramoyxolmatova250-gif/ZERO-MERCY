@@ -46,6 +46,7 @@ func report_incident(origin: Vector3, kind: String, instigator: Node = null, sev
 	var visited: Dictionary = {}
 	var evidence_strength := 0.0
 	var direct_witness_ids: Array[String] = []
+	var recognized_ids: Array[String] = []
 	for citizen in get_tree().get_nodes_in_group("city_citizen"):
 		if not is_instance_valid(citizen) or not citizen.has_method("receive_world_event"):
 			continue
@@ -71,6 +72,13 @@ func report_incident(origin: Vector3, kind: String, instigator: Node = null, sev
 			"case_id": case_id,
 			"direct_witness": true
 		}, clampf(severity * (0.65 + falloff * 0.45), 0.1, 1.0))
+		if is_instance_valid(instigator) and instigator.is_in_group("player") and distance <= 26.0:
+			var to_dara := (instigator.global_position - citizen.global_position).normalized()
+			var facing := -citizen.global_transform.basis.z.dot(to_dara)
+			var recognition := clampf(confidence * (0.55 + maxf(facing, 0.0) * 0.45), 0.0, 1.0)
+			if facing > -0.15 and recognition >= 0.28 and citizen.has_method("observe_player_identity"):
+				citizen.call("observe_player_identity", instigator, distance, recognition, case_id)
+				recognized_ids.append(citizen_id)
 		witnesses += 1
 		if witnesses >= max_direct_witnesses:
 			break
@@ -82,6 +90,7 @@ func report_incident(origin: Vector3, kind: String, instigator: Node = null, sev
 		"severity": clampf(severity, 0.0, 1.0),
 		"witness_count": witnesses,
 		"witness_ids": direct_witness_ids,
+		"recognized_player_witnesses": recognized_ids,
 		"evidence_confidence": confidence_score,
 		"status": "reported" if witnesses > 0 else "unverified",
 		"created_at_seconds": now
@@ -187,6 +196,12 @@ func _spread_one_rumor() -> void:
 		rumor["hops_left"] = hops - 1
 		_rumor_queue.append(rumor)
 
+func _count_recognized_witnesses() -> int:
+	var total := 0
+	for record in _case_history:
+		total += (record.get("recognized_player_witnesses", []) as Array).size()
+	return total
+
 func get_case_history(limit: int = 20) -> Array[Dictionary]:
 	var result: Array[Dictionary] = []
 	for i in range(mini(limit, _case_history.size())):
@@ -202,5 +217,6 @@ func get_incident_snapshot() -> Dictionary:
 		"cases_opened": total_cases_opened,
 		"responses_dispatched": total_responses_dispatched,
 		"active_response_units": _active_units.size(),
+		"recognized_player_witnesses_total": _count_recognized_witnesses(),
 		"pending_dispatches": _dispatch_queue.size()
 	}
