@@ -23,6 +23,16 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_load_definitions()
 	_build_player()
+	if MissionManager.has_signal("mission_completed"):
+		MissionManager.mission_completed.connect(_on_mission_completed)
+
+func _on_mission_completed(mission_id: String) -> void:
+	if active_sequence_id != "":
+		return
+	var routes: Dictionary = definitions.get("mission_complete_routes", {})
+	var sequence_id := str(routes.get(mission_id, ""))
+	if sequence_id != "":
+		play_sequence(sequence_id)
 
 func _load_definitions() -> void:
 	if not FileAccess.file_exists(CUTSCENES_PATH):
