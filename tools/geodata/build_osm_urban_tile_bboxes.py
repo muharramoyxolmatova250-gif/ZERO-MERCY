@@ -6,7 +6,7 @@ from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-PLACE_FILTER = "nwr/place=city,town,village,hamlet"
+FEATURE_FILTER = "nwr/place=city,town,village,hamlet w/highway"
 
 def _centroid(geometry: dict) -> tuple[float, float] | None:
     kind = geometry.get("type")
@@ -42,8 +42,18 @@ def _radius(place: str, population: int) -> float:
         return 0.005
     return 0.002
 
+def _line_geometries(geometry: dict) -> list[list[list[float]]]:
+    kind = geometry.get("type")
+    coords = geometry.get("coordinates", [])
+    if kind == "LineString":
+        return [coords]
+    if kind == "MultiLineString":
+        return coords
+    return []
+
+
 def build_bboxes(features: list, region_bboxes: list[list[float]],
-                 tile_deg: float = 0.1) -> tuple[list[list[float]], Counter, list[dict]]:
+                 tile_deg: float = 0.1, road_features: list | None = None) -> tuple[list[list[float]], Counter, list[dict]]:
     cells: set[tuple[int, int]] = set()
     counts = Counter()
     settlements: list[dict] = []
@@ -95,6 +105,42 @@ def build_bboxes(features: list, region_bboxes: list[list[float]],
                     added = True
         if added:
             counts[place] += 1
+    # Roads extend the detailed tile coverage beyond settlement bubbles. Sampling
+    # each segment at less than half a grid cell prevents long rural roads from
+    # disappearing between populated-place clusters.
+    road_count = 0
+    for feature in road_features or []:
+        if not isinstance(feature, dict):
+            continue
+        props = feature.get("properties") or {}
+        tags = props.get("tags") or props
+        if not tags.get("highway"):
+            continue
+        geometry = feature.get("geometry") or {}
+        added_road = False
+        for line in _line_geometries(geometry):
+            for first, second in zip(line, line[1:]):
+                if len(first) < 2 or len(second) < 2:
+                    continue
+                x0, y0 = float(first[0]), float(first[1])
+                x1, y1 = float(second[0]), float(second[1])
+                steps = max(1, math.ceil(max(abs(x1 - x0), abs(y1 - y0)) / (tile_deg * 0.4)))
+                for step in range(steps + 1):
+                    ratio = step / steps
+                    lon, lat = x0 + (x1 - x0) * ratio, y0 + (y1 - y0) * ratio
+                    if not (-180 <= lon <= 180 and -90 <= lat <= 90):
+                        continue
+                    if not any(box[0] <= lon <= box[2] and box[1] <= lat <= box[3]
+                               for box in region_bboxes):
+                        continue
+                    cells.add((math.floor(min(179.999999, lon) / tile_deg),
+                               math.floor(min(89.999999, lat) / tile_deg)))
+                    added_road = True
+        if added_road:
+            road_count += 1
+    if road_count:
+        counts["road_features"] = road_count
+
     if not cells:
         for west, south, east, north in region_bboxes:
             lon = (west + east) * 0.5
@@ -150,18 +196,22 @@ def main() -> int:
     safe = a.region_id.replace("/", "_")
     filtered = temp_dir / f"{safe}.places.osm.pbf"
     exported = temp_dir / f"{safe}.places.geojson"
-    subprocess.run(["osmium", "tags-filter", str(a.source), PLACE_FILTER,
+    subprocess.run(["osmium", "tags-filter", str(a.source), FEATURE_FILTER,
                     "-o", str(filtered), "--overwrite"], check=True)
     subprocess.run(["osmium", "export", str(filtered), "-o", str(exported), "--overwrite"], check=True)
     data = json.loads(exported.read_text(encoding="utf-8"))
     features = data.get("features", [])
-    bboxes, counts, settlements = build_bboxes(features, item.get("bboxes", []), a.tile_deg)
+    road_features = [feature for feature in features
+                     if (feature.get("properties") or {}).get("tags", {}).get("highway")
+                     or (feature.get("properties") or {}).get("highway")]
+    bboxes, counts, settlements = build_bboxes(features, item.get("bboxes", []), a.tile_deg, road_features)
     for settlement in settlements:
         settlement["region_id"] = a.region_id
     result = {
         "schema_version": 4, "region_id": a.region_id, "tile_deg": a.tile_deg,
         "priority_anchor": {"lon": 72.3, "lat": 40.7},
-        "source_pbf": a.source.name, "place_feature_count": len(features),
+        "source_pbf": a.source.name, "place_feature_count": len(settlements),
+        "road_feature_count": counts.get("road_features", 0),
         "selected_place_counts": dict(counts), "tile_cell_count": len(bboxes),
         "settlement_count": len(settlements), "bboxes": bboxes, "settlements": settlements,
     }
