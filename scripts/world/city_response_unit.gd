@@ -12,6 +12,7 @@ var _hold_timer := 0.0
 var _phase := "en_route"
 var _search_timer := 0.0
 var _search_index := 0
+var _search_target := Vector3.ZERO
 var _visual: MeshInstance3D
 var _light: OmniLight3D
 
@@ -53,20 +54,24 @@ func _process(delta: float) -> void:
 				queue_free()
 		return
 	if _phase == "search_last_seen":
-		_search_timer += delta
-		if _search_timer >= 1.8:
-			_search_timer = 0.0
-			_search_index += 1
-			var angle := float(_search_index) * 2.399963
-			var radius := 4.0 + float(_search_index % 4) * 2.0
-			var search_target := search_position + Vector3(cos(angle), 0.0, sin(angle)) * radius
-			search_target.y = global_position.y
-			var offset := search_target - global_position
-			if offset.length() > 0.8:
-				global_position += offset.normalized() * response_speed * delta * 2.0
-				look_at(global_position + offset.normalized(), Vector3.UP)
-			if _search_index >= 8:
-				queue_free()
+		if _search_target == Vector3.ZERO or global_position.distance_to(_search_target) <= 1.0:
+			_search_timer += delta
+			if _search_timer >= 0.65:
+				_search_timer = 0.0
+				_search_index += 1
+				var angle := float(_search_index) * 2.399963
+				var radius := 3.0 + float(_search_index % 5) * 2.0
+				_search_target = search_position + Vector3(cos(angle), 0.0, sin(angle)) * radius
+				if _search_index >= 8:
+					queue_free()
+					return
+		var search_destination := _search_target
+		search_destination.y = global_position.y
+		var search_offset := search_destination - global_position
+		if search_offset.length() > 0.05:
+			var search_direction := search_offset.normalized()
+			global_position += search_direction * response_speed * delta
+			look_at(global_position + search_direction, Vector3.UP)
 		return
 	var destination := target_position
 	destination.y = global_position.y
