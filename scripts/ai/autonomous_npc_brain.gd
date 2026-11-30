@@ -10,6 +10,7 @@ signal memory_recorded(memory: Dictionary)
 @export var decision_interval: float = 2.0
 @export var memory_limit: int = 40
 @export var needs_decay_per_minute: float = 0.8
+@export var game_minutes_per_real_second: float = 1.0
 @export var autonomous: bool = true
 
 var needs: Dictionary = {
@@ -26,7 +27,7 @@ var relationships: Dictionary = {}
 var traits: Dictionary = {
 	"curiosity": 0.5,
 	"ambition": 0.5,
-	" sociability": 0.5,
+	"sociability": 0.5,
 	"caution": 0.5
 }
 var current_intention: String = "idle"
@@ -46,6 +47,7 @@ func _process(delta: float) -> void:
 	if not autonomous:
 		return
 	_decision_clock += delta
+	_world_minutes = fmod(_world_minutes + delta * game_minutes_per_real_second, 1440.0)
 	_update_needs(delta)
 	if _decision_clock >= decision_interval:
 		_decision_clock = 0.0
@@ -133,7 +135,7 @@ func _choose_intention() -> void:
 	_add_candidate(candidates, "sleep", _need_score("energy", 18.0), {"reason": "low_energy"})
 	_add_candidate(candidates, "find_food", _need_score("hunger", 22.0), {"reason": "hunger"})
 	_add_candidate(candidates, "find_water", _need_score("thirst", 18.0), {"reason": "thirst"})
-	_add_candidate(candidates, "socialize", _need_score("social", 28.0) * (0.6 + float(traits[" sociability"])), {"reason": "social_need"})
+	_add_candidate(candidates, "socialize", _need_score("social", 28.0) * (0.6 + float(traits["sociability"])), {"reason": "social_need"})
 	_add_candidate(candidates, "seek_shelter", _need_score("comfort", 25.0), {"reason": "comfort"})
 	_add_candidate(candidates, "work", _work_score(), {"reason": "personal_goal"})
 	_add_candidate(candidates, "explore", float(traits["curiosity"]) * _daylight_factor(), {"reason": "curiosity"})
@@ -197,7 +199,7 @@ func report_action_result(success: bool, outcome: String, details: Dictionary = 
 	if success:
 		match current_intention:
 			"sleep":
-				set_need("energy", float(needs["energy"]) - 35.0)
+				set_need("energy", float(needs["energy"]) + 35.0)
 			"find_food":
 				set_need("hunger", float(needs["hunger"]) - 45.0)
 			"find_water":
