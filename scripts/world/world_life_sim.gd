@@ -725,6 +725,7 @@ func advance_month() -> void:
             profile["active"] = false
             deaths_total += 1
             _append_event(profile, "died_of_old_age")
+        _simulate_resident_daily_life(profile, 30)
         profile["health"] = clampf(float(profile.get("health", 0.9)) + _rng.randf_range(-0.015, 0.008), 0.05, 1.0)
         resident_profiles[citizen_id] = profile
     # Marriage is only recorded when two real residents are linked.
@@ -976,6 +977,62 @@ func _process_npc_transport(profile: Dictionary) -> int:
     profile["vehicle_last_month_km"] = monthly_km
     profile["vehicle_maintenance_cost"] = maintenance
     return fuel_cost + maintenance
+
+
+func simulate_resident_daily_life(citizen_id: String, days: int = 1) -> Dictionary:
+    if not resident_profiles.has(citizen_id):
+        return {"simulated":false,"reason":"resident_not_found"}
+    var profile: Dictionary = resident_profiles[citizen_id]
+    var result := _simulate_resident_daily_life(profile, clampi(days, 1, 365))
+    resident_profiles[citizen_id] = profile
+    _dirty = true
+    return result
+
+
+func _simulate_resident_daily_life(profile: Dictionary, days: int) -> Dictionary:
+    var hunger := clampf(float(profile.get("hunger", 0.25)), 0.0, 1.0)
+    var energy := clampf(float(profile.get("energy", 0.85)), 0.0, 1.0)
+    var social_need := clampf(float(profile.get("social_need", 0.3)), 0.0, 1.0)
+    var hygiene := clampf(float(profile.get("hygiene", 0.9)), 0.0, 1.0)
+    var meals := 0
+    var sleep_cycles := 0
+    var social_visits := 0
+    var hygiene_routines := 0
+    for day_index in range(days):
+        hunger = minf(1.0, hunger + 0.19)
+        energy = maxf(0.0, energy - 0.24)
+        social_need = minf(1.0, social_need + 0.09)
+        hygiene = maxf(0.0, hygiene - 0.13)
+        if hunger >= 0.58:
+            hunger = maxf(0.08, hunger - 0.62)
+            meals += 1
+        if energy <= 0.34:
+            energy = minf(1.0, energy + 0.76)
+            sleep_cycles += 1
+        if social_need >= 0.72:
+            social_need = maxf(0.12, social_need - 0.52)
+            social_visits += 1
+        if hygiene <= 0.42:
+            hygiene = minf(1.0, hygiene + 0.68)
+            hygiene_routines += 1
+    var routine_days := int(profile.get("daily_routine_days", 0)) + days
+    profile["hunger"] = hunger
+    profile["energy"] = energy
+    profile["social_need"] = social_need
+    profile["hygiene"] = hygiene
+    profile["daily_routine_days"] = routine_days
+    profile["meals_recorded"] = int(profile.get("meals_recorded", 0)) + meals
+    profile["sleep_cycles_recorded"] = int(profile.get("sleep_cycles_recorded", 0)) + sleep_cycles
+    profile["social_visits_recorded"] = int(profile.get("social_visits_recorded", 0)) + social_visits
+    profile["hygiene_routines_recorded"] = int(profile.get("hygiene_routines_recorded", 0)) + hygiene_routines
+    profile["last_daily_activity"] = "sleep" if sleep_cycles > 0 else ("meal" if meals > 0 else "routine")
+    if hunger > 0.82 or energy < 0.18 or hygiene < 0.2:
+        profile["happiness"] = clampf(float(profile.get("happiness", 0.5)) - 0.012 * days, 0.0, 1.0)
+    elif meals > 0 and sleep_cycles > 0:
+        profile["happiness"] = clampf(float(profile.get("happiness", 0.5)) + 0.003 * days, 0.0, 1.0)
+    return {"simulated":true,"days":days,"meals":meals,"sleep_cycles":sleep_cycles,
+        "social_visits":social_visits,"hygiene_routines":hygiene_routines,
+        "hunger":hunger,"energy":energy,"social_need":social_need,"hygiene":hygiene}
 
 
 func _process_monthly_finances(profile: Dictionary) -> void:
