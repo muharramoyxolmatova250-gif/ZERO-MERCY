@@ -16,12 +16,12 @@ on:
       tile_count:
         description: Tiles to process in this run
         required: false
-        default: "64"
+        default: "128"
         type: string
       tile_degrees:
         description: Global grid tile width in degrees
         required: true
-        default: "0.1"
+        default: "0.25"
         type: string
   schedule:
     - cron: "*/5 * * * *"
@@ -75,7 +75,7 @@ jobs:
         env:
           INPUT_REGION_ID: ${{ inputs.region_id || '' }}
           INPUT_TILE_START: ${{ inputs.tile_start || '' }}
-          INPUT_TILE_COUNT: ${{ inputs.tile_count || '64' }}
+          INPUT_TILE_COUNT: ${{ inputs.tile_count || '128' }}
         run: |
           python tools/geodata/select_global_country_batch.py \
             --region-id "$INPUT_REGION_ID" --tile-start "$INPUT_TILE_START" \
@@ -117,7 +117,7 @@ jobs:
         env:
           REGION_ID: ${{ steps.select.outputs.region_id }}
           SAFE_REGION: ${{ steps.select.outputs.safe_region }}
-          TILE_DEGREES: ${{ inputs.tile_degrees || '0.1' }}
+          TILE_DEGREES: ${{ inputs.tile_degrees || '0.25' }}
         run: |
           python tools/geodata/build_osm_urban_tile_bboxes.py "data/osm/pbf/$SAFE_REGION.osm.pbf" \
             --queue data/world/global_country_queue.json --region-id "$REGION_ID" \
