@@ -1,8 +1,8 @@
 name: Build global ZERO MERCY country tiles
 
 on:
-  # Run on code/config changes in world-build. Generated tile commits are excluded,
-  # so the builder advances itself without an infinite push-trigger loop.
+  # User starts once; successful batches continue through workflow_run. The
+  # continuation gate stops when the previous run made no new commit.
   push:
     branches: [world-build]
     paths:
@@ -34,7 +34,7 @@ on:
         default: "0.1"
         type: string
   workflow_run:
-    workflows: ["Build ZERO MERCY Earth base data"]
+    workflows: ["Build ZERO MERCY Earth base data", "Build global ZERO MERCY country tiles"]
     types: [completed]
 
 permissions:
@@ -47,8 +47,30 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  continuation-gate:
+    if: github.event_name == 'workflow_run'
+    runs-on: ubuntu-latest
+    outputs:
+      continue: ${{ steps.gate.outputs.continue }}
+    steps:
+      - name: Check whether the previous batch pushed new progress
+        id: gate
+        env:
+          BUILD_BRANCH: ${{ github.event.workflow_run.head_branch }}
+          PREVIOUS_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          current_sha="$(git ls-remote https://github.com/${GITHUB_REPOSITORY}.git "refs/heads/$BUILD_BRANCH" | cut -f1)"
+          if [ -n "$current_sha" ] && [ "$current_sha" != "$PREVIOUS_SHA" ]; then
+            echo "continue=true" >> "$GITHUB_OUTPUT"
+            echo "New progress commit found; continue the world build."
+          else
+            echo "continue=false" >> "$GITHUB_OUTPUT"
+            echo "No new progress commit; the build queue is complete."
+          fi
+
   build-country-batch:
-    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    needs: [continuation-gate]
+    if: always() && (github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && needs.continuation-gate.outputs.continue == 'true'))
     runs-on: ubuntu-latest
     timeout-minutes: 360
     steps:
@@ -221,10 +243,8 @@ jobs:
             git restore data/world/global_regions.json data/world/global_country_queue.json
             # Remove untracked extraction scratch; staged game tiles remain staged.
             git clean -fd
-            # This marker is the one-click continuation signal. Each successful
-            # batch updates it, which triggers exactly one next run via the path filter.
-            # When the selector finds no remaining work, this step is skipped and
-            # no marker commit is made, so the automatic chain stops cleanly.
+            # This marker records the last successful batch. workflow_run continues
+            # the chain because GITHUB_TOKEN pushes do not start push workflows.
             printf "%s %s %s\n" "$SAFE_REGION" "$TILE_START" "$TILE_COUNT" > data/world/build-continue.txt
             git add data/world/build-continue.txt
             git commit -m "Build verified global OSM tiles for $SAFE_REGION"
