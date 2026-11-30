@@ -1,36 +1,6 @@
 name: Build global ZERO MERCY country tiles
 
 on:
-  push:
-    branches: [main, world-build]
-    paths:
-      - ".github/workflows/build-global-country-tiles.yml"
-      - "tools/geodata/plan_region_tiles.py"
-      - "tools/geodata/process_region_tiles.py"
-      - "tools/geodata/validate_osm_tile_batch.py"
-      - "tools/geodata/select_global_country_batch.py"
-      - "tools/geodata/advance_global_country_batch.py"
-      - "tools/geodata/rebuild_global_runtime_index.py"
-      - "tools/geodata/build_global_tile_grid.py"
-      - "tools/geodata/download_etopo_tile.py"
-      - "tools/geodata/convert_dem.py"
-      - "tools/geodata/build_dem_tile_batch.py"
-      - "tools/geodata/validate_dem_tile_batch.py"
-      - "tools/geodata/build_osm_urban_tile_bboxes.py"
-      - "tests/test_osm_urban_tile_bboxes.py"
-      - "tests/test_global_tile_grid.py"
-      - "tests/test_global_complete_grid.py"
-      - "tests/test_global_build_state.py"
-      - "tests/test_global_country_queue.py"
-      - "data/world/global_build_state.json"
-      - "data/osm/tiles/**"
-      - "data/terrain/tiles/global/**"
-      - "scripts/world/dem_terrain_tile.gd"
-      - "scenes/world/dem_terrain_tile.tscn"
-      - "tests/test_etopo_tile_index.py"
-      - "tests/test_dem_conversion.py"
-      - "scripts/world/region_streamer.gd"
-      - "scripts/world/osm_region.gd"
   workflow_dispatch:
     inputs:
       region_id:
