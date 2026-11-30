@@ -49,6 +49,7 @@ func _ready() -> void:
  var enemy := ENEMY_SCENE.instantiate()
  enemy.position = Vector3(0, 0, -18)
  add_child(enemy)
+ CutsceneManager.call_deferred("play_sequence", "opening_transmission")
 
 
 
