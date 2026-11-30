@@ -979,6 +979,20 @@ func _process_npc_transport(profile: Dictionary) -> int:
     return fuel_cost + maintenance
 
 
+func update_resident_needs(citizen_id: String, needs: Dictionary) -> bool:
+    if not resident_profiles.has(citizen_id):
+        return false
+    var profile: Dictionary = resident_profiles[citizen_id]
+    for key in ["hunger", "energy", "social_need", "hygiene", "stress", "curiosity"]:
+        if needs.has(key):
+            profile[key] = clampf(float(needs[key]), 0.0, 1.0)
+    profile["needs_last_synced_day"] = simulation_day
+    profile["needs_sync_count"] = int(profile.get("needs_sync_count", 0)) + 1
+    resident_profiles[citizen_id] = profile
+    _dirty = true
+    return true
+
+
 func simulate_resident_daily_life(citizen_id: String, days: int = 1) -> Dictionary:
     if not resident_profiles.has(citizen_id):
         return {"simulated":false,"reason":"resident_not_found"}
