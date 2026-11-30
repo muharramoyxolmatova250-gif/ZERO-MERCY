@@ -110,6 +110,7 @@ func _record_social_interaction(other: Node3D) -> void:
 		_autonomous_brain.call("set_relationship", other_id, relationship_score, clampf(0.5 + relationship_score * 0.5, 0.0, 1.0))
 		_autonomous_brain.call("report_action_result", true, "social_interaction", {"other_id": other_id}, "socialize")
 		_autonomous_brain.call("remember", "conversation_with:" + other_id, {"affinity": relationship_score}, 0.7)
+	_persist_relationship(other_id)
 	if other.has_method("_receive_social_interaction"):
 		other.call("_receive_social_interaction", citizen_id, affinity_delta)
 	receive_world_event("conversation", {"other_id": other_id}, 0.7)
@@ -120,7 +121,14 @@ func _receive_social_interaction(other_id: String, affinity_delta: float) -> voi
 	if is_instance_valid(_autonomous_brain):
 		_autonomous_brain.call("set_relationship", other_id, relationship_score, clampf(0.5 + relationship_score * 0.5, 0.0, 1.0))
 		_autonomous_brain.call("remember", "conversation_with:" + other_id, {"affinity": relationship_score}, 0.7)
+	_persist_relationship(other_id)
 	receive_world_event("conversation", {"other_id": other_id}, 0.65)
+
+
+func _persist_relationship(other_id: String) -> void:
+	var life_sim := get_tree().get_first_node_in_group("world_life_sim")
+	if life_sim != null and life_sim.has_method("record_relationship"):
+		life_sim.call("record_relationship", citizen_id, other_id, relationship_score, clampf(0.5 + relationship_score * 0.5, 0.0, 1.0))
 
 func _register_life_profile() -> void:
 	var life_sim := get_tree().get_first_node_in_group("world_life_sim")
