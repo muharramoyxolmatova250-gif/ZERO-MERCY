@@ -2,9 +2,103 @@
   "opening_transmission": {
     "title": "A SIGNAL IN THE DARK",
     "steps": [
-      {"speaker": "ZERO LINK // SYSTEM", "subtitle": "GLOBAL NETWORK CONNECTION ESTABLISHED.", "duration": 3.2},
-      {"speaker": "UNKNOWN VOICE", "subtitle": "Dara... if you can hear this, do not trust the people who come looking for you.", "duration": 5.5},
-      {"speaker": "ZERO LINK // SYSTEM", "subtitle": "INCOMING TRANSMISSION ENDED. NEW OBJECTIVE AVAILABLE.", "duration": 3.8}
+      {
+        "speaker": "ZERO LINK // SYSTEM",
+        "subtitle": "GLOBAL NETWORK CONNECTION ESTABLISHED.",
+        "duration": 3.2
+      },
+      {
+        "speaker": "UNKNOWN VOICE",
+        "subtitle": "Dara... if you can hear this, do not trust the people who come looking for you.",
+        "duration": 5.5
+      },
+      {
+        "speaker": "ZERO LINK // SYSTEM",
+        "subtitle": "INCOMING TRANSMISSION ENDED. NEW OBJECTIVE AVAILABLE.",
+        "duration": 3.8
+      }
+    ]
+  },
+  "mission_complete_routes": {
+    "prologue_signal": "after_prologue",
+    "denni_betrayal": "after_betrayal",
+    "bloodline_reveal": "after_bloodline",
+    "throne_offer": "after_throne_offer",
+    "network_shutdown": "after_network_shutdown"
+  },
+  "after_prologue": {
+    "title": "THE CITY IS LISTENING",
+    "steps": [
+      {
+        "speaker": "ZERO LINK // SYSTEM",
+        "subtitle": "MISSION COMPLETE. ENCRYPTED TRACE DETECTED.",
+        "duration": 3.5
+      },
+      {
+        "speaker": "DARA",
+        "subtitle": "Someone knew I would find that signal. This was never an accident.",
+        "duration": 4.5
+      }
+    ]
+  },
+  "after_betrayal": {
+    "title": "NO WAY BACK",
+    "steps": [
+      {
+        "speaker": "DARA",
+        "subtitle": "You sold us out. Every name on that list was a real person.",
+        "duration": 4.2
+      },
+      {
+        "speaker": "UNKNOWN CONTACT",
+        "subtitle": "Then you finally understand what this city costs.",
+        "duration": 4.2
+      }
+    ]
+  },
+  "after_bloodline": {
+    "title": "THE BLOODLINE FILE",
+    "steps": [
+      {
+        "speaker": "ARCHIVE AI",
+        "subtitle": "BIOLOGICAL MATCH CONFIRMED. IDENTITY RECORDS WERE ALTERED.",
+        "duration": 4
+      },
+      {
+        "speaker": "DARA",
+        "subtitle": "My whole life was built on a lie.",
+        "duration": 3.8
+      }
+    ]
+  },
+  "after_throne_offer": {
+    "title": "THE PRICE OF CONTROL",
+    "steps": [
+      {
+        "speaker": "ZERO LINK // SYSTEM",
+        "subtitle": "GLOBAL AUTHORITY TRANSFER REQUEST IS PENDING.",
+        "duration": 3.8
+      },
+      {
+        "speaker": "DARA",
+        "subtitle": "If I take control, who gets to decide what happens next?",
+        "duration": 4.5
+      }
+    ]
+  },
+  "after_network_shutdown": {
+    "title": "SILENCE ACROSS THE GRID",
+    "steps": [
+      {
+        "speaker": "ZERO LINK // SYSTEM",
+        "subtitle": "NETWORK SHUTDOWN CONFIRMED. CITY SYSTEMS ENTERING MANUAL MODE.",
+        "duration": 4
+      },
+      {
+        "speaker": "DARA",
+        "subtitle": "Now the world has to choose for itself.",
+        "duration": 4
+      }
     ]
   }
 }
