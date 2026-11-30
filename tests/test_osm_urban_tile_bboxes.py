@@ -52,6 +52,18 @@ class UrbanTileBboxTests(unittest.TestCase):
         self.assertAlmostEqual(boxes[0][2], 72.4, places=6)
         self.assertAlmostEqual(boxes[0][3], 40.7, places=6)
 
+
+    def test_rural_roads_add_tiles_between_settlements(self):
+        roads = [
+            {"properties": {"tags": {"highway": "primary"}},
+             "geometry": {"type": "LineString", "coordinates": [[10.02, 20.02], [10.48, 20.02]]}}
+        ]
+        boxes, counts, settlements = build_bboxes([], [[10.0, 20.0, 10.5, 20.2]],
+                                                   road_features=roads)
+        self.assertGreaterEqual(len(boxes), 4)
+        self.assertEqual(counts["road_features"], 1)
+        self.assertEqual(settlements, [])
+
     def test_empty_region_gets_small_fallback_sample(self):
         boxes, counts, settlements = build_bboxes([], [[10.0, 20.0, 10.4, 20.4]])
         self.assertEqual(len(boxes), 1)
