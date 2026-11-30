@@ -398,21 +398,27 @@ func _interact_with_world() -> void:
 		_pick_up_item(pickup_collider as Node3D)
 
 func _pick_up_item(item: Node3D) -> void:
-	if not is_instance_valid(item) or _held_item != null:
+	if not is_instance_valid(item) or item.is_queued_for_deletion():
 		return
-	_held_item = item
-	item.set_meta("original_collision_layer", item.collision_layer if item is CollisionObject3D else 1)
+	var item_id := str(item.get_meta("item_id", item.name.to_snake_case()))
+	var display_name := str(item.get_meta("display_name", item.name))
+	var quantity := maxi(1, int(item.get_meta("quantity", 1)))
+	var max_stack := maxi(1, int(item.get_meta("max_stack", 20)))
+	var metadata: Dictionary = item.get_meta("item_metadata", {})
+	# Inventory accepts the item first. If full, the physical pickup stays in the world.
+	if not InventoryManager.add_item(item_id, display_name, quantity, max_stack, metadata):
+		return
 	if item is CollisionObject3D:
 		item.collision_layer = 0
 		item.collision_mask = 0
-	item.reparent(_hand_anchor, true)
+		item.set_process(false)
+		item.set_physics_process(false)
+	# World-space collection animation: the object never snaps to the hand anchor.
 	var tween := create_tween()
-	tween.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-	tween.tween_property(item, "position", Vector3.ZERO, 0.28)
-	tween.parallel().tween_property(item, "rotation", Vector3.ZERO, 0.28)
-	if item.has_method("set_being_held"):
-		item.call("set_being_held", true)
-
+	tween.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN)
+	tween.tween_property(item, "global_position", global_position + Vector3.UP * 0.9, 0.24)
+	tween.parallel().tween_property(item, "scale", Vector3.ZERO, 0.24)
+	tween.tween_callback(item.queue_free)
 
 func _drop_held_item() -> void:
 	if not is_instance_valid(_held_item):
