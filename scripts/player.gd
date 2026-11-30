@@ -445,3 +445,10 @@ func _drop_held_item() -> void:
 	tween.tween_property(item, "global_position", destination, 0.32)
 	if item.has_method("set_being_held"):
 		item.call("set_being_held", false)
+
+
+func add_ammo(amount: int) -> void:
+	if amount <= 0:
+		return
+	reserve_ammo += amount
+	ammo_changed.emit(ammo_in_magazine, reserve_ammo)
