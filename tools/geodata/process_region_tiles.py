@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Batch-extract OSM tiles in one Osmium pass, then export each tile to GeoJSON."""
+"""Batch-extract OSM tiles in one Osmium run, then export each tile to GeoJSON."""
 from __future__ import annotations
 import argparse, json, subprocess
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -18,6 +18,8 @@ def main() -> int:
     p.add_argument("--start", type=int, default=0)
     p.add_argument("--count", type=int, default=32)
     p.add_argument("--force", action="store_true")
+    p.add_argument("--strategy", choices=("smart", "complete_ways", "simple"), default="smart",
+                   help="Osmium extraction strategy; smart balances complete ways with bounded-batch speed.")
     a = p.parse_args()
     if not a.source.is_file():
         p.error(f"Source PBF not found: {a.source}")
@@ -56,7 +58,7 @@ def main() -> int:
         config_path.write_text(json.dumps(config, indent=2), encoding="utf-8")
         try:
             # Osmium reads the source once per strategy pass, not once per tile.
-            run(["osmium", "extract", "--config", str(config_path), "--strategy", "complete_ways", "--verbose", str(a.source), "--overwrite"])
+            run(["osmium", "extract", "--config", str(config_path), "--strategy", a.strategy, "--verbose", str(a.source), "--overwrite"])
         finally:
             config_path.unlink(missing_ok=True)
 
