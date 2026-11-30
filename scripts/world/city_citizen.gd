@@ -350,16 +350,16 @@ func _initialize_personality() -> void:
 
 
 func _sync_live_needs_to_world() -> void:
-    var life_sim := get_tree().get_first_node_in_group("world_life_sim")
-    if life_sim == null or not life_sim.has_method("update_resident_needs"):
-        return
-    life_sim.call("update_resident_needs", citizen_id, {
-        "hunger":_hunger,
-        "energy":_energy,
-        "social_need":_social_need,
-        "stress":_stress,
-        "curiosity":_curiosity
-    })
+	var life_sim := get_tree().get_first_node_in_group("world_life_sim")
+	if life_sim == null or not life_sim.has_method("update_resident_needs"):
+		return
+	life_sim.call("update_resident_needs", citizen_id, {
+		"hunger":_hunger,
+		"energy":_energy,
+		"social_need":_social_need,
+		"stress":_stress,
+		"curiosity":_curiosity
+	})
 
 
 func _process_autonomous_economic_life() -> void:
