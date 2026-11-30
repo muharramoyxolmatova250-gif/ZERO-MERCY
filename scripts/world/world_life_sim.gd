@@ -312,6 +312,25 @@ func record_family_interaction(citizen_id: String, activity: String = "family_ti
     _dirty = true
 
 
+func record_family_care_routine(citizen_id: String, activity: String = "family_care") -> Dictionary:
+    if not resident_profiles.has(citizen_id):
+        return {"recorded":false,"reason":"resident_not_found"}
+    record_family_interaction(citizen_id, activity)
+    var cared_children: Array[String] = []
+    var profile: Dictionary = resident_profiles[citizen_id]
+    for child_id_value in profile.get("children_ids", []):
+        var child_id := str(child_id_value)
+        if record_childcare(citizen_id, child_id, activity):
+            cared_children.append(child_id)
+    profile = resident_profiles[citizen_id]
+    profile["family_care_routines"] = int(profile.get("family_care_routines", 0)) + 1
+    profile["last_family_care_day"] = simulation_day
+    _append_event(profile, "family_care_routine:" + activity)
+    resident_profiles[citizen_id] = profile
+    _dirty = true
+    return {"recorded":true,"children_cared":cared_children.size(),"child_ids":cared_children,"routine_count":int(profile["family_care_routines"])}
+
+
 func record_family_conflict(first_id: String, second_id: String, severity: float = 0.25) -> void:
     if not resident_profiles.has(first_id) or not resident_profiles.has(second_id):
         return
