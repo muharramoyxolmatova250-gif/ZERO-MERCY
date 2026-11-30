@@ -76,11 +76,11 @@ func _start_phone_ui() -> void:
  add_child(phone)
 
 func _start_city_incident_network() -> void:
-	var director := Node.new()
-	director.name = "CityIncidentDirector"
-	director.add_to_group("city_incident_director")
-	director.set_script(CITY_INCIDENT_SCRIPT)
-	add_child(director)
+    var director := Node.new()
+    director.name = "CityIncidentDirector"
+    director.add_to_group("city_incident_director")
+    director.set_script(CITY_INCIDENT_SCRIPT)
+    add_child(director)
 
 
 func _start_world_life_simulation() -> void:
@@ -293,7 +293,7 @@ func _notification(what: int) -> void:
 
 
 func _start_inventory_ui() -> void:
-	var inventory_ui := CanvasLayer.new()
-	inventory_ui.name = "InventoryUI"
-	inventory_ui.set_script(INVENTORY_UI_SCRIPT)
-	add_child(inventory_ui)
+    var inventory_ui := CanvasLayer.new()
+    inventory_ui.name = "InventoryUI"
+    inventory_ui.set_script(INVENTORY_UI_SCRIPT)
+    add_child(inventory_ui)
