@@ -9,6 +9,7 @@ var _open := false
 func _ready() -> void:
 	layer = 40
 	_build_ui()
+	_player = get_tree().get_first_node_in_group("player")
 	visible = false
 	InventoryManager.inventory_changed.connect(_refresh)
 	InventoryManager.selection_changed.connect(_refresh_selection)
