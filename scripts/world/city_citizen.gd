@@ -148,6 +148,7 @@ func _physics_process(delta: float) -> void:
 			return
 		_choose_next_waypoint()
 		_pause_remaining = _pause_for_goal()
+		_report_goal_action()
 		is_using_phone = current_goal in ["social", "commute", "explore"] and _rng.randf() < 0.68
 		if is_using_phone: phone_interaction_count += 1
 		if _phone != null: _phone.visible = is_using_phone
@@ -162,6 +163,32 @@ func _update_needs() -> void:
 	_social_need = clampf(_social_need + 0.002, 0.0, 1.0)
 	_curiosity = clampf(_curiosity + 0.0015, 0.0, 1.0)
 	_stress = clampf(_stress + (0.001 if current_goal == "work" else -0.0015), 0.0, 1.0)
+	# Keep the utility brain's needs aligned with the physical citizen simulation.
+	if is_instance_valid(_autonomous_brain):
+		_autonomous_brain.call("set_need", "energy", (1.0 - _energy) * 100.0)
+		_autonomous_brain.call("set_need", "hunger", _hunger * 100.0)
+		_autonomous_brain.call("set_need", "social", _social_need * 100.0)
+		_autonomous_brain.call("set_need", "safety", _stress * 100.0)
+		var society_clock := get_tree().get_first_node_in_group("world_society_sim")
+		if society_clock != null:
+			_autonomous_brain.call("set_world_time", int(society_clock.get("simulation_hour")), int(society_clock.get("simulation_minute")))
+
+func _report_goal_action() -> void:
+	if not is_instance_valid(_autonomous_brain):
+		return
+	var outcome := ""
+	match current_goal:
+		"rest": outcome = "rested"
+		"food": outcome = "ate_or_searched_for_food"
+		"social", "family": outcome = "social_interaction"
+		"work": outcome = "completed_work_activity"
+		"explore": outcome = "explored_area"
+		"school": outcome = "attended_school"
+		"play": outcome = "played"
+		"leisure": outcome = "spent_leisure_time"
+	if outcome.is_empty():
+		return
+	_autonomous_brain.call("report_action_result", true, outcome, {"goal": current_goal, "position": global_position})
 
 func _decide_goal() -> void:
 	ai_decision_count += 1
