@@ -246,3 +246,5 @@ jobs:
               exit 1
             fi
           fi
+
+# Continuation trigger repair: 2026-11-30
