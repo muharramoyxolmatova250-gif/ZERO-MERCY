@@ -1,4 +1,6 @@
 extends Node3D
+
+const AUTONOMOUS_BRAIN_SCRIPT := preload("res://scripts/ai/autonomous_npc_brain.gd")
 ## Lightweight ambient pedestrian that loops a local sidewalk route.
 @export var route: PackedVector3Array = PackedVector3Array()
 @export_range(0.2, 5.0, 0.1) var walk_speed := 1.25
@@ -26,6 +28,8 @@ var relationship_score := 0.0
 var life_profile: Dictionary = {}
 var _last_visual_age := -1
 var _age_refresh_timer := 0.0
+var _autonomous_brain: Node
+var _brain_goal_lock := 0.0
 @export var citizen_id := ""
 @export var city_id := ""
 @export var occupation := "resident"
@@ -37,11 +41,59 @@ func _ready() -> void:
 	if citizen_id.is_empty():
 		citizen_id = "citizen_" + str(abs(hash(str(position) + ":" + city_id)))
 	_register_life_profile()
+	_setup_autonomous_brain()
 	if route.size() < 2:
 		route = PackedVector3Array([Vector3(-5,0,-5), Vector3(5,0,-5), Vector3(5,0,5), Vector3(-5,0,5)])
 	_target_index = 1
 	personality = _rng.randi_range(1, 5)
 	_decide_goal()
+
+
+func _setup_autonomous_brain() -> void:
+	_autonomous_brain = Node.new()
+	_autonomous_brain.name = "AutonomousDecisionBrain"
+	_autonomous_brain.set_script(AUTONOMOUS_BRAIN_SCRIPT)
+	_autonomous_brain.set("decision_interval", 3.0 + _rng.randf_range(0.0, 2.0))
+	_autonomous_brain.set("game_minutes_per_real_second", 0.35)
+	_autonomous_brain.set("traits", {
+		"curiosity": clampf(0.25 + float(personality) * 0.13, 0.0, 1.0),
+		"ambition": clampf(0.2 + float(_rng.randi_range(0, 7)) * 0.1, 0.0, 1.0),
+		"sociability": clampf(0.2 + float(personality) * 0.15, 0.0, 1.0),
+		"caution": clampf(0.25 + float(_rng.randi_range(0, 6)) * 0.1, 0.0, 1.0)
+	})
+	add_child(_autonomous_brain)
+	_autonomous_brain.connect("intention_changed", _on_brain_intention_changed)
+	_autonomous_brain.call("remember", "spawned_in_city", {"occupation": occupation, "citizen_id": citizen_id}, 0.8)
+
+func _on_brain_intention_changed(intention: String, context: Dictionary) -> void:
+	var mapped_goal := ""
+	match intention:
+		"sleep", "seek_shelter":
+			mapped_goal = "rest"
+		"find_food", "find_water":
+			mapped_goal = "food"
+		"socialize", "respond_to_person":
+			mapped_goal = "social"
+		"work":
+			mapped_goal = "work"
+		"explore", "investigate_opportunity":
+			mapped_goal = "explore"
+		"flee_or_hide":
+			mapped_goal = "avoid_crowd"
+		"idle_observe":
+			mapped_goal = "leisure"
+	if mapped_goal == "":
+		return
+	current_goal = mapped_goal
+	_brain_goal_lock = 5.0
+	_memory.append("brain:" + intention)
+	if _memory.size() > 24:
+		_memory.pop_front()
+
+func receive_world_event(event_name: String, details: Dictionary = {}, urgency: float = 0.5) -> void:
+	remember_event(event_name)
+	if is_instance_valid(_autonomous_brain):
+		_autonomous_brain.call("receive_stimulus", event_name, details, urgency)
 
 func _register_life_profile() -> void:
 	var life_sim := get_tree().get_first_node_in_group("world_life_sim")
@@ -66,7 +118,10 @@ func _physics_process(delta: float) -> void:
 	if _decision_timer >= 2.5:
 		_decision_timer = 0.0
 		_update_needs()
-		_decide_goal()
+		if _brain_goal_lock <= 0.0:
+			_decide_goal()
+		else:
+			_brain_goal_lock = maxf(0.0, _brain_goal_lock - 2.5)
 	_social_scan_timer += delta
 	if _social_scan_timer >= 5.0:
 		_social_scan_timer = 0.0
@@ -86,8 +141,8 @@ func _physics_process(delta: float) -> void:
 	direction.y = 0.0
 	if direction.length() < (1.8 if current_goal == "social" else 0.35):
 		if current_goal == "social" and is_instance_valid(_social_target):
-			_social_target.call("remember_event", "met:" + citizen_id)
-			remember_event("conversation:" + str(_social_target.get("citizen_id")))
+			_social_target.call("receive_world_event", "conversation", {"citizen_id": citizen_id}, 0.7)
+			receive_world_event("conversation", {"citizen_id": str(_social_target.get("citizen_id"))}, 0.7)
 			_social_target = null
 			_pause_remaining = _rng.randf_range(2.0, 5.0)
 			return
@@ -177,7 +232,7 @@ func _scan_social_context() -> void:
 			_social_target = candidate
 
 func get_ai_snapshot() -> Dictionary:
-	return {"id":citizen_id,"goal":current_goal,"energy":_energy,"hunger":_hunger,"social":_social_need,"stress":_stress,"memories":_memory.size(),"decisions":ai_decision_count,"name":str(life_profile.get("name",citizen_id)),"age_years":int(life_profile.get("age_years",30)),"life_stage":str(life_profile.get("life_stage","adult")),"occupation":occupation,"marital_status":str(life_profile.get("marital_status","single")),"children":int(life_profile.get("children_count",0))}
+	return {"id":citizen_id,"goal":current_goal,"brain_intention":str(_autonomous_brain.get("current_intention")) if is_instance_valid(_autonomous_brain) else "unavailable","energy":_energy,"hunger":_hunger,"social":_social_need,"stress":_stress,"memories":_memory.size(),"decisions":ai_decision_count,"name":str(life_profile.get("name",citizen_id)),"age_years":int(life_profile.get("age_years",30)),"life_stage":str(life_profile.get("life_stage","adult")),"occupation":occupation,"marital_status":str(life_profile.get("marital_status","single")),"children":int(life_profile.get("children_count",0))}
 
 func remember_event(event_name: String) -> void:
 	_memory.append(event_name)
@@ -186,6 +241,8 @@ func remember_event(event_name: String) -> void:
 		life_sim.call("record_event", citizen_id, event_name)
 	relationship_score = clampf(relationship_score + 0.02, -1.0, 1.0)
 	if _memory.size() > 24: _memory.pop_front()
+	if is_instance_valid(_autonomous_brain):
+		_autonomous_brain.call("remember", event_name, {"relationship_score": relationship_score}, 0.55)
 
 func get_memory_snapshot() -> PackedStringArray:
 	return PackedStringArray(_memory)
