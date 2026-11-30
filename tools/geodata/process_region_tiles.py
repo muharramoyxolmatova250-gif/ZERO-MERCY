@@ -18,8 +18,8 @@ def main() -> int:
     p.add_argument("--start", type=int, default=0)
     p.add_argument("--count", type=int, default=32)
     p.add_argument("--force", action="store_true")
-    p.add_argument("--strategy", choices=("smart", "complete_ways", "simple"), default="smart",
-                   help="Osmium extraction strategy; smart balances complete ways with bounded-batch speed.")
+    p.add_argument("--strategy", choices=("simple", "smart", "complete_ways"), default="simple",
+                   help="Osmium extraction strategy; simple is fastest for adjacent clipped runtime tiles.")
     a = p.parse_args()
     if not a.source.is_file():
         p.error(f"Source PBF not found: {a.source}")
