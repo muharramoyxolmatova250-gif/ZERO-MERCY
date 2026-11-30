@@ -113,7 +113,9 @@ func report_incident(origin: Vector3, kind: String, instigator: Node = null, sev
 			"hops_left": rumor_hops, "severity": severity, "case_id": case_id
 		})
 		_dispatch_queue.append({"case_id": case_id, "origin": origin, "kind": kind,
-			"severity": severity, "confidence": confidence_score, "remaining": dispatch_delay})
+			"severity": severity, "confidence": confidence_score, "remaining": dispatch_delay,
+			"has_suspect_lead": not recognized_ids.is_empty(),
+			"suspect_last_seen": instigator.global_position if is_instance_valid(instigator) and not recognized_ids.is_empty() else Vector3.ZERO})
 		total_cases_opened += 1
 		case_opened.emit(case_id, confidence_score)
 	total_incidents += 1
@@ -154,6 +156,8 @@ func _dispatch_response(request: Dictionary) -> void:
 		unit.set("case_id", str(request.get("case_id", "")))
 		unit.set("incident_kind", str(request.get("kind", "unknown")))
 		unit.set("target_position", origin)
+		unit.set("has_suspect_lead", bool(request.get("has_suspect_lead", false)))
+		unit.set("search_position", request.get("suspect_last_seen", Vector3.ZERO))
 		unit.set("response_speed", 4.0 + severity * 1.4)
 		var scene := get_tree().current_scene
 		if scene == null:
