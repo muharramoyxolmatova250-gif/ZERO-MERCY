@@ -20,6 +20,7 @@ var _rumor_clock := 0.0
 var _recent_incidents: Dictionary = {}
 var _case_history: Array[Dictionary] = []
 var _case_sequence := 0
+var _player_reputation_by_city: Dictionary = {}
 var total_incidents := 0
 var total_witnesses := 0
 var total_rumor_recipients := 0
@@ -79,6 +80,10 @@ func report_incident(origin: Vector3, kind: String, instigator: Node = null, sev
 			if facing > -0.15 and recognition >= 0.28 and citizen.has_method("observe_player_identity"):
 				citizen.call("observe_player_identity", instigator, distance, recognition, case_id)
 				recognized_ids.append(citizen_id)
+				var witness_city := str(citizen.get("city_id"))
+				if witness_city.is_empty():
+					witness_city = "unknown_district"
+				_player_reputation_by_city[witness_city] = clampf(float(_player_reputation_by_city.get(witness_city, 0.0)) + severity * recognition * 0.08, 0.0, 100.0)
 		witnesses += 1
 		if witnesses >= max_direct_witnesses:
 			break
@@ -196,6 +201,14 @@ func _spread_one_rumor() -> void:
 		rumor["hops_left"] = hops - 1
 		_rumor_queue.append(rumor)
 
+func get_player_reputation(city_id: String = "") -> float:
+	if city_id.is_empty():
+		var highest := 0.0
+		for value in _player_reputation_by_city.values():
+			highest = maxf(highest, float(value))
+		return highest
+	return float(_player_reputation_by_city.get(city_id, 0.0))
+
 func _count_recognized_witnesses() -> int:
 	var total := 0
 	for record in _case_history:
@@ -218,5 +231,6 @@ func get_incident_snapshot() -> Dictionary:
 		"responses_dispatched": total_responses_dispatched,
 		"active_response_units": _active_units.size(),
 		"recognized_player_witnesses_total": _count_recognized_witnesses(),
+		"player_reputation_by_city": _player_reputation_by_city.duplicate(true),
 		"pending_dispatches": _dispatch_queue.size()
 	}
