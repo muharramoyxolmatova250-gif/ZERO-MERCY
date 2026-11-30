@@ -425,3 +425,25 @@ func _relationship_label(impression: Dictionary) -> String:
 	return "stranger"
 
 
+
+
+## Relationship memories soften with time, but repeated contact refreshes them.
+func decay_social_memories(current_day: int, half_life_days: float = 180.0) -> void:
+	var half_life := maxf(1.0, half_life_days)
+	for other_id in social_model.keys():
+		var impression: Dictionary = social_model[other_id]
+		var last_day := int(impression.get("last_interaction_day", -1))
+		if last_day < 0 or current_day <= last_day:
+			continue
+		var elapsed := current_day - maxi(last_day, int(impression.get("last_decay_day", last_day)))
+		if elapsed <= 0:
+			continue
+		var fade := 1.0 - pow(0.5, float(elapsed) / half_life)
+		impression["trust"] = lerpf(float(impression.get("trust", 0.35)), 0.35, fade)
+		impression["warmth"] = lerpf(float(impression.get("warmth", 0.5)), 0.5, fade)
+		impression["respect"] = lerpf(float(impression.get("respect", 0.5)), 0.5, fade)
+		impression["conflict"] = lerpf(float(impression.get("conflict", 0.0)), 0.0, fade * 0.65)
+		impression["familiarity"] = lerpf(float(impression.get("familiarity", 0.0)), 0.0, fade * 0.35)
+		impression["last_decay_day"] = current_day
+		impression["relationship"] = _relationship_label(impression)
+		social_model[other_id] = impression
