@@ -13,6 +13,7 @@ const INVENTORY_UI_SCRIPT := preload("res://scripts/ui/inventory_ui.gd")
 const MISSION_DIRECTOR_SCRIPT := preload("res://scripts/story/mission_objective_director.gd")
 const DIALOGUE_UI_SCRIPT := preload("res://scripts/ui/dialogue_ui.gd")
 const GRAPHICS_PROFILE_SCRIPT := preload("res://scripts/rendering/graphics_profile_manager.gd")
+const CITY_INCIDENT_SCRIPT := preload("res://scripts/world/city_incident_director.gd")
 var _graphics_profile: Node
 const EARTH_OVERVIEW_SCENE := preload("res://scenes/world/earth_overview.tscn")
 var _earth_overview: Node3D
@@ -27,6 +28,7 @@ func _ready() -> void:
  _build_environment()
  _start_world_life_simulation()
  _build_city()
+ _start_city_incident_network()
  var player := PLAYER_SCENE.instantiate() as CharacterBody3D
  player.name = "Dara"
  player.position = Vector3(0, 1.2, 12)
@@ -72,6 +74,14 @@ func _start_phone_ui() -> void:
  phone.name = "DaraPhone"
  phone.set_script(PHONE_UI_SCRIPT)
  add_child(phone)
+
+func _start_city_incident_network() -> void:
+	var director := Node.new()
+	director.name = "CityIncidentDirector"
+	director.add_to_group("city_incident_director")
+	director.set_script(CITY_INCIDENT_SCRIPT)
+	add_child(director)
+
 
 func _start_world_life_simulation() -> void:
  var life_sim := Node.new()
