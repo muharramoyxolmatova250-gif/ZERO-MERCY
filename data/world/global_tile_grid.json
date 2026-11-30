@@ -7,17 +7,20 @@
   "tile_count": 6480000,
   "indexing": "row-major; x=floor((longitude+180)/0.1), y=floor((latitude+90)/0.1), index=y*3600+x",
   "bounds": {
-    "west": -180,
-    "south": -90,
-    "east": 180,
-    "north": 90
+    "west": -180.0,
+    "south": -90.0,
+    "east": 180.0,
+    "north": 90.0
   },
   "bounds_convention": "west/south inclusive, east/north exclusive",
-  "presence_bitmap": {
+  "bitmap": {
     "path": "global_tile_presence.bin",
-    "encoding": "two consecutive bitsets; first OSM, second DEM; bit 1 indicates at least one verified source file",
+    "encoding": "two consecutive little-endian bitsets; bit 1 means at least one verified source file exists",
     "bytes_per_bitset": 810000,
-    "total_bytes": 1620000
+    "osm_offset": 0,
+    "dem_offset": 810000
   },
-  "note": "Every 0.1-degree cell on Earth is represented implicitly. Unset presence bits mean source data has not yet been generated; no empty terrain/city data is fabricated."
+  "osm_cells_with_files": 218,
+  "dem_cells_with_files": 220,
+  "note": "All cells exist implicitly in this grid. Unset bits mean source data is not yet built; they are not fabricated empty terrain or city files."
 }
