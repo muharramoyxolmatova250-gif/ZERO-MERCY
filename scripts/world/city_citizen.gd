@@ -36,6 +36,10 @@ var _incident_direct := false
 var _incident_action := ""
 var _incident_phone_timer := 0.0
 var _incident_media_published := false
+var _knows_dara_identity := false
+var _dara_recognition_confidence := 0.0
+var _last_dara_case_id := ""
+var _dara_last_seen_position := Vector3.ZERO
 @export var citizen_id := ""
 @export var city_id := ""
 @export var occupation := "resident"
@@ -104,6 +108,36 @@ func receive_world_event(event_name: String, details: Dictionary = {}, urgency: 
 		_autonomous_brain.call("receive_stimulus", event_name, details, urgency)
 	if event_name in ["gunshot", "assault", "explosion", "vehicle_crash", "heard_incident"]:
 		_choose_incident_response(event_name, details, urgency)
+
+
+func observe_player_identity(player: Node3D, distance: float, confidence: float, case_id: String) -> void:
+	if not is_instance_valid(player) or not player.is_in_group("player"):
+		return
+	_knows_dara_identity = true
+	_dara_recognition_confidence = maxf(_dara_recognition_confidence, clampf(confidence, 0.0, 1.0))
+	_last_dara_case_id = case_id
+	_dara_last_seen_position = player.global_position
+	remember_event("recognized_dara_at:" + case_id)
+	if is_instance_valid(_autonomous_brain):
+		_autonomous_brain.call("remember", "identified_player_dara", {
+			"case_id": case_id,
+			"confidence": _dara_recognition_confidence,
+			"distance": distance,
+			"last_position": _dara_last_seen_position
+		}, _dara_recognition_confidence)
+	if _dara_recognition_confidence >= 0.55 and _incident_action == "film":
+		_publish_incident_media()
+
+func knows_dara_identity() -> bool:
+	return _knows_dara_identity
+
+func get_dara_recognition_snapshot() -> Dictionary:
+	return {
+		"identified": _knows_dara_identity,
+		"confidence": _dara_recognition_confidence,
+		"last_case_id": _last_dara_case_id,
+		"last_seen_position": _dara_last_seen_position
+	}
 
 
 func _choose_incident_response(event_name: String, details: Dictionary, urgency: float) -> void:
