@@ -54,6 +54,7 @@ func _ready() -> void:
 	var saved_traits: Dictionary = life_profile.get("personality_traits", {})
 	personality = int(round(float(saved_traits.get("sociability", _rng.randf())) * 5.0)) + 1
 	_setup_autonomous_brain()
+	_restore_dara_recognition()
 	if route.size() < 2:
 		route = PackedVector3Array([Vector3(-5,0,-5), Vector3(5,0,-5), Vector3(5,0,5), Vector3(-5,0,5)])
 	_target_index = 1
@@ -127,6 +128,27 @@ func observe_player_identity(player: Node3D, distance: float, confidence: float,
 		}, _dara_recognition_confidence)
 	if _dara_recognition_confidence >= 0.55 and _incident_action == "film":
 		_publish_incident_media()
+
+func _restore_dara_recognition() -> void:
+	var director := get_tree().get_first_node_in_group("city_incident_director")
+	if director == null or not director.has_method("get_recognition_for_citizen"):
+		return
+	var saved: Dictionary = director.call("get_recognition_for_citizen", citizen_id)
+	if saved.is_empty():
+		return
+	var position_data: Variant = saved.get("last_seen_position", [])
+	if typeof(position_data) == TYPE_ARRAY and position_data.size() == 3:
+		_dara_last_seen_position = Vector3(float(position_data[0]), float(position_data[1]), float(position_data[2]))
+	_knows_dara_identity = true
+	_dara_recognition_confidence = clampf(float(saved.get("confidence", 0.0)), 0.0, 1.0)
+	_last_dara_case_id = str(saved.get("case_id", ""))
+	remember_event("remembered_dara_from_past_case:" + _last_dara_case_id)
+	if is_instance_valid(_autonomous_brain):
+		_autonomous_brain.call("remember", "identified_player_dara", {
+			"case_id": _last_dara_case_id,
+			"confidence": _dara_recognition_confidence,
+			"last_position": _dara_last_seen_position
+		}, _dara_recognition_confidence)
 
 func knows_dara_identity() -> bool:
 	return _knows_dara_identity
