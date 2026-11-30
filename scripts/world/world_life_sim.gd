@@ -128,7 +128,7 @@ func register_citizen(citizen_id: String, city_id: String, fallback_occupation: 
         "children_count": local_rng.randi_range(0, 3) if married and age >= 25 else 0,
         "family_id": "family_" + str(abs(hash(citizen_id))) if married else "",
         "money": local_rng.randi_range(50, 250000), "health": local_rng.randf_range(0.65, 1.0),
-        "happiness": local_rng.randf_range(0.35, 0.9), "active": true,
+        "happiness": local_rng.randf_range(0.35, 0.9), "relationships": {}, "active": true,
         "born_day": simulation_day - age * 365, "last_seen_day": simulation_day,
         "last_activity": "commute", "life_events": ["registered_in_world"]
     }
@@ -195,6 +195,21 @@ func record_event(citizen_id: String, event_name: String) -> void:
     profile["life_events"] = events
     resident_profiles[citizen_id] = profile
     _dirty = true
+
+
+func record_relationship(citizen_id: String, other_id: String, affinity: float, trust: float) -> void:
+	if not resident_profiles.has(citizen_id) or other_id.is_empty():
+		return
+	var profile: Dictionary = resident_profiles[citizen_id]
+	var relationships: Dictionary = profile.get("relationships", {})
+	relationships[other_id] = {
+		"affinity": clampf(affinity, -1.0, 1.0),
+		"trust": clampf(trust, 0.0, 1.0),
+		"last_interaction_day": simulation_day
+	}
+	profile["relationships"] = relationships
+	resident_profiles[citizen_id] = profile
+	_dirty = true
 
 func advance_month() -> void:
     simulation_day += 30
