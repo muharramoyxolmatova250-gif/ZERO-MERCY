@@ -1,27 +1,38 @@
 extends Node
-## Local emergent incident network: witnesses perceive events, react, and spread
-## imperfect reports to nearby citizens. This is a simulation layer, not a police AI.
+## Evidence-driven city response: witness reports become cases, then dispatch units.
 signal incident_reported(kind: String, witness_count: int)
+signal case_opened(case_id: String, confidence: float)
+signal response_dispatched(case_id: String, unit_count: int)
 
+const RESPONSE_UNIT_SCRIPT := preload("res://scripts/world/city_response_unit.gd")
 @export var witness_radius := 58.0
 @export var rumor_radius := 34.0
 @export var max_direct_witnesses := 24
 @export var rumor_hops := 2
 @export var rumor_interval := 0.9
+@export var dispatch_delay := 3.5
+@export var max_active_responders := 6
 
 var _rumor_queue: Array[Dictionary] = []
+var _dispatch_queue: Array[Dictionary] = []
+var _active_units: Array[Node] = []
 var _rumor_clock := 0.0
 var _recent_incidents: Dictionary = {}
+var _case_history: Array[Dictionary] = []
+var _case_sequence := 0
 var total_incidents := 0
 var total_witnesses := 0
 var total_rumor_recipients := 0
+var total_cases_opened := 0
+var total_responses_dispatched := 0
 
 func _process(delta: float) -> void:
 	_rumor_clock += delta
-	if _rumor_clock < rumor_interval:
-		return
-	_rumor_clock = 0.0
-	_spread_one_rumor()
+	if _rumor_clock >= rumor_interval:
+		_rumor_clock = 0.0
+		_spread_one_rumor()
+	_update_dispatch_queue(delta)
+	_prune_units()
 
 func report_incident(origin: Vector3, kind: String, instigator: Node = null, severity: float = 0.65) -> void:
 	var now := Time.get_ticks_msec() / 1000.0
@@ -31,8 +42,9 @@ func report_incident(origin: Vector3, kind: String, instigator: Node = null, sev
 	_recent_incidents[cooldown_key] = now
 	var witnesses := 0
 	var visited: Dictionary = {}
-	var citizens := get_tree().get_nodes_in_group("city_citizen")
-	for citizen in citizens:
+	var evidence_strength := 0.0
+	var direct_witness_ids: Array[String] = []
+	for citizen in get_tree().get_nodes_in_group("city_citizen"):
 		if not is_instance_valid(citizen) or not citizen.has_method("receive_world_event"):
 			continue
 		var distance := citizen.global_position.distance_to(origin)
@@ -46,27 +58,92 @@ func report_incident(origin: Vector3, kind: String, instigator: Node = null, sev
 		if citizen_id.is_empty():
 			citizen_id = str(citizen.get_instance_id())
 		visited[citizen_id] = true
+		direct_witness_ids.append(citizen_id)
+		var confidence := clampf((0.45 + falloff * 0.5) * (0.72 + randf() * 0.28), 0.1, 1.0)
+		evidence_strength += confidence
 		citizen.call("receive_world_event", kind, {
 			"origin": origin,
 			"distance": distance,
 			"severity": severity,
+			"confidence": confidence,
+			"case_id": "pending",
 			"direct_witness": true
 		}, clampf(severity * (0.65 + falloff * 0.45), 0.1, 1.0))
 		witnesses += 1
 		if witnesses >= max_direct_witnesses:
 			break
+	_case_sequence += 1
+	var case_id := "ZM-CASE-" + str(_case_sequence).pad_zeros(6)
+	var confidence_score := clampf(evidence_strength / 3.0, 0.0, 1.0)
+	var case_record := {
+		"case_id": case_id,
+		"kind": kind,
+		"origin": origin,
+		"severity": clampf(severity, 0.0, 1.0),
+		"witness_count": witnesses,
+		"witness_ids": direct_witness_ids,
+		"evidence_confidence": confidence_score,
+		"status": "reported" if witnesses > 0 else "unverified",
+		"created_at_seconds": now
+	}
 	if witnesses > 0:
+		_case_history.push_front(case_record)
+		while _case_history.size() > 80:
+			_case_history.pop_back()
 		_rumor_queue.append({
-			"kind": kind,
-			"origin": origin,
-			"visited": visited,
-			"hops_left": rumor_hops,
-			"severity": severity,
-			"source_time": now
+			"kind": kind, "origin": origin, "visited": visited,
+			"hops_left": rumor_hops, "severity": severity, "case_id": case_id
 		})
+		_dispatch_queue.append({"case_id": case_id, "origin": origin, "kind": kind,
+			"severity": severity, "confidence": confidence_score, "remaining": dispatch_delay})
+		total_cases_opened += 1
+		case_opened.emit(case_id, confidence_score)
 	total_incidents += 1
 	total_witnesses += witnesses
 	incident_reported.emit(kind, witnesses)
+
+func _update_dispatch_queue(delta: float) -> void:
+	for i in range(_dispatch_queue.size() - 1, -1, -1):
+		var request: Dictionary = _dispatch_queue[i]
+		request["remaining"] = float(request.get("remaining", 0.0)) - delta
+		_dispatch_queue[i] = request
+		if float(request.remaining) <= 0.0:
+			_dispatch_queue.remove_at(i)
+			_dispatch_response(request)
+
+func _dispatch_response(request: Dictionary) -> void:
+	_prune_units()
+	var available := maxi(0, max_active_responders - _active_units.size())
+	if available <= 0:
+		return
+	var severity := float(request.get("severity", 0.5))
+	var confidence := float(request.get("confidence", 0.0))
+	# Weak evidence still creates a review response; severe incidents attract more units.
+	var count := 1
+	if severity >= 0.7 and confidence >= 0.35:
+		count = 2
+	if severity >= 0.9 and confidence >= 0.65:
+		count = 3
+	count = mini(count, available)
+	for i in range(count):
+		var unit := Node3D.new()
+		unit.name = "CityResponse_" + str(total_responses_dispatched + 1)
+		unit.set_script(RESPONSE_UNIT_SCRIPT)
+		var angle := TAU * float(i) / float(maxi(1, count)) + randf_range(-0.25, 0.25)
+		unit.position = Vector3(cos(angle), 0.0, sin(angle)) * randf_range(28.0, 42.0) + Vector3(request.origin)
+		unit.set("case_id", str(request.case_id))
+		unit.set("incident_kind", str(request.kind))
+		unit.set("target_position", request.origin)
+		unit.set("response_speed", 4.0 + severity * 1.4)
+		get_tree().current_scene.add_child(unit)
+		_active_units.append(unit)
+		total_responses_dispatched += 1
+	response_dispatched.emit(str(request.case_id), count)
+
+func _prune_units() -> void:
+	for i in range(_active_units.size() - 1, -1, -1):
+		if not is_instance_valid(_active_units[i]):
+			_active_units.remove_at(i)
 
 func _spread_one_rumor() -> void:
 	if _rumor_queue.is_empty():
@@ -93,6 +170,7 @@ func _spread_one_rumor() -> void:
 		visited[citizen_id] = true
 		citizen.call("receive_world_event", "heard_incident", {
 			"incident": str(rumor.get("kind", "unknown")),
+			"case_id": str(rumor.get("case_id", "")),
 			"origin": origin,
 			"direct_witness": false
 		}, float(rumor.get("severity", 0.5)) * 0.48)
@@ -105,10 +183,20 @@ func _spread_one_rumor() -> void:
 		rumor["hops_left"] = hops - 1
 		_rumor_queue.append(rumor)
 
+func get_case_history(limit: int = 20) -> Array[Dictionary]:
+	var result: Array[Dictionary] = []
+	for i in range(mini(limit, _case_history.size())):
+		result.append(_case_history[i])
+	return result
+
 func get_incident_snapshot() -> Dictionary:
 	return {
 		"incidents": total_incidents,
 		"direct_witnesses": total_witnesses,
 		"rumor_recipients": total_rumor_recipients,
-		"rumors_in_flight": _rumor_queue.size()
+		"rumors_in_flight": _rumor_queue.size(),
+		"cases_opened": total_cases_opened,
+		"responses_dispatched": total_responses_dispatched,
+		"active_response_units": _active_units.size(),
+		"pending_dispatches": _dispatch_queue.size()
 	}
