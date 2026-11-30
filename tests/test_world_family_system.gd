@@ -7,8 +7,9 @@ func _initialize() -> void:
     _test_shared_time_builds_relationship_bonds()
     _test_childcare_improves_parent_child_bond()
     _test_autonomous_family_care_routine()
+    _test_resident_daily_routine_simulation()
     _test_family_conflict_is_recorded()
-    print("PASS world family system: kinship, household snapshots, shared bonds, childcare, autonomous care routines and conflict.")
+    print("PASS world family system: kinship, household snapshots, shared bonds, childcare, daily life routines, autonomous care and conflict.")
     quit()
 
 func _make_sim():
@@ -91,3 +92,14 @@ func _test_family_conflict_is_recorded() -> void:
     var after := float(sim.get_social_bond("parent_a", "child_a").get("trust", 0.0))
     assert(after < before)
     assert(float(sim.resident_profiles["parent_a"].get("family_stress", 0.0)) > 0.3)
+
+func _test_resident_daily_routine_simulation() -> void:
+    var sim = _make_sim()
+    var result: Dictionary = sim.simulate_resident_daily_life("parent_a", 7)
+    assert(bool(result.get("simulated", false)))
+    assert(int(result.get("days", 0)) == 7)
+    assert(int(sim.resident_profiles["parent_a"].get("daily_routine_days", 0)) == 7)
+    assert(int(sim.resident_profiles["parent_a"].get("meals_recorded", 0)) > 0)
+    assert(int(sim.resident_profiles["parent_a"].get("sleep_cycles_recorded", 0)) > 0)
+    assert(float(sim.resident_profiles["parent_a"].get("hunger", 1.0)) < 1.0)
+    assert(not bool(sim.simulate_resident_daily_life("missing_resident", 2).get("simulated", true)))
