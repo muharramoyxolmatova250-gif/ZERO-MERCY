@@ -11,6 +11,7 @@ MissionManager="*res://scripts/story/mission_manager.gd"
 DialogueManager="*res://scripts/story/dialogue_manager.gd"
 SaveManager="*res://scripts/save/save_manager.gd"
 InventoryManager="*res://scripts/player/inventory_manager.gd"
+CutsceneManager="*res://scripts/story/cutscene_manager.gd"
 
 [display]
 window/size/viewport_width=1920
