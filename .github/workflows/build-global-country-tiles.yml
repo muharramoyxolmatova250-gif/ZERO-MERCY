@@ -1,6 +1,15 @@
 name: Build global ZERO MERCY country tiles
 
 on:
+  # Run on code/config changes in world-build. Generated tile commits are excluded,
+  # so the builder advances itself without an infinite push-trigger loop.
+  push:
+    branches: [world-build]
+    paths:
+      - ".github/workflows/build-global-country-tiles.yml"
+      - "tools/geodata/**"
+      - "tests/test_global_*.py"
+      - "tests/test_osm_urban_tile_bboxes.py"
   workflow_dispatch:
     inputs:
       region_id:
