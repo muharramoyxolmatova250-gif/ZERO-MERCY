@@ -181,7 +181,8 @@ def main() -> int:
         p.error("--tile-deg must be between 0.001 and 1.0")
     if a.output.is_file() and not a.force:
         existing = json.loads(a.output.read_text(encoding="utf-8"))
-        if (existing.get("region_id") == a.region_id
+        if (existing.get("schema_version") == 5
+                and existing.get("region_id") == a.region_id
                 and abs(float(existing.get("tile_deg", -1)) - a.tile_deg) < 1e-9
                 and existing.get("bboxes") and "settlements" in existing
                 and existing.get("priority_anchor") == {"lon": 72.3, "lat": 40.7}):
@@ -208,7 +209,7 @@ def main() -> int:
     for settlement in settlements:
         settlement["region_id"] = a.region_id
     result = {
-        "schema_version": 4, "region_id": a.region_id, "tile_deg": a.tile_deg,
+        "schema_version": 5, "region_id": a.region_id, "tile_deg": a.tile_deg,
         "priority_anchor": {"lon": 72.3, "lat": 40.7},
         "source_pbf": a.source.name, "place_feature_count": len(settlements),
         "road_feature_count": counts.get("road_features", 0),
