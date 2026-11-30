@@ -8,6 +8,7 @@ func _initialize() -> void:
     _test_childcare_improves_parent_child_bond()
     _test_autonomous_family_care_routine()
     _test_resident_daily_routine_simulation()
+    _test_live_resident_needs_sync()
     _test_family_conflict_is_recorded()
     print("PASS world family system: kinship, household snapshots, shared bonds, childcare, daily life routines, autonomous care and conflict.")
     quit()
@@ -103,3 +104,14 @@ func _test_resident_daily_routine_simulation() -> void:
     assert(int(sim.resident_profiles["parent_a"].get("sleep_cycles_recorded", 0)) > 0)
     assert(float(sim.resident_profiles["parent_a"].get("hunger", 1.0)) < 1.0)
     assert(not bool(sim.simulate_resident_daily_life("missing_resident", 2).get("simulated", true)))
+
+func _test_live_resident_needs_sync() -> void:
+    var sim = _make_sim()
+    assert(sim.update_resident_needs("parent_a", {"hunger":0.91,"energy":0.22,"social_need":0.67,"stress":1.4}))
+    var profile: Dictionary = sim.resident_profiles["parent_a"]
+    assert(is_equal_approx(float(profile.get("hunger", 0.0)), 0.91))
+    assert(is_equal_approx(float(profile.get("energy", 0.0)), 0.22))
+    assert(is_equal_approx(float(profile.get("social_need", 0.0)), 0.67))
+    assert(is_equal_approx(float(profile.get("stress", 0.0)), 1.0))
+    assert(int(profile.get("needs_sync_count", 0)) == 1)
+    assert(not sim.update_resident_needs("unknown_resident", {"hunger":0.5}))
