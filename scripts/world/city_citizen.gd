@@ -162,6 +162,29 @@ func get_dara_recognition_snapshot() -> Dictionary:
 	}
 
 
+func _decide_whether_to_report_incident(event_name: String, details: Dictionary, caution: float, kindness: float, urgency: float) -> void:
+	var case_id := str(details.get("case_id", ""))
+	if case_id.is_empty():
+		return
+	var discipline := float(life_profile.get("personality_traits", {}).get("discipline", 0.5))
+	var lawfulness := clampf(caution * 0.35 + kindness * 0.25 + discipline * 0.4, 0.0, 1.0)
+	var roll := _rng.randf()
+	var decision := "silent"
+	if _incident_action == "flee" or _incident_action == "avoid":
+		decision = "silent" if roll < 0.78 else "reported"
+	elif roll < lawfulness * (0.55 + urgency * 0.35):
+		decision = "reported"
+	elif roll > 0.94 and caution < 0.35:
+		decision = "false_report"
+	elif _incident_action == "help" and kindness > 0.7:
+		decision = "reported"
+	elif roll > 0.72:
+		decision = "concealed"
+	var director := get_tree().get_first_node_in_group("city_incident_director")
+	if director != null and director.has_method("record_witness_decision"):
+		director.call("record_witness_decision", case_id, citizen_id, decision, lawfulness)
+	remember_event("witness_decision:" + decision + ":" + case_id)
+
 func _choose_incident_response(event_name: String, details: Dictionary, urgency: float) -> void:
 	var traits: Dictionary = life_profile.get("personality_traits", {})
 	var caution := float(traits.get("caution", 0.5))
@@ -217,6 +240,8 @@ func _choose_incident_response(event_name: String, details: Dictionary, urgency:
 		_autonomous_brain.call("remember", "incident_response:" + _incident_action, {
 			"event": event_name, "direct_witness": _incident_direct, "urgency": urgency
 		}, 0.9 if _incident_direct else 0.55)
+	if _incident_direct:
+		_decide_whether_to_report_incident(event_name, details, caution, kindness, urgency)
 
 
 func _record_social_interaction(other: Node3D) -> void:
