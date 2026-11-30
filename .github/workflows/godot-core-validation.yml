@@ -20,6 +20,8 @@ jobs:
           include-templates: false
       - name: Test geographic tile planner
         run: python tools/geodata/test_geodata_pipeline.py
+      - name: Validate global Earth country coverage
+        run: python tools/geodata/validate_global_earth.py data/geodata/world-110m.geojson
       - name: Import and parse project
         run: godot --headless --editor --path . --quit
       - name: Smoke-test Earth globe, DEM terrain and cyberpunk city
