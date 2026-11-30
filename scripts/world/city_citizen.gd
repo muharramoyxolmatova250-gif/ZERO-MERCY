@@ -97,6 +97,31 @@ func receive_world_event(event_name: String, details: Dictionary = {}, urgency: 
 	if is_instance_valid(_autonomous_brain):
 		_autonomous_brain.call("receive_stimulus", event_name, details, urgency)
 
+
+func _record_social_interaction(other: Node3D) -> void:
+	if not is_instance_valid(other):
+		return
+	var other_id := str(other.get("citizen_id"))
+	if other_id.is_empty():
+		return
+	var affinity_delta := 0.025 + float(life_profile.get("personality_traits", {}).get("kindness", 0.5)) * 0.025
+	relationship_score = clampf(relationship_score + affinity_delta, -1.0, 1.0)
+	if is_instance_valid(_autonomous_brain):
+		_autonomous_brain.call("set_relationship", other_id, relationship_score, clampf(0.5 + relationship_score * 0.5, 0.0, 1.0))
+		_autonomous_brain.call("report_action_result", true, "social_interaction", {"other_id": other_id}, "socialize")
+		_autonomous_brain.call("remember", "conversation_with:" + other_id, {"affinity": relationship_score}, 0.7)
+	if other.has_method("_receive_social_interaction"):
+		other.call("_receive_social_interaction", citizen_id, affinity_delta)
+	receive_world_event("conversation", {"other_id": other_id}, 0.7)
+
+
+func _receive_social_interaction(other_id: String, affinity_delta: float) -> void:
+	relationship_score = clampf(relationship_score + affinity_delta, -1.0, 1.0)
+	if is_instance_valid(_autonomous_brain):
+		_autonomous_brain.call("set_relationship", other_id, relationship_score, clampf(0.5 + relationship_score * 0.5, 0.0, 1.0))
+		_autonomous_brain.call("remember", "conversation_with:" + other_id, {"affinity": relationship_score}, 0.7)
+	receive_world_event("conversation", {"other_id": other_id}, 0.65)
+
 func _register_life_profile() -> void:
 	var life_sim := get_tree().get_first_node_in_group("world_life_sim")
 	if life_sim == null or not life_sim.has_method("register_citizen"):
@@ -143,8 +168,7 @@ func _physics_process(delta: float) -> void:
 	direction.y = 0.0
 	if direction.length() < (1.8 if current_goal == "social" else 0.35):
 		if current_goal == "social" and is_instance_valid(_social_target):
-			_social_target.call("receive_world_event", "conversation", {"citizen_id": citizen_id}, 0.7)
-			receive_world_event("conversation", {"citizen_id": str(_social_target.get("citizen_id"))}, 0.7)
+			_record_social_interaction(_social_target)
 			_social_target = null
 			_pause_remaining = _rng.randf_range(2.0, 5.0)
 			return
