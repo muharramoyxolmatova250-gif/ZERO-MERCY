@@ -194,10 +194,13 @@ func _daylight_factor() -> float:
 	return 1.0 if hour >= 6 and hour <= 20 else 0.25
 
 
-func report_action_result(success: bool, outcome: String, details: Dictionary = {}) -> void:
-	remember("action:" + outcome, {"success": success, "details": details}, 0.65 if not success else 0.35)
+func report_action_result(success: bool, outcome: String, details: Dictionary = {}, performed_intention: String = "") -> void:
+	remember("action:" + outcome, {"success": success, "details": details, "intention": performed_intention}, 0.65 if not success else 0.35)
 	if success:
-		match current_intention:
+		# Physical controllers may execute a mapped goal rather than the brain's
+		# latest intention. Use the reported action so the correct need is restored.
+		var resolved_intention := performed_intention if not performed_intention.is_empty() else current_intention
+		match resolved_intention:
 			"sleep":
 				set_need("energy", float(needs["energy"]) + 35.0)
 			"find_food":
