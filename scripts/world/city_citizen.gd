@@ -36,6 +36,7 @@ var _social_need := 0.4
 var _curiosity := 0.5
 var _decision_timer := 0.0
 var _social_scan_timer := 0.0
+var _social_memory_decay_timer := 0.0
 var _social_target: Node3D
 var _stress := 0.15
 var _crime_flee_timer := 0.0
@@ -191,6 +192,10 @@ func _physics_process(delta: float) -> void:
 			_pause_remaining = 1.5
 		return
 	_cognition.update_emotions(delta, _stress < 0.45, 0.35 if _social_need < 0.35 else 0.0)
+	_social_memory_decay_timer += delta
+	if _social_memory_decay_timer >= 10.0:
+		_social_memory_decay_timer = 0.0
+		_cognition.decay_social_memories(int(life_profile.get("simulation_day", 0)))
 	_age_refresh_timer += delta
 	if _age_refresh_timer >= 10.0:
 		_age_refresh_timer = 0.0
@@ -251,7 +256,7 @@ func _physics_process(delta: float) -> void:
 			var shared_topic := _dialogue.suggest_topic()
 			_dialogue.remember_conversation(other_id, shared_topic, greeting, other_reply)
 			_dialogue.remember_conversation(other_id, shared_topic, own_reply, closing_line)
-			_cognition.update_social_impression(other_id, "friendly_chat", 0.62)
+			_cognition.update_social_impression(other_id, "friendly_chat", 0.62, int(life_profile.get("simulation_day", 0)))
 			_social_target.call("remember_event", "dialogue:" + citizen_id)
 			var life_sim := get_tree().get_first_node_in_group("world_life_sim")
 			if life_sim != null and life_sim.has_method("record_social_interaction"):
