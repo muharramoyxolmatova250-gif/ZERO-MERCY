@@ -128,32 +128,32 @@ func _caption_for(topic: String, city: String) -> String:
   "street_art": return "Fresh street art spotted in "+city+"."
   _: return "Live update from "+city+"."
 func publish_incident_video(citizen_id: String, citizen_name: String, city: String, incident: String, direct_witness: bool) -> void:
-	var caption := citizen_name + " uploaded a street recording near " + city + "."
-	if incident == "gunshot":
-		caption = "Residents report gunfire in " + city + ". A street recording is spreading."
-	elif incident == "explosion":
-		caption = "An explosion was recorded by a resident in " + city + "."
-	elif incident == "assault":
-		caption = "A resident uploaded footage of a violent incident in " + city + "."
-	var post := {
-		"post_id": "ZM-INC-" + str(simulation_day) + "-" + str(simulation_hour) + "-" + str(total_generated_posts),
-		"city": city,
-		"author_id": citizen_id,
-		"author_name": citizen_name,
-		"topic": "incident_video",
-		"incident": incident,
-		"direct_witness": direct_witness,
-		"likes": 0,
-		"comments": 0,
-		"created_day": simulation_day,
-		"created_hour": simulation_hour,
-		"caption": caption,
-		"video": true
-	}
-	social_feed.push_front(post)
-	total_generated_posts += 1
-	while social_feed.size() > 300:
-		social_feed.pop_back()
+ var caption := citizen_name + " uploaded a street recording near " + city + "."
+ if incident == "gunshot":
+ 	caption = "Residents report gunfire in " + city + ". A street recording is spreading."
+ elif incident == "explosion":
+ 	caption = "An explosion was recorded by a resident in " + city + "."
+ elif incident == "assault":
+ 	caption = "A resident uploaded footage of a violent incident in " + city + "."
+ var post := {
+ 	"post_id": "ZM-INC-" + str(simulation_day) + "-" + str(simulation_hour) + "-" + str(total_generated_posts),
+ 	"city": city,
+ 	"author_id": citizen_id,
+ 	"author_name": citizen_name,
+ 	"topic": "incident_video",
+ 	"incident": incident,
+ 	"direct_witness": direct_witness,
+ 	"likes": 0,
+ 	"comments": 0,
+ 	"created_day": simulation_day,
+ 	"created_hour": simulation_hour,
+ 	"caption": caption,
+ 	"video": true
+ }
+ social_feed.push_front(post)
+ total_generated_posts += 1
+ while social_feed.size() > 300:
+ 	social_feed.pop_back()
 
 
 func get_world_society_snapshot() -> Dictionary:
