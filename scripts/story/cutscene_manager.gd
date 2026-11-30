@@ -190,13 +190,14 @@ func _advance_step() -> void:
 func _set_camera_shot(config: Variant) -> void:
 	if typeof(config) != TYPE_DICTIONARY:
 		return
-	var player := get_tree().get_first_node_in_group("player")
-	_camera = player.get_node_or_null("CameraPivot/Camera3D") as Camera3D if player != null else null
-	if _camera == null:
-		return
-	_camera_home_position = _camera.position
-	_camera_home_rotation = _camera.rotation
-	_camera_home_fov = _camera.fov
+	if not is_instance_valid(_camera):
+		var player := get_tree().get_first_node_in_group("player")
+		_camera = player.get_node_or_null("CameraPivot/Camera3D") as Camera3D if player != null else null
+		if _camera == null:
+			return
+		_camera_home_position = _camera.position
+		_camera_home_rotation = _camera.rotation
+		_camera_home_fov = _camera.fov
 	_camera_from_position = _camera.position
 	_camera_from_rotation = _camera.rotation
 	_camera_from_fov = _camera.fov
