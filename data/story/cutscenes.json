@@ -5,17 +5,38 @@
       {
         "speaker": "ZERO LINK // SYSTEM",
         "subtitle": "GLOBAL NETWORK CONNECTION ESTABLISHED.",
-        "duration": 3.2
+        "duration": 3.2,
+        "camera": {
+          "x": 0,
+          "y": 0.1,
+          "z": 0.3,
+          "yaw": -4,
+          "fov": 68
+        }
       },
       {
         "speaker": "UNKNOWN VOICE",
         "subtitle": "Dara... if you can hear this, do not trust the people who come looking for you.",
-        "duration": 5.5
+        "duration": 5.5,
+        "camera": {
+          "x": 0.1,
+          "y": 0,
+          "z": -0.4,
+          "yaw": 5,
+          "fov": 62
+        }
       },
       {
         "speaker": "ZERO LINK // SYSTEM",
         "subtitle": "INCOMING TRANSMISSION ENDED. NEW OBJECTIVE AVAILABLE.",
-        "duration": 3.8
+        "duration": 3.8,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "z": 0,
+          "yaw": 0,
+          "fov": 75
+        }
       }
     ]
   },
@@ -32,12 +53,26 @@
       {
         "speaker": "ZERO LINK // SYSTEM",
         "subtitle": "MISSION COMPLETE. ENCRYPTED TRACE DETECTED.",
-        "duration": 3.5
+        "duration": 3.5,
+        "camera": {
+          "x": -0.2,
+          "y": 0.15,
+          "z": -0.3,
+          "yaw": -7,
+          "fov": 62
+        }
       },
       {
         "speaker": "DARA",
         "subtitle": "Someone knew I would find that signal. This was never an accident.",
-        "duration": 4.5
+        "duration": 4.5,
+        "camera": {
+          "x": 0.2,
+          "y": 0.1,
+          "z": -0.2,
+          "yaw": 6,
+          "fov": 58
+        }
       }
     ]
   },
@@ -47,12 +82,26 @@
       {
         "speaker": "DARA",
         "subtitle": "You sold us out. Every name on that list was a real person.",
-        "duration": 4.2
+        "duration": 4.2,
+        "camera": {
+          "x": 0.25,
+          "y": 0.05,
+          "z": -0.35,
+          "yaw": 9,
+          "fov": 60
+        }
       },
       {
         "speaker": "UNKNOWN CONTACT",
         "subtitle": "Then you finally understand what this city costs.",
-        "duration": 4.2
+        "duration": 4.2,
+        "camera": {
+          "x": -0.25,
+          "y": 0.1,
+          "z": -0.2,
+          "yaw": -10,
+          "fov": 58
+        }
       }
     ]
   },
@@ -62,12 +111,26 @@
       {
         "speaker": "ARCHIVE AI",
         "subtitle": "BIOLOGICAL MATCH CONFIRMED. IDENTITY RECORDS WERE ALTERED.",
-        "duration": 4
+        "duration": 4,
+        "camera": {
+          "x": 0,
+          "y": 0.25,
+          "z": -0.5,
+          "pitch": -4,
+          "fov": 55
+        }
       },
       {
         "speaker": "DARA",
         "subtitle": "My whole life was built on a lie.",
-        "duration": 3.8
+        "duration": 3.8,
+        "camera": {
+          "x": 0.1,
+          "y": 0,
+          "z": -0.25,
+          "yaw": 4,
+          "fov": 58
+        }
       }
     ]
   },
@@ -77,12 +140,26 @@
       {
         "speaker": "ZERO LINK // SYSTEM",
         "subtitle": "GLOBAL AUTHORITY TRANSFER REQUEST IS PENDING.",
-        "duration": 3.8
+        "duration": 3.8,
+        "camera": {
+          "x": 0,
+          "y": 0.2,
+          "z": -0.6,
+          "pitch": -3,
+          "fov": 54
+        }
       },
       {
         "speaker": "DARA",
         "subtitle": "If I take control, who gets to decide what happens next?",
-        "duration": 4.5
+        "duration": 4.5,
+        "camera": {
+          "x": 0,
+          "y": 0.05,
+          "z": -0.25,
+          "yaw": -5,
+          "fov": 60
+        }
       }
     ]
   },
@@ -92,12 +169,26 @@
       {
         "speaker": "ZERO LINK // SYSTEM",
         "subtitle": "NETWORK SHUTDOWN CONFIRMED. CITY SYSTEMS ENTERING MANUAL MODE.",
-        "duration": 4
+        "duration": 4,
+        "camera": {
+          "x": 0,
+          "y": 0.3,
+          "z": -0.6,
+          "pitch": -5,
+          "fov": 56
+        }
       },
       {
         "speaker": "DARA",
         "subtitle": "Now the world has to choose for itself.",
-        "duration": 4
+        "duration": 4,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "z": 0,
+          "yaw": 0,
+          "fov": 72
+        }
       }
     ]
   }
