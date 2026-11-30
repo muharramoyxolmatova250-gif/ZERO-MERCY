@@ -40,6 +40,8 @@ func report_incident(origin: Vector3, kind: String, instigator: Node = null, sev
 	if float(_recent_incidents.get(cooldown_key, -100.0)) + 0.35 > now:
 		return
 	_recent_incidents[cooldown_key] = now
+	_case_sequence += 1
+	var case_id := "ZM-CASE-" + str(_case_sequence).pad_zeros(6)
 	var witnesses := 0
 	var visited: Dictionary = {}
 	var evidence_strength := 0.0
@@ -66,14 +68,12 @@ func report_incident(origin: Vector3, kind: String, instigator: Node = null, sev
 			"distance": distance,
 			"severity": severity,
 			"confidence": confidence,
-			"case_id": "pending",
+			"case_id": case_id,
 			"direct_witness": true
 		}, clampf(severity * (0.65 + falloff * 0.45), 0.1, 1.0))
 		witnesses += 1
 		if witnesses >= max_direct_witnesses:
 			break
-	_case_sequence += 1
-	var case_id := "ZM-CASE-" + str(_case_sequence).pad_zeros(6)
 	var confidence_score := clampf(evidence_strength / 3.0, 0.0, 1.0)
 	var case_record := {
 		"case_id": case_id,
