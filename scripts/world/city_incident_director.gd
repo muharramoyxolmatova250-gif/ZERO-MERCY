@@ -26,6 +26,10 @@ var total_witnesses := 0
 var total_rumor_recipients := 0
 var total_cases_opened := 0
 var total_responses_dispatched := 0
+const INTELLIGENCE_SAVE_PATH := "user://zero_mercy_city_intelligence.json"
+
+func _ready() -> void:
+	_load_intelligence()
 
 func _process(delta: float) -> void:
 	_rumor_clock += delta
@@ -114,6 +118,7 @@ func report_incident(origin: Vector3, kind: String, instigator: Node = null, sev
 		case_opened.emit(case_id, confidence_score)
 	total_incidents += 1
 	total_witnesses += witnesses
+	_save_intelligence()
 	incident_reported.emit(kind, witnesses)
 
 func _update_dispatch_queue(delta: float) -> void:
@@ -200,6 +205,52 @@ func _spread_one_rumor() -> void:
 		rumor["visited"] = visited
 		rumor["hops_left"] = hops - 1
 		_rumor_queue.append(rumor)
+
+func _save_intelligence() -> void:
+	var saved_cases: Array[Dictionary] = []
+	for record in _case_history:
+		var saved := record.duplicate(true)
+		var origin: Vector3 = record.get("origin", Vector3.ZERO)
+		saved["origin"] = [origin.x, origin.y, origin.z]
+		saved_cases.append(saved)
+	var document := {
+		"version": 1,
+		"case_sequence": _case_sequence,
+		"player_reputation_by_city": _player_reputation_by_city,
+		"case_history": saved_cases
+	}
+	var file := FileAccess.open(INTELLIGENCE_SAVE_PATH, FileAccess.WRITE)
+	if file == null:
+		push_warning("Could not persist city intelligence: " + str(FileAccess.get_open_error()))
+		return
+	file.store_string(JSON.stringify(document))
+
+func _load_intelligence() -> void:
+	if not FileAccess.file_exists(INTELLIGENCE_SAVE_PATH):
+		return
+	var file := FileAccess.open(INTELLIGENCE_SAVE_PATH, FileAccess.READ)
+	if file == null:
+		return
+	var parsed: Variant = JSON.parse_string(file.get_as_text())
+	if typeof(parsed) != TYPE_DICTIONARY or int(parsed.get("version", -1)) != 1:
+		return
+	_case_sequence = maxi(0, int(parsed.get("case_sequence", 0)))
+	var reputation: Variant = parsed.get("player_reputation_by_city", {})
+	if typeof(reputation) == TYPE_DICTIONARY:
+		_player_reputation_by_city = reputation
+	var saved_cases: Variant = parsed.get("case_history", [])
+	if typeof(saved_cases) != TYPE_ARRAY:
+		return
+	for saved_case in saved_cases:
+		if typeof(saved_case) != TYPE_DICTIONARY:
+			continue
+		var record: Dictionary = saved_case.duplicate(true)
+		var origin_data: Variant = record.get("origin", [])
+		if typeof(origin_data) == TYPE_ARRAY and origin_data.size() == 3:
+			record["origin"] = Vector3(float(origin_data[0]), float(origin_data[1]), float(origin_data[2]))
+		_case_history.append(record)
+		if _case_history.size() >= 80:
+			break
 
 func get_player_reputation(city_id: String = "") -> float:
 	if city_id.is_empty():
