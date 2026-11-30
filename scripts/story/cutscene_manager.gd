@@ -1,0 +1,161 @@
+extends CanvasLayer
+## Data-driven cinematic sequence and in-game video playback for ZERO MERCY.
+signal sequence_started(sequence_id: String)
+signal sequence_step_changed(sequence_id: String, step_index: int)
+signal sequence_finished(sequence_id: String)
+signal video_started(path: String)
+
+const CUTSCENES_PATH := "res://data/story/cutscenes.json"
+var definitions: Dictionary = {}
+var active_sequence_id := ""
+var _steps: Array = []
+var _step_index := -1
+var _elapsed := 0.0
+var _paused_world := false
+var _root: Control
+var _video: VideoStreamPlayer
+var _shade: ColorRect
+var _speaker: Label
+var _subtitle: Label
+var _hint: Label
+
+func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	_load_definitions()
+	_build_player()
+
+func _load_definitions() -> void:
+	if not FileAccess.file_exists(CUTSCENES_PATH):
+		return
+	var file := FileAccess.open(CUTSCENES_PATH, FileAccess.READ)
+	if file == null:
+		return
+	var parsed: Variant = JSON.parse_string(file.get_as_text())
+	if typeof(parsed) == TYPE_DICTIONARY:
+		definitions = parsed
+
+func _build_player() -> void:
+	_root = Control.new()
+	_root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_root.mouse_filter = Control.MOUSE_FILTER_STOP
+	add_child(_root)
+	_video = VideoStreamPlayer.new()
+	_video.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_video.expand = true
+	_video.process_mode = Node.PROCESS_MODE_ALWAYS
+	_root.add_child(_video)
+	_shade = ColorRect.new()
+	_shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_shade.color = Color(0.005, 0.008, 0.02, 0.72)
+	_root.add_child(_shade)
+	var stack := VBoxContainer.new()
+	stack.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
+	stack.anchor_left = 0.08
+	stack.anchor_right = 0.92
+	stack.anchor_top = 0.68
+	stack.anchor_bottom = 0.94
+	stack.add_theme_constant_override("separation", 8)
+	_root.add_child(stack)
+	_speaker = Label.new()
+	_speaker.add_theme_color_override("font_color", Color(0.1, 0.9, 1.0))
+	_speaker.add_theme_font_size_override("font_size", 18)
+	stack.add_child(_speaker)
+	_subtitle = Label.new()
+	_subtitle.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_subtitle.add_theme_color_override("font_color", Color(0.94, 0.97, 1.0))
+	_subtitle.add_theme_font_size_override("font_size", 26)
+	stack.add_child(_subtitle)
+	_hint = Label.new()
+	_hint.text = "C  //  SKIP CINEMATIC"
+	_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	_hint.add_theme_color_override("font_color", Color(0.35, 0.72, 0.82))
+	stack.add_child(_hint)
+	_root.visible = false
+
+func play_sequence(sequence_id: String, pause_world: bool = true) -> bool:
+	if active_sequence_id != "" or not definitions.has(sequence_id):
+		return false
+	var sequence: Dictionary = definitions[sequence_id]
+	var steps: Variant = sequence.get("steps", [])
+	if typeof(steps) != TYPE_ARRAY or steps.is_empty():
+		return false
+	active_sequence_id = sequence_id
+	_steps = steps
+	_step_index = -1
+	_elapsed = 0.0
+	_paused_world = pause_world
+	if pause_world:
+		get_tree().paused = true
+	_root.visible = true
+	sequence_started.emit(sequence_id)
+	_advance_step()
+	return true
+
+func play_video(path: String, pause_world: bool = true) -> bool:
+	if active_sequence_id != "" or not ResourceLoader.exists(path):
+		return false
+	active_sequence_id = "__video__"
+	_steps = [{"video": path, "duration": 3600.0, "subtitle": "", "speaker": ""}]
+	_step_index = -1
+	_paused_world = pause_world
+	if pause_world:
+		get_tree().paused = true
+	_root.visible = true
+	sequence_started.emit(active_sequence_id)
+	_advance_step()
+	return true
+
+func _process(delta: float) -> void:
+	if active_sequence_id == "":
+		return
+	_elapsed += delta
+	var step: Dictionary = _steps[_step_index]
+	var duration := maxf(0.1, float(step.get("duration", 4.0)))
+	if _elapsed >= duration:
+		_advance_step()
+
+func _unhandled_input(event: InputEvent) -> void:
+	if active_sequence_id == "":
+		return
+	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_C:
+		finish_sequence()
+		get_viewport().set_input_as_handled()
+
+func _advance_step() -> void:
+	_step_index += 1
+	if _step_index >= _steps.size():
+		finish_sequence()
+		return
+	var step: Dictionary = _steps[_step_index]
+	_elapsed = 0.0
+	_speaker.text = str(step.get("speaker", "")).to_upper()
+	_subtitle.text = str(step.get("subtitle", ""))
+	var video_path := str(step.get("video", ""))
+	if video_path != "" and ResourceLoader.exists(video_path):
+		var stream := load(video_path) as VideoStream
+		if stream != null:
+			_video.stream = stream
+			_video.play()
+			video_started.emit(video_path)
+		else:
+			_video.stop()
+	else:
+		_video.stop()
+	sequence_step_changed.emit(active_sequence_id, _step_index)
+
+func finish_sequence() -> void:
+	if active_sequence_id == "":
+		return
+	var finished_id := active_sequence_id
+	_video.stop()
+	_root.visible = false
+	active_sequence_id = ""
+	_steps.clear()
+	_step_index = -1
+	if _paused_world:
+		get_tree().paused = false
+	_paused_world = false
+	sequence_finished.emit(finished_id)
+
+func is_playing() -> bool:
+	return active_sequence_id != ""
