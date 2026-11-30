@@ -21,6 +21,7 @@ var _recent_incidents: Dictionary = {}
 var _case_history: Array[Dictionary] = []
 var _case_sequence := 0
 var _player_reputation_by_city: Dictionary = {}
+var _recognized_citizen_memory: Dictionary = {}
 var total_incidents := 0
 var total_witnesses := 0
 var total_rumor_recipients := 0
@@ -83,6 +84,13 @@ func report_incident(origin: Vector3, kind: String, instigator: Node = null, sev
 			var recognition := clampf(confidence * (0.55 + maxf(facing, 0.0) * 0.45), 0.0, 1.0)
 			if facing > -0.15 and recognition >= 0.28 and citizen.has_method("observe_player_identity"):
 				citizen.call("observe_player_identity", instigator, distance, recognition, case_id)
+				_recognized_citizen_memory[citizen_id] = {
+					"confidence": recognition,
+					"case_id": case_id,
+					"last_seen_position": [instigator.global_position.x, instigator.global_position.y, instigator.global_position.z],
+					"city_id": str(citizen.get("city_id")),
+					"last_seen_unix": int(Time.get_unix_time_from_system())
+				}
 				recognized_ids.append(citizen_id)
 				var witness_city := str(citizen.get("city_id"))
 				if witness_city.is_empty():
@@ -221,6 +229,7 @@ func _save_intelligence() -> void:
 		"version": 1,
 		"case_sequence": _case_sequence,
 		"player_reputation_by_city": _player_reputation_by_city,
+		"recognized_citizen_memory": _recognized_citizen_memory,
 		"case_history": saved_cases
 	}
 	var file := FileAccess.open(INTELLIGENCE_SAVE_PATH, FileAccess.WRITE)
@@ -242,6 +251,9 @@ func _load_intelligence() -> void:
 	var reputation: Variant = parsed.get("player_reputation_by_city", {})
 	if typeof(reputation) == TYPE_DICTIONARY:
 		_player_reputation_by_city = reputation
+	var identity_memory: Variant = parsed.get("recognized_citizen_memory", {})
+	if typeof(identity_memory) == TYPE_DICTIONARY:
+		_recognized_citizen_memory = identity_memory
 	var saved_cases: Variant = parsed.get("case_history", [])
 	if typeof(saved_cases) != TYPE_ARRAY:
 		return
@@ -255,6 +267,12 @@ func _load_intelligence() -> void:
 		_case_history.append(record)
 		if _case_history.size() >= 80:
 			break
+
+func get_recognition_for_citizen(citizen_id: String) -> Dictionary:
+	var memory: Variant = _recognized_citizen_memory.get(citizen_id, {})
+	if typeof(memory) != TYPE_DICTIONARY:
+		return {}
+	return memory.duplicate(true)
 
 func get_player_reputation(city_id: String = "") -> float:
 	if city_id.is_empty():
