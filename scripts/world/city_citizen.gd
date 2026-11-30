@@ -361,7 +361,6 @@ func _sync_live_needs_to_world() -> void:
 		"curiosity":_curiosity
 	})
 
-
 func _process_autonomous_economic_life() -> void:
 	var life_sim := get_tree().get_first_node_in_group("world_life_sim")
 	if life_sim == null:
