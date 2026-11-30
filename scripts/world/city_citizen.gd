@@ -1246,7 +1246,13 @@ func _remember_personal_activity_outcome(goal_id: String, satisfaction: float) -
 func _record_autonomous_family_time(goal_id: String) -> void:
 	if goal_id != "spend_time_with_family": return
 	var life_sim := get_tree().get_first_node_in_group("world_life_sim")
-	if life_sim != null and life_sim.has_method("record_family_interaction"):
+	if life_sim == null:
+		return
+	if life_sim.has_method("record_family_care_routine"):
+		var care_result: Dictionary = life_sim.call("record_family_care_routine", citizen_id, "autonomous_family_time")
+		if bool(care_result.get("recorded", false)):
+			remember_event("family_care_routine_completed:" + str(care_result.get("children_cared", 0)))
+	elif life_sim.has_method("record_family_interaction"):
 		life_sim.call("record_family_interaction", citizen_id, "autonomous_family_time")
 
 func _record_autonomous_social_progress(goal_id: String) -> void:
