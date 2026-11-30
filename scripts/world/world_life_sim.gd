@@ -107,11 +107,20 @@ func register_citizen(citizen_id: String, city_id: String, fallback_occupation: 
     elif job == "resident" or job.is_empty():
         job = JOBS[local_rng.randi_range(0, JOBS.size() - 1)]
     var married := age >= 22 and age <= 62 and local_rng.randf() < 0.48
+    var personality_traits := {
+        "curiosity": local_rng.randf_range(0.05, 0.98),
+        "ambition": local_rng.randf_range(0.05, 0.98),
+        "sociability": local_rng.randf_range(0.05, 0.98),
+        "caution": local_rng.randf_range(0.05, 0.98),
+        "kindness": local_rng.randf_range(0.05, 0.98),
+        "discipline": local_rng.randf_range(0.05, 0.98)
+    }
     var profile := {
         "id": citizen_id, "name": FIRST_NAMES[local_rng.randi_range(0, FIRST_NAMES.size() - 1)] + " " + LAST_NAMES[local_rng.randi_range(0, LAST_NAMES.size() - 1)],
         "city": city_id, "sex": sex,
         "age_days": age * 365 + local_rng.randi_range(0, 364), "age_years": age,
         "life_stage": stage, "occupation": job,
+        "personality_traits": personality_traits,
         "education": _education_for_age(age, local_rng),
         "school": SCHOOLS[local_rng.randi_range(0, SCHOOLS.size() - 1)] if stage == "student" else "",
         "marital_status": "married" if married else "single",
