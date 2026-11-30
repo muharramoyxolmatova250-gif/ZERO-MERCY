@@ -6,7 +6,7 @@ from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-FEATURE_FILTER = "nwr/place=city,town,village,hamlet w/highway"
+FEATURE_FILTER = "nwr/place=city,town,village,hamlet w/highway=motorway,motorway_link,trunk,trunk_link,primary,primary_link,secondary,secondary_link,tertiary,tertiary_link,unclassified,residential,living_street,service,track,road"
 
 def _centroid(geometry: dict) -> tuple[float, float] | None:
     kind = geometry.get("type")
