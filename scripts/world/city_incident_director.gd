@@ -58,10 +58,10 @@ func report_incident(origin: Vector3, kind: String, instigator: Node = null, sev
 	for citizen in get_tree().get_nodes_in_group("city_citizen"):
 		if not is_instance_valid(citizen) or not citizen.has_method("receive_world_event"):
 			continue
-		var distance := citizen.global_position.distance_to(origin)
+		var distance: float = citizen.global_position.distance_to(origin)
 		if distance > witness_radius:
 			continue
-		var falloff := 1.0 - distance / witness_radius
+		var falloff: float = 1.0 - distance / witness_radius
 		var perception := clampf(0.38 + falloff * 0.58, 0.15, 0.98)
 		if randf() > perception:
 			continue
@@ -81,8 +81,8 @@ func report_incident(origin: Vector3, kind: String, instigator: Node = null, sev
 			"direct_witness": true
 		}, clampf(severity * (0.65 + falloff * 0.45), 0.1, 1.0))
 		if is_instance_valid(instigator) and instigator.is_in_group("player") and distance <= 26.0:
-			var to_dara := (instigator.global_position - citizen.global_position).normalized()
-			var facing := -citizen.global_transform.basis.z.dot(to_dara)
+			var to_dara: Vector3 = (instigator.global_position - citizen.global_position).normalized()
+			var facing: float = -citizen.global_transform.basis.z.dot(to_dara)
 			var recognition := clampf(confidence * (0.55 + maxf(facing, 0.0) * 0.45), 0.0, 1.0)
 			if facing > -0.15 and recognition >= 0.28 and citizen.has_method("observe_player_identity"):
 				citizen.call("observe_player_identity", instigator, distance, recognition, case_id)
