@@ -30,6 +30,11 @@ var _last_visual_age := -1
 var _age_refresh_timer := 0.0
 var _autonomous_brain: Node
 var _brain_goal_lock := 0.0
+var _incident_response_remaining := 0.0
+var _incident_target := Vector3.ZERO
+var _incident_direct := false
+var _incident_action := ""
+var _incident_phone_timer := 0.0
 @export var citizen_id := ""
 @export var city_id := ""
 @export var occupation := "resident"
@@ -96,6 +101,64 @@ func receive_world_event(event_name: String, details: Dictionary = {}, urgency: 
 	remember_event(event_name)
 	if is_instance_valid(_autonomous_brain):
 		_autonomous_brain.call("receive_stimulus", event_name, details, urgency)
+	if event_name in ["gunshot", "assault", "explosion", "vehicle_crash", "heard_incident"]:
+		_choose_incident_response(event_name, details, urgency)
+
+
+func _choose_incident_response(event_name: String, details: Dictionary, urgency: float) -> void:
+	var traits: Dictionary = life_profile.get("personality_traits", {})
+	var caution := float(traits.get("caution", 0.5))
+	var kindness := float(traits.get("kindness", 0.5))
+	var curiosity := float(traits.get("curiosity", 0.5))
+	var sociability := float(traits.get("sociability", 0.5))
+	var origin: Vector3 = details.get("origin", global_position)
+	_incident_direct = bool(details.get("direct_witness", false))
+	_incident_target = origin
+	var roll := _rng.randf()
+	if event_name == "heard_incident":
+		_incident_action = "investigate" if curiosity > 0.72 and caution < 0.55 else "avoid"
+	elif roll < caution * 0.72:
+		_incident_action = "flee"
+	elif roll < caution * 0.72 + sociability * 0.30:
+		_incident_action = "film"
+	elif kindness > 0.68 and roll < 0.94:
+		_incident_action = "help"
+	else:
+		_incident_action = "investigate"
+	match _incident_action:
+		"flee":
+			var away := global_position - origin
+			away.y = 0.0
+			if away.length_squared() < 0.01:
+				away = Vector3.RIGHT.rotated(Vector3.UP, _rng.randf_range(-PI, PI))
+			_incident_target = global_position + away.normalized() * _rng.randf_range(13.0, 22.0)
+			current_goal = "incident_flee"
+			_stress = clampf(_stress + urgency * 0.45, 0.0, 1.0)
+		"avoid":
+			var away_from_rumor := global_position - origin
+			away_from_rumor.y = 0.0
+			_incident_target = global_position + away_from_rumor.normalized() * 9.0
+			current_goal = "incident_hide"
+		"film":
+			_incident_target = origin + Vector3(_rng.randf_range(-3.0, 3.0), 0.0, _rng.randf_range(-3.0, 3.0))
+			current_goal = "incident_film"
+			is_using_phone = true
+			phone_interaction_count += 1
+		"help":
+			_incident_target = origin
+			current_goal = "incident_help"
+		_:
+			_incident_target = origin + Vector3(_rng.randf_range(-5.0, 5.0), 0.0, _rng.randf_range(-5.0, 5.0))
+			current_goal = "incident_investigate"
+	_incident_response_remaining = 7.0 + urgency * 5.0
+	_pause_remaining = 0.0
+	_brain_goal_lock = _incident_response_remaining
+	if _phone != null:
+		_phone.visible = is_using_phone
+	if is_instance_valid(_autonomous_brain):
+		_autonomous_brain.call("remember", "incident_response:" + _incident_action, {
+			"event": event_name, "direct_witness": _incident_direct, "urgency": urgency
+		}, 0.9 if _incident_direct else 0.55)
 
 
 func _record_social_interaction(other: Node3D) -> void:
@@ -141,6 +204,14 @@ func _register_life_profile() -> void:
 
 
 func _physics_process(delta: float) -> void:
+	if _incident_response_remaining > 0.0:
+		_incident_response_remaining = maxf(0.0, _incident_response_remaining - delta)
+		if _incident_response_remaining == 0.0 and current_goal.begins_with("incident_"):
+			_incident_action = ""
+			is_using_phone = false
+			if _phone != null:
+				_phone.visible = false
+			_decide_goal()
 	_age_refresh_timer += delta
 	if _age_refresh_timer >= 10.0:
 		_age_refresh_timer = 0.0
@@ -170,11 +241,25 @@ func _physics_process(delta: float) -> void:
 			if _phone != null: _phone.visible = false
 		return
 	var target := route[_target_index]
-	if current_goal == "social" and is_instance_valid(_social_target):
+	if current_goal.begins_with("incident_"):
+		target = _incident_target
+	elif current_goal == "social" and is_instance_valid(_social_target):
 		target = _social_target.global_position
 	var direction := target - position
 	direction.y = 0.0
-	if direction.length() < (1.8 if current_goal == "social" else 0.35):
+	if direction.length() < (1.8 if current_goal == "social" else (1.0 if current_goal.begins_with("incident_") else 0.35)):
+		if current_goal.begins_with("incident_"):
+			if current_goal == "incident_film":
+				is_using_phone = true
+				if _phone != null:
+					_phone.visible = true
+			elif current_goal == "incident_help":
+				remember_event("reached_incident_to_help")
+			elif current_goal == "incident_investigate":
+				remember_event("investigated_reported_incident")
+			_pause_remaining = minf(_pause_remaining + 2.5, 4.0)
+			_incident_response_remaining = minf(_incident_response_remaining, 3.0)
+			return
 		if current_goal == "social" and is_instance_valid(_social_target):
 			_record_social_interaction(_social_target)
 			_social_target = null
@@ -187,7 +272,7 @@ func _physics_process(delta: float) -> void:
 		if is_using_phone: phone_interaction_count += 1
 		if _phone != null: _phone.visible = is_using_phone
 		return
-	var speed_factor := 1.3 if current_goal == "commute" else (0.65 if current_goal == "rest" else 1.0)
+	var speed_factor := 1.8 if current_goal in ["incident_flee", "incident_help"] else (1.3 if current_goal == "commute" else (0.65 if current_goal == "rest" else 1.0))
 	position += direction.normalized() * walk_speed * speed_factor * delta
 	if direction.length_squared() > 0.001: look_at(position + direction, Vector3.UP)
 
