@@ -47,6 +47,7 @@ func save_player_state(player: Node3D) -> bool:
 	if not is_instance_valid(player):
 		return false
 	var payload := load_game()
+	payload["inventory"] = InventoryManager.get_snapshot()
 	payload["player_state"] = {
 		"position": [player.global_position.x, player.global_position.y, player.global_position.z],
 		"rotation": [player.global_rotation.x, player.global_rotation.y, player.global_rotation.z],
@@ -62,6 +63,9 @@ func restore_player_state(player: Node3D) -> bool:
 	if not is_instance_valid(player):
 		return false
 	var payload := load_game()
+	var inventory_data: Variant = payload.get("inventory", [])
+	if typeof(inventory_data) == TYPE_ARRAY:
+		InventoryManager.restore_snapshot(inventory_data)
 	var state: Variant = payload.get("player_state", {})
 	if typeof(state) != TYPE_DICTIONARY:
 		return false
