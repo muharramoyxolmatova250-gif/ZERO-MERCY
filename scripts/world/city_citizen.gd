@@ -170,7 +170,7 @@ func _update_needs() -> void:
 		_autonomous_brain.call("set_need", "energy", (1.0 - _energy) * 100.0)
 		_autonomous_brain.call("set_need", "hunger", _hunger * 100.0)
 		_autonomous_brain.call("set_need", "social", _social_need * 100.0)
-		_autonomous_brain.call("set_need", "safety", _stress * 100.0)
+		_autonomous_brain.call("set_need", "safety", (1.0 - _stress) * 100.0)
 		var society_clock := get_tree().get_first_node_in_group("world_society_sim")
 		if society_clock != null:
 			_autonomous_brain.call("set_world_time", int(society_clock.get("simulation_hour")), int(society_clock.get("simulation_minute")))
@@ -179,18 +179,35 @@ func _report_goal_action() -> void:
 	if not is_instance_valid(_autonomous_brain):
 		return
 	var outcome := ""
+	var performed_intention := ""
 	match current_goal:
-		"rest": outcome = "rested"
-		"food": outcome = "ate_or_searched_for_food"
-		"social", "family": outcome = "social_interaction"
-		"work": outcome = "completed_work_activity"
-		"explore": outcome = "explored_area"
-		"school": outcome = "attended_school"
-		"play": outcome = "played"
-		"leisure": outcome = "spent_leisure_time"
+		"rest":
+			outcome = "rested"
+			performed_intention = "sleep"
+		"food":
+			outcome = "ate_or_searched_for_food"
+			performed_intention = "find_food"
+		"social", "family":
+			outcome = "social_interaction"
+			performed_intention = "socialize"
+		"work":
+			outcome = "completed_work_activity"
+			performed_intention = "work"
+		"explore":
+			outcome = "explored_area"
+			performed_intention = "explore"
+		"school":
+			outcome = "attended_school"
+			performed_intention = "work"
+		"play":
+			outcome = "played"
+			performed_intention = "explore"
+		"leisure":
+			outcome = "spent_leisure_time"
+			performed_intention = "idle_observe"
 	if outcome.is_empty():
 		return
-	_autonomous_brain.call("report_action_result", true, outcome, {"goal": current_goal, "position": global_position})
+	_autonomous_brain.call("report_action_result", true, outcome, {"goal": current_goal, "position": global_position}, performed_intention)
 
 func _decide_goal() -> void:
 	ai_decision_count += 1
