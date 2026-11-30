@@ -203,7 +203,7 @@ func get_pending_promises(other_id: String = "") -> Array[Dictionary]:
 	return result
 
 
-func update_social_impression(other_id: String, interaction: String, outcome: float) -> void:
+func update_social_impression(other_id: String, interaction: String, outcome: float, current_day: int = -1) -> void:
 	if other_id.is_empty():
 		return
 	var impression: Dictionary = social_model.get(other_id, {"trust":0.35,"familiarity":0.0,"warmth":0.5,"respect":0.5,"conflict":0.0,"interactions":0})
@@ -225,6 +225,9 @@ func update_social_impression(other_id: String, interaction: String, outcome: fl
 	impression["familiarity"] = clampf(float(impression.get("familiarity",0.0)) + 0.06, 0.0, 1.0)
 	impression["interactions"] = int(impression.get("interactions",0)) + 1
 	impression["last_interaction"] = interaction
+	if current_day >= 0:
+		impression["last_interaction_day"] = current_day
+		impression["last_decay_day"] = current_day
 	var history: Array = impression.get("history", []).duplicate(true)
 	history.append({"interaction":interaction,"outcome":result,"trust_after":impression["trust"]})
 	while history.size() > 12:
