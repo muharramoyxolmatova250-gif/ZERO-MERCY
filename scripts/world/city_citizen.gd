@@ -41,11 +41,12 @@ func _ready() -> void:
 	if citizen_id.is_empty():
 		citizen_id = "citizen_" + str(abs(hash(str(position) + ":" + city_id)))
 	_register_life_profile()
+	var saved_traits: Dictionary = life_profile.get("personality_traits", {})
+	personality = int(round(float(saved_traits.get("sociability", _rng.randf())) * 5.0)) + 1
 	_setup_autonomous_brain()
 	if route.size() < 2:
 		route = PackedVector3Array([Vector3(-5,0,-5), Vector3(5,0,-5), Vector3(5,0,5), Vector3(-5,0,5)])
 	_target_index = 1
-	personality = _rng.randi_range(1, 5)
 	_decide_goal()
 
 
@@ -55,11 +56,12 @@ func _setup_autonomous_brain() -> void:
 	_autonomous_brain.set_script(AUTONOMOUS_BRAIN_SCRIPT)
 	_autonomous_brain.set("decision_interval", 3.0 + _rng.randf_range(0.0, 2.0))
 	_autonomous_brain.set("game_minutes_per_real_second", 0.35)
+	var saved_traits: Dictionary = life_profile.get("personality_traits", {})
 	_autonomous_brain.set("traits", {
-		"curiosity": clampf(0.25 + float(personality) * 0.13, 0.0, 1.0),
-		"ambition": clampf(0.2 + float(_rng.randi_range(0, 7)) * 0.1, 0.0, 1.0),
-		"sociability": clampf(0.2 + float(personality) * 0.15, 0.0, 1.0),
-		"caution": clampf(0.25 + float(_rng.randi_range(0, 6)) * 0.1, 0.0, 1.0)
+		"curiosity": float(saved_traits.get("curiosity", 0.5)),
+		"ambition": float(saved_traits.get("ambition", 0.5)),
+		"sociability": float(saved_traits.get("sociability", 0.5)),
+		"caution": float(saved_traits.get("caution", 0.5))
 	})
 	add_child(_autonomous_brain)
 	_autonomous_brain.connect("intention_changed", _on_brain_intention_changed)
