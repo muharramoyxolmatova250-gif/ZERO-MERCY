@@ -1,1 +1,1 @@
-finland 0 8
+france 0 8

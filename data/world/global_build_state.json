@@ -8,16 +8,17 @@
     "belgium": 8,
     "czech-republic": 8,
     "denmark": 8,
-    "finland": 8
+    "finland": 8,
+    "france": 8
   },
   "completed_regions": [
     "andorra"
   ],
-  "last_updated_utc": "2026-11-30T16:48:18.633545+00:00",
+  "last_updated_utc": "2026-11-30T16:58:06.091531+00:00",
   "last_batch": {
-    "region_id": "finland",
+    "region_id": "france",
     "start": 0,
     "processed": 8,
-    "total_tiles": 2912
+    "total_tiles": 6747
   }
 }
