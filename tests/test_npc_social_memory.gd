@@ -9,6 +9,7 @@ func _initialize() -> void:
 	_test_snapshots_are_isolated()
 	_test_promises_change_relationships()
 	_test_pending_promises_are_filtered()
+	_test_social_memory_decay()
 	print("PASS NPC social memory: trust, conflict, relationship tiers, promises and bounded history.")
 	quit()
 
@@ -61,6 +62,21 @@ func _test_promises_change_relationships() -> void:
 	mind.resolve_personal_promise(str(broken.get("id", "")), false, 15)
 	assert(str(mind.get_relationship_snapshot("friend_5").get("last_promise", {}).get("status", "")) == "broken")
 	assert(float(mind.get_relationship_snapshot("friend_5").get("trust", 1.0)) < 0.5)
+
+func _test_social_memory_decay() -> void:
+	var mind = _make_mind("social_memory_decay")
+	for index in range(8):
+		mind.update_social_impression("old_friend", "help", 1.0, 0)
+	var before: Dictionary = mind.get_relationship_snapshot("old_friend")
+	mind.decay_social_memories(180, 180.0)
+	var after: Dictionary = mind.get_relationship_snapshot("old_friend")
+	assert(float(after.get("trust", 0.0)) < float(before.get("trust", 0.0)))
+	assert(float(after.get("trust", 0.0)) > 0.35)
+	var once := float(after.get("trust", 0.0))
+	mind.decay_social_memories(180, 180.0)
+	assert(is_equal_approx(float(mind.get_relationship_snapshot("old_friend").get("trust", 0.0)), once))
+	mind.update_social_impression("old_friend", "help", 1.0, 181)
+	assert(float(mind.get_relationship_snapshot("old_friend").get("trust", 0.0)) > once)
 
 func _test_pending_promises_are_filtered() -> void:
 	var mind = _make_mind("promise_filter")
