@@ -35,6 +35,7 @@ var _incident_target := Vector3.ZERO
 var _incident_direct := false
 var _incident_action := ""
 var _incident_phone_timer := 0.0
+var _incident_media_published := false
 @export var citizen_id := ""
 @export var city_id := ""
 @export var occupation := "resident"
@@ -113,6 +114,7 @@ func _choose_incident_response(event_name: String, details: Dictionary, urgency:
 	var sociability := float(traits.get("sociability", 0.5))
 	var origin: Vector3 = details.get("origin", global_position)
 	_incident_direct = bool(details.get("direct_witness", false))
+	_incident_media_published = false
 	_incident_target = origin
 	var roll := _rng.randf()
 	if event_name == "heard_incident":
@@ -188,6 +190,23 @@ func _receive_social_interaction(other_id: String, affinity_delta: float) -> voi
 	receive_world_event("conversation", {"other_id": other_id}, 0.65)
 
 
+func _publish_incident_media() -> void:
+	var society := get_tree().get_first_node_in_group("world_society_sim")
+	if society == null or not society.has_method("publish_incident_video"):
+		return
+	var city_name := str(life_profile.get("city", city_id if not city_id.is_empty() else "Unknown district"))
+	var resident_name := str(life_profile.get("name", citizen_id))
+	var incident_name := "unknown"
+	if is_instance_valid(_autonomous_brain):
+		var memories: Array = _autonomous_brain.get("memories")
+		for i in range(memories.size() - 1, -1, -1):
+			var event_name := str(memories[i].get("event", ""))
+			if event_name in ["gunshot", "assault", "explosion", "vehicle_crash", "heard_incident"]:
+				incident_name = event_name
+				break
+	society.call("publish_incident_video", citizen_id, resident_name, city_name, incident_name, _incident_direct)
+
+
 func _persist_relationship(other_id: String) -> void:
 	var life_sim := get_tree().get_first_node_in_group("world_life_sim")
 	if life_sim != null and life_sim.has_method("record_relationship"):
@@ -253,6 +272,9 @@ func _physics_process(delta: float) -> void:
 				is_using_phone = true
 				if _phone != null:
 					_phone.visible = true
+				if not _incident_media_published:
+					_publish_incident_media()
+					_incident_media_published = true
 			elif current_goal == "incident_help":
 				remember_event("reached_incident_to_help")
 			elif current_goal == "incident_investigate":
