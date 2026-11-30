@@ -6,8 +6,9 @@ func _initialize() -> void:
     _test_family_snapshot_links_real_residents()
     _test_shared_time_builds_relationship_bonds()
     _test_childcare_improves_parent_child_bond()
+    _test_autonomous_family_care_routine()
     _test_family_conflict_is_recorded()
-    print("PASS world family system: kinship, household snapshots, shared bonds, childcare and conflict.")
+    print("PASS world family system: kinship, household snapshots, shared bonds, childcare, autonomous care routines and conflict.")
     quit()
 
 func _make_sim():
@@ -70,6 +71,17 @@ func _test_childcare_improves_parent_child_bond() -> void:
     assert(float(sim.resident_profiles["child_a"].get("happiness", 0.0)) > before)
     assert(float(sim.get_social_bond("parent_a", "child_a").get("trust", 0.0)) > 0.0)
     assert(not sim.record_childcare("parent_b", "unknown_child"))
+
+func _test_autonomous_family_care_routine() -> void:
+    var sim = _make_sim()
+    var child_happiness := float(sim.resident_profiles["child_a"].get("happiness", 0.0))
+    var result: Dictionary = sim.record_family_care_routine("parent_a", "autonomous_family_time")
+    assert(bool(result.get("recorded", false)))
+    assert(int(result.get("children_cared", 0)) == 1)
+    assert(int(sim.resident_profiles["parent_a"].get("family_care_routines", 0)) == 1)
+    assert(int(sim.resident_profiles["parent_a"].get("last_family_care_day", -1)) == 42)
+    assert(float(sim.resident_profiles["child_a"].get("happiness", 0.0)) > child_happiness)
+    assert(not bool(sim.record_family_care_routine("unknown_resident").get("recorded", true)))
 
 func _test_family_conflict_is_recorded() -> void:
     var sim = _make_sim()
