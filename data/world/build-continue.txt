@@ -1,1 +1,1 @@
-italy 0 8
+resume saved global tile cursor; use standard 8-tile batches
