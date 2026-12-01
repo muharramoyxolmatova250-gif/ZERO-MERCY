@@ -27,4 +27,4 @@ jobs:
             exit 0
           fi
           echo "Progress commit detected ($PREVIOUS_SHA -> $current_sha); dispatching next batch."
-          gh workflow run build-global-country-tiles.yml --repo "$GH_REPO" --ref "$BUILD_BRANCH" -f tile_count=8
+          gh workflow run build-global-country-tiles.yml --repo "$GH_REPO" --ref "$BUILD_BRANCH" -f tile_count=64
