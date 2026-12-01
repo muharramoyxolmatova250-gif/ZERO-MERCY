@@ -1,0 +1,11 @@
+{"type":"FeatureCollection","features":[
+{"type":"Feature","geometry":{"type":"Point","coordinates":[44.5095537,40.0019685]},"properties":{"railway":"level_crossing"}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[44.5042737,40.0797952]},"properties":{"power":"tower"}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[44.5004974,40.0025012]},"properties":{"power":"tower"}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[44.5022553,40.0032743]},"properties":{"power":"tower"}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[44.504051,40.0044661]},"properties":{"power":"tower"}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[44.5050826,40.0057666]},"properties":{"power":"tower"}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[44.5064681,40.0073974]},"properties":{"power":"tower"}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[44.5087382,40.0096171]},"properties":{"power":"tower"}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[44.50057,40.0783814]},"properties":{"power":"tower"}}
+]}
