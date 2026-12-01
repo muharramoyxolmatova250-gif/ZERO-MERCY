@@ -13,16 +13,17 @@
     "germany": 8,
     "italy": 8,
     "netherlands": 1,
-    "norway": 8
+    "norway": 8,
+    "poland": 8
   },
   "completed_regions": [
     "andorra"
   ],
-  "last_updated_utc": "2026-12-01T16:13:56.058237+00:00",
+  "last_updated_utc": "2026-12-01T16:21:32.743727+00:00",
   "last_batch": {
-    "region_id": "norway",
+    "region_id": "poland",
     "start": 0,
     "processed": 8,
-    "total_tiles": 1935
+    "total_tiles": 4388
   }
 }
