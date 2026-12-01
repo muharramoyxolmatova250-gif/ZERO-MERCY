@@ -1,1 +1,1 @@
-resume saved global tile cursor; use standard 8-tile batches
+norway 0 8
