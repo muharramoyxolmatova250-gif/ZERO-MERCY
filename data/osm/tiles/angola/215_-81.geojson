@@ -1,0 +1,5 @@
+{"type":"FeatureCollection","features":[
+{"type":"Feature","geometry":{"type":"Point","coordinates":[21.5067274,-8.0371027]},"properties":{"GNS:dsg_code":"PPLQ","GNS:id":"11098476","GNS:modify_date":"2011-03-28","fixme":"confirmar se está na localização correta","gns:N:xx:NT":"N","name":"Lumboma","place":"village"}},
+{"type":"Feature","geometry":{"type":"LineString","coordinates":[[21.5068685,-8.0396463],[21.5076624,-8.0398588],[21.5077912,-8.0396676],[21.5078126,-8.0379254],[21.5072655,-8.0361512],[21.5066861,-8.0343134],[21.5056454,-8.0344833],[21.5064501,-8.0372561],[21.5069221,-8.0377235],[21.5067505,-8.0385946],[21.5068685,-8.0396463]]},"properties":{"landuse":"residential"}},
+{"type":"Feature","geometry":{"type":"MultiPolygon","coordinates":[[[[21.5056454,-8.0344833],[21.5064501,-8.0372561],[21.5069221,-8.0377235],[21.5067505,-8.0385946],[21.5068685,-8.0396463],[21.5076624,-8.0398588],[21.5077912,-8.0396676],[21.5078126,-8.0379254],[21.5072655,-8.0361512],[21.5066861,-8.0343134],[21.5056454,-8.0344833]]]]},"properties":{"landuse":"residential"}}
+]}

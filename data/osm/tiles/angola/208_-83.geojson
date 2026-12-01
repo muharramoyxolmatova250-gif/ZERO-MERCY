@@ -1,0 +1,5 @@
+{"type":"FeatureCollection","features":[
+{"type":"Feature","geometry":{"type":"Point","coordinates":[20.8129482,-8.2462058]},"properties":{"power":"tower"}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[20.8113536,-8.2472344]},"properties":{"power":"tower"}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[20.8155982,-8.2454877]},"properties":{"power":"tower"}}
+]}

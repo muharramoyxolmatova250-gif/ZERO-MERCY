@@ -1,0 +1,5 @@
+{"type":"FeatureCollection","features":[
+{"type":"Feature","geometry":{"type":"Point","coordinates":[20.3375491,-7.4362314]},"properties":{"community":"Mennonite","name":"Fazenda Esperança","place":"village","source":"https://www.opais.ao/destaque/mexicanos-menonitas-revolucionam-producao-de-graos-no-lovua-lunda-norte/","start_date":"2023"}},
+{"type":"Feature","geometry":{"type":"LineString","coordinates":[[20.3748509,-7.400337],[20.3759345,-7.4008105],[20.3760606,-7.4012467],[20.3758514,-7.4015552],[20.3746766,-7.4005418],[20.3748509,-7.400337]]},"properties":{"landuse":"residential"}},
+{"type":"Feature","geometry":{"type":"MultiPolygon","coordinates":[[[[20.3746766,-7.4005418],[20.3758514,-7.4015552],[20.3760606,-7.4012467],[20.3759345,-7.4008105],[20.3748509,-7.400337],[20.3746766,-7.4005418]]]]},"properties":{"landuse":"residential"}}
+]}

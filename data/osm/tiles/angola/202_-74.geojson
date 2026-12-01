@@ -1,0 +1,6 @@
+{"type":"FeatureCollection","features":[
+{"type":"Feature","geometry":{"type":"Point","coordinates":[20.2329701,-7.3541194]},"properties":{"name":"Mundazala","place":"village","source:name":"geonames.nga.mil"}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[20.2987379,-7.3840184]},"properties":{"name":"Samunguindo","place":"village","source:name":"geonames.nga.mil"}},
+{"type":"Feature","geometry":{"type":"LineString","coordinates":[[20.2311677,-7.3535076],[20.2340805,-7.3538215],[20.235014,-7.3549015],[20.2347726,-7.3553111],[20.2305615,-7.354428],[20.2311677,-7.3535076]]},"properties":{"landuse":"residential"}},
+{"type":"Feature","geometry":{"type":"MultiPolygon","coordinates":[[[[20.2305615,-7.354428],[20.2347726,-7.3553111],[20.235014,-7.3549015],[20.2340805,-7.3538215],[20.2311677,-7.3535076],[20.2305615,-7.354428]]]]},"properties":{"landuse":"residential"}}
+]}

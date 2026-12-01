@@ -1,0 +1,5 @@
+{"type":"FeatureCollection","features":[
+{"type":"Feature","geometry":{"type":"Point","coordinates":[21.516667,-7.2833277]},"properties":{"name":"Shakadaya","note":"No visible confirmation of village on satellite imagery, nor any other source to confirm this place, other that it shoudl be in RD Congo","place":"village","source":"RGC"}},
+{"type":"Feature","geometry":{"type":"LineString","coordinates":[[21.5088261,-7.2908458],[21.5090278,-7.2905242],[21.5095062,-7.2902221],[21.5097316,-7.2903947],[21.5095656,-7.2910851],[21.5092294,-7.2913322],[21.5088261,-7.2908458]]},"properties":{"landuse":"residential"}},
+{"type":"Feature","geometry":{"type":"MultiPolygon","coordinates":[[[[21.5088261,-7.2908458],[21.5092294,-7.2913322],[21.5095656,-7.2910851],[21.5097316,-7.2903947],[21.5095062,-7.2902221],[21.5090278,-7.2905242],[21.5088261,-7.2908458]]]]},"properties":{"landuse":"residential"}}
+]}

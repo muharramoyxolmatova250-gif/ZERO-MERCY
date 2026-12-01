@@ -1,0 +1,6 @@
+{"type":"FeatureCollection","features":[
+{"type":"Feature","geometry":{"type":"Point","coordinates":[20.5061556,-8.0939059]},"properties":{"fixme":"name?","place":"village"}},
+{"type":"Feature","geometry":{"type":"LineString","coordinates":[[20.5225362,-8.0990531],[20.5229285,-8.099275]]},"properties":{"bridge":"yes","highway":"unclassified","layer":"1"}},
+{"type":"Feature","geometry":{"type":"LineString","coordinates":[[20.5359448,-8.0924007],[20.5361562,-8.0916874],[20.5371978,-8.0919161],[20.5370804,-8.0925054],[20.5359448,-8.0924007]]},"properties":{"landuse":"residential"}},
+{"type":"Feature","geometry":{"type":"MultiPolygon","coordinates":[[[[20.5359448,-8.0924007],[20.5370804,-8.0925054],[20.5371978,-8.0919161],[20.5361562,-8.0916874],[20.5359448,-8.0924007]]]]},"properties":{"landuse":"residential"}}
+]}
