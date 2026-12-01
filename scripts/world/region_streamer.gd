@@ -6,12 +6,14 @@ extends Node3D
 @export var terrain_scene: PackedScene = preload("res://scenes/world/dem_terrain_tile.tscn")
 @export var cyberpunk_district_scene: PackedScene = preload("res://scenes/world/cyberpunk_district.tscn")
 @export_range(100.0,100000.0,100.0) var tile_size_m := 11132.0
-@export_range(0,8,1) var load_radius := 1
-@export_range(1,12,1) var unload_radius := 2
-@export_range(1,32,1) var max_operations_per_frame := 1
-@export_range(1,256,1) var max_loaded_tiles := 25
-@export_range(1,64,1) var max_load_attempts_per_frame := 4
-@export_range(1,512,1) var max_queued_tiles := 64
+@export_range(0,8,1) var load_radius := 2
+@export_range(1,12,1) var unload_radius := 3
+@export_range(1,32,1) var max_operations_per_frame := 4
+@export_range(1,256,1) var max_loaded_tiles := 64
+@export_range(1,64,1) var max_load_attempts_per_frame := 16
+@export_range(1,512,1) var max_queued_tiles := 256
+@export_range(0,8,1) var predictive_prefetch_tiles := 3
+@export_range(0.0,1000.0,10.0) var prediction_min_speed_mps := 8.0
 var _target: Node3D
 var _root: Node3D
 var _tiles: Dictionary = {}
@@ -21,6 +23,9 @@ var _anchor_lat := 40.7
 var _settlement_catalog_cache: Dictionary = {}
 var _queue: Array[Vector2i] = []
 var _last := Vector2i(2147483647, 2147483647)
+var _last_target_position := Vector3.ZERO
+var _travel_direction := Vector2.ZERO
+var _target_speed_mps := 0.0
 var indexed_tile_count := 0
 var loaded_tile_count: int:
     get:
@@ -55,10 +60,17 @@ func _ready() -> void:
     indexed_tile_count = _tiles.size()
     print("ZERO MERCY: indexed ", _tiles.size(), " global world tiles.")
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
     if _target == null or region_scene == null:
         return
-    var center := Vector2i(floori(_target.global_position.x / tile_size_m), floori(_target.global_position.z / tile_size_m))
+    var target_position := _target.global_position
+    var movement := target_position - _last_target_position
+    movement.y = 0.0
+    _target_speed_mps = movement.length() / maxf(delta, 0.0001)
+    if movement.length_squared() > 0.01:
+        _travel_direction = Vector2(movement.x, movement.z).normalized()
+    _last_target_position = target_position
+    var center := Vector2i(floori(target_position.x / tile_size_m), floori(target_position.z / tile_size_m))
     if center != _last:
         _last = center
         _refresh(center)
@@ -66,12 +78,24 @@ func _process(_delta: float) -> void:
 
 func _refresh(center: Vector2i) -> void:
     var candidates: Array[Vector2i] = []
-    for x in range(center.x - load_radius, center.x + load_radius + 1):
-        for z in range(center.y - load_radius, center.y + load_radius + 1):
+    var extra_ahead := predictive_prefetch_tiles if _target_speed_mps >= prediction_min_speed_mps else 0
+    var search_radius := load_radius + extra_ahead
+    for x in range(center.x - search_radius, center.x + search_radius + 1):
+        for z in range(center.y - search_radius, center.y + search_radius + 1):
             var candidate := Vector2i(x, z)
-            if _tiles.has(candidate) and not _loaded.has(_key(candidate)) and not _queue.has(candidate):
+            if not _tiles.has(candidate) or _loaded.has(_key(candidate)) or _queue.has(candidate):
+                continue
+            var offset := Vector2(float(candidate.x - center.x), float(candidate.y - center.y))
+            var ahead := extra_ahead > 0 and offset.length() > float(load_radius) and offset.normalized().dot(_travel_direction) > 0.35
+            if maxi(abs(candidate.x - center.x), abs(candidate.y - center.y)) <= load_radius or ahead:
                 candidates.append(candidate)
-    candidates.sort_custom(func(a: Vector2i, b: Vector2i) -> bool: return a.distance_squared_to(center) < b.distance_squared_to(center))
+    candidates.sort_custom(func(a: Vector2i, b: Vector2i) -> bool:
+        var da := Vector2(float(a.x - center.x), float(a.y - center.y))
+        var db := Vector2(float(b.x - center.x), float(b.y - center.y))
+        var pa := da.length_squared() - maxf(0.0, da.normalized().dot(_travel_direction)) * float(extra_ahead * extra_ahead)
+        var pb := db.length_squared() - maxf(0.0, db.normalized().dot(_travel_direction)) * float(extra_ahead * extra_ahead)
+        return pa < pb
+    )
     for candidate in candidates:
         _queue.append(candidate)
     _queue.sort_custom(func(a: Vector2i, b: Vector2i) -> bool: return a.distance_squared_to(center) < b.distance_squared_to(center))
@@ -293,6 +317,8 @@ func get_streaming_stats() -> Dictionary:
         "tile_budget": max_loaded_tiles,
         "load_attempt_budget_per_frame": max_load_attempts_per_frame,
         "load_radius": load_radius,
+        "predictive_prefetch_tiles": predictive_prefetch_tiles,
+        "target_speed_mps": _target_speed_mps,
         "unload_radius": unload_radius
     }
 
