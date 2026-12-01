@@ -1,1 +1,1 @@
-turkey 0 64
+albania 0 8
