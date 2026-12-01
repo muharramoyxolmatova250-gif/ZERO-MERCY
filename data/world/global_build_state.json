@@ -21,16 +21,17 @@
     "sweden": 8,
     "switzerland": 8,
     "turkey": 64,
-    "albania": 8
+    "albania": 8,
+    "algeria": 8
   },
   "completed_regions": [
     "andorra"
   ],
-  "last_updated_utc": "2026-12-01T18:10:45.656242+00:00",
+  "last_updated_utc": "2026-12-01T19:00:29.378892+00:00",
   "last_batch": {
-    "region_id": "albania",
+    "region_id": "algeria",
     "start": 0,
     "processed": 8,
-    "total_tiles": 356
+    "total_tiles": 2482
   }
 }
