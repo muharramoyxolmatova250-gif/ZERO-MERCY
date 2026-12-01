@@ -1,1 +1,1 @@
-poland 0 8
+continue from saved global tile cursor; next verified 8-tile batch
