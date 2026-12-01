@@ -13,7 +13,7 @@ jobs:
   continue:
     runs-on: ubuntu-latest
     steps:
-      - name: Continue only after committed progress; retry timed-out batches smaller
+      - name: Continue only after committed progress; retry interrupted batches smaller
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_REPO: ${{ github.repository }}
@@ -34,9 +34,9 @@ jobs:
             exit 0
           fi
           jobs_json="$(gh api "repos/$GH_REPO/actions/runs/$RUN_ID/jobs")"
-          if echo "$jobs_json" | jq -e '.jobs[] | select(.conclusion == "timed_out")' >/dev/null; then
-            echo "A batch timed out. Resume saved cursor with a smaller one-tile batch."
+          if echo "$jobs_json" | jq -e '.jobs[] | select(.conclusion == "timed_out" or any(.steps[]?; .conclusion == "cancelled"))' >/dev/null; then
+            echo "A batch timed out or was interrupted. Resume saved cursor with a smaller one-tile batch."
             gh workflow run build-global-country-tiles.yml --repo "$GH_REPO" --ref "$BUILD_BRANCH" -f tile_count=1
           else
-            echo "Run ended without timeout; not retrying automatically to avoid an infinite failure loop."
+            echo "Run ended for another reason; not retrying automatically to avoid an infinite failure loop."
           fi
