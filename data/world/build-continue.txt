@@ -1,1 +1,1 @@
-algeria 0 8
+antarctica 0 64

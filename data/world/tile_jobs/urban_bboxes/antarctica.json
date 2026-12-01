@@ -1,0 +1,138 @@
+{
+  "schema_version": 5,
+  "region_id": "antarctica",
+  "tile_deg": 0.1,
+  "priority_anchor": {
+    "lon": 72.3,
+    "lat": 40.7
+  },
+  "source_pbf": "antarctica.osm.pbf",
+  "place_feature_count": 5,
+  "road_feature_count": 0,
+  "selected_place_counts": {
+    "town": 1,
+    "village": 4
+  },
+  "tile_cell_count": 11,
+  "settlement_count": 5,
+  "bboxes": [
+    [
+      39.5,
+      -69.0,
+      39.6,
+      -68.9
+    ],
+    [
+      39.5,
+      -69.10000000000001,
+      39.6,
+      -69.0
+    ],
+    [
+      166.5,
+      -77.9,
+      166.60000000000002,
+      -77.80000000000001
+    ],
+    [
+      166.60000000000002,
+      -77.9,
+      166.70000000000002,
+      -77.80000000000001
+    ],
+    [
+      166.70000000000002,
+      -77.9,
+      166.8,
+      -77.80000000000001
+    ],
+    [
+      -57.0,
+      -63.400000000000006,
+      -56.900000000000006,
+      -63.300000000000004
+    ],
+    [
+      -57.0,
+      -63.5,
+      -56.900000000000006,
+      -63.400000000000006
+    ],
+    [
+      -57.1,
+      -63.400000000000006,
+      -57.0,
+      -63.300000000000004
+    ],
+    [
+      -57.1,
+      -63.5,
+      -57.0,
+      -63.400000000000006
+    ],
+    [
+      -56.7,
+      -64.3,
+      -56.6,
+      -64.2
+    ],
+    [
+      -139.3,
+      -90.0,
+      -139.20000000000002,
+      -89.9
+    ]
+  ],
+  "settlements": [
+    {
+      "id": "town:-77.84833:166.66833",
+      "name": "McMurdo Station",
+      "place": "town",
+      "population": 824,
+      "lon": 166.6683349,
+      "lat": -77.8483347,
+      "home_tile_id": "1666_-779",
+      "region_id": "antarctica"
+    },
+    {
+      "id": "village:-64.24062:-56.62769",
+      "name": "Base Marambio",
+      "place": "village",
+      "population": 70,
+      "lon": -56.6276898,
+      "lat": -64.2406202,
+      "home_tile_id": "-567_-643",
+      "region_id": "antarctica"
+    },
+    {
+      "id": "village:-63.39834:-56.99717",
+      "name": "Fortín Sargento Cabral",
+      "place": "village",
+      "population": 56,
+      "lon": -56.9971677,
+      "lat": -63.3983386,
+      "home_tile_id": "-570_-634",
+      "region_id": "antarctica"
+    },
+    {
+      "id": "village:-89.998:-139.2728",
+      "name": "Amundsen–Scott South Pole",
+      "place": "village",
+      "population": 49,
+      "lon": -139.2728,
+      "lat": -89.998,
+      "home_tile_id": "-1393_-900",
+      "region_id": "antarctica"
+    },
+    {
+      "id": "village:-69.00424:39.58203",
+      "name": "昭和基地",
+      "place": "village",
+      "population": 0,
+      "lon": 39.5820278,
+      "lat": -69.0042444,
+      "home_tile_id": "395_-691",
+      "region_id": "antarctica"
+    }
+  ]
+}

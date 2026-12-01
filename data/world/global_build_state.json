@@ -26,13 +26,14 @@
     "angola": 64
   },
   "completed_regions": [
-    "andorra"
+    "andorra",
+    "antarctica"
   ],
-  "last_updated_utc": "2026-12-01T22:49:49.215447+00:00",
+  "last_updated_utc": "2026-12-01T22:52:16.812925+00:00",
   "last_batch": {
-    "region_id": "angola",
+    "region_id": "antarctica",
     "start": 0,
-    "processed": 64,
-    "total_tiles": 1909
+    "processed": 11,
+    "total_tiles": 11
   }
 }

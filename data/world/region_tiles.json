@@ -133806,6 +133806,215 @@
     "dem_height_path": "res://data/terrain/tiles/global/117_-167.f32",
     "dem_metadata_path": "res://data/terrain/tiles/global/117_-167.json"
   },
+  "-328,1096": {
+    "geojson_path": "res://data/osm/tiles/antarctica/395_-690.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/antarctica/395_-690.geojson"
+    ],
+    "source_regions": [
+      "antarctica"
+    ],
+    "center_lat": -68.95,
+    "center_lon": 39.55,
+    "origin_x": -3645730.0,
+    "origin_z": 12206238.0,
+    "region_size_m": 12022.56,
+    "tile_id": "395_-690",
+    "region": "antarctica",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/395_-690.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/395_-690.json"
+  },
+  "-328,1097": {
+    "geojson_path": "res://data/osm/tiles/antarctica/395_-691.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/antarctica/395_-691.geojson"
+    ],
+    "source_regions": [
+      "antarctica"
+    ],
+    "center_lat": -69.05000000000001,
+    "center_lon": 39.55,
+    "origin_x": -3645730.0,
+    "origin_z": 12217370.0,
+    "region_size_m": 12022.56,
+    "tile_id": "395_-691",
+    "region": "antarctica",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/395_-691.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/395_-691.json"
+  },
+  "942,1185": {
+    "geojson_path": "res://data/osm/tiles/antarctica/1665_-779.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/antarctica/1665_-779.geojson"
+    ],
+    "source_regions": [
+      "antarctica"
+    ],
+    "center_lat": -77.85000000000001,
+    "center_lon": 166.55,
+    "origin_x": 10491910.0,
+    "origin_z": 13196986.0,
+    "region_size_m": 12022.56,
+    "tile_id": "1665_-779",
+    "region": "antarctica",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/1665_-779.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/1665_-779.json"
+  },
+  "943,1185": {
+    "geojson_path": "res://data/osm/tiles/antarctica/1666_-779.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/antarctica/1666_-779.geojson"
+    ],
+    "source_regions": [
+      "antarctica"
+    ],
+    "center_lat": -77.85000000000001,
+    "center_lon": 166.65000000000003,
+    "origin_x": 10503042.0,
+    "origin_z": 13196986.0,
+    "region_size_m": 12022.56,
+    "tile_id": "1666_-779",
+    "region": "antarctica",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/1666_-779.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/1666_-779.json"
+  },
+  "944,1185": {
+    "geojson_path": "res://data/osm/tiles/antarctica/1667_-779.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/antarctica/1667_-779.geojson"
+    ],
+    "source_regions": [
+      "antarctica"
+    ],
+    "center_lat": -77.85000000000001,
+    "center_lon": 166.75,
+    "origin_x": 10514174.0,
+    "origin_z": 13196986.0,
+    "region_size_m": 12022.56,
+    "tile_id": "1667_-779",
+    "region": "antarctica",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/1667_-779.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/1667_-779.json"
+  },
+  "-1293,1040": {
+    "geojson_path": "res://data/osm/tiles/antarctica/-570_-634.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/antarctica/-570_-634.geojson"
+    ],
+    "source_regions": [
+      "antarctica"
+    ],
+    "center_lat": -63.35000000000001,
+    "center_lon": -56.95,
+    "origin_x": -14388110.0,
+    "origin_z": 11582846.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-570_-634",
+    "region": "antarctica",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-570_-634.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-570_-634.json"
+  },
+  "-1293,1041": {
+    "geojson_path": "res://data/osm/tiles/antarctica/-570_-635.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/antarctica/-570_-635.geojson"
+    ],
+    "source_regions": [
+      "antarctica"
+    ],
+    "center_lat": -63.45,
+    "center_lon": -56.95,
+    "origin_x": -14388110.0,
+    "origin_z": 11593978.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-570_-635",
+    "region": "antarctica",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-570_-635.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-570_-635.json"
+  },
+  "-1294,1040": {
+    "geojson_path": "res://data/osm/tiles/antarctica/-571_-634.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/antarctica/-571_-634.geojson"
+    ],
+    "source_regions": [
+      "antarctica"
+    ],
+    "center_lat": -63.35000000000001,
+    "center_lon": -57.05,
+    "origin_x": -14399242.0,
+    "origin_z": 11582846.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-571_-634",
+    "region": "antarctica",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-571_-634.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-571_-634.json"
+  },
+  "-1294,1041": {
+    "geojson_path": "res://data/osm/tiles/antarctica/-571_-635.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/antarctica/-571_-635.geojson"
+    ],
+    "source_regions": [
+      "antarctica"
+    ],
+    "center_lat": -63.45,
+    "center_lon": -57.05,
+    "origin_x": -14399242.0,
+    "origin_z": 11593978.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-571_-635",
+    "region": "antarctica",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-571_-635.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-571_-635.json"
+  },
+  "-1290,1049": {
+    "geojson_path": "res://data/osm/tiles/antarctica/-567_-643.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/antarctica/-567_-643.geojson"
+    ],
+    "source_regions": [
+      "antarctica"
+    ],
+    "center_lat": -64.25,
+    "center_lon": -56.650000000000006,
+    "origin_x": -14354714.0,
+    "origin_z": 11683034.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-567_-643",
+    "region": "antarctica",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-567_-643.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-567_-643.json"
+  },
+  "-2116,1306": {
+    "geojson_path": "res://data/osm/tiles/antarctica/-1393_-900.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/antarctica/-1393_-900.geojson"
+    ],
+    "source_regions": [
+      "antarctica"
+    ],
+    "center_lat": -89.95,
+    "center_lon": -139.25,
+    "origin_x": -23549746.0,
+    "origin_z": 14543958.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-1393_-900",
+    "region": "antarctica",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-1393_-900.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-1393_-900.json"
+  },
   "-558,-63": {
     "geojson_path": "res://data/osm/tiles/austria/165_469.geojson",
     "geojson_paths": [
