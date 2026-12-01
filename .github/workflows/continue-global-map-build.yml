@@ -13,11 +13,11 @@ jobs:
   continue:
     runs-on: ubuntu-latest
     steps:
-      - name: Continue only after committed progress; retry interrupted batches smaller
+      - name: Continue from the actual world-build branch cursor
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_REPO: ${{ github.repository }}
-          BUILD_BRANCH: ${{ github.event.workflow_run.head_branch }}
+          BUILD_BRANCH: world-build
           PREVIOUS_SHA: ${{ github.event.workflow_run.head_sha }}
           RUN_ID: ${{ github.event.workflow_run.id }}
           CONCLUSION: ${{ github.event.workflow_run.conclusion }}
@@ -26,17 +26,17 @@ jobs:
           current_sha="$(git ls-remote "https://github.com/$GH_REPO.git" "refs/heads/$BUILD_BRANCH" | cut -f1)"
           if [ "$CONCLUSION" = "success" ]; then
             if [ -z "$current_sha" ] || [ "$current_sha" = "$PREVIOUS_SHA" ]; then
-              echo "No progress commit; build is complete or made no changes."
+              echo "No new world-build commit; no verified tile progress to continue."
               exit 0
             fi
-            echo "Verified progress commit: $PREVIOUS_SHA -> $current_sha"
+            echo "Verified world-build progress: $PREVIOUS_SHA -> $current_sha"
             gh workflow run build-global-country-tiles.yml --repo "$GH_REPO" --ref "$BUILD_BRANCH" -f tile_count=8
             exit 0
           fi
           jobs_json="$(gh api "repos/$GH_REPO/actions/runs/$RUN_ID/jobs")"
           if echo "$jobs_json" | jq -e '.jobs[] | select(.conclusion == "timed_out" or any(.steps[]?; .conclusion == "cancelled"))' >/dev/null; then
-            echo "A batch timed out or was interrupted. Resume saved cursor with a smaller one-tile batch."
-            gh workflow run build-global-country-tiles.yml --repo "$GH_REPO" --ref "$BUILD_BRANCH" -f tile_count=1
+            echo "A batch was interrupted. Resume the saved world-build cursor with an eight-tile batch."
+            gh workflow run build-global-country-tiles.yml --repo "$GH_REPO" --ref "$BUILD_BRANCH" -f tile_count=8
           else
-            echo "Run ended for another reason; not retrying automatically to avoid an infinite failure loop."
+            echo "Run ended for another reason; not retrying automatically."
           fi
