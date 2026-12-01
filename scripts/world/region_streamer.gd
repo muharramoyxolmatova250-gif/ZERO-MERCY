@@ -34,6 +34,8 @@ var loaded_tile_count: int:
 func _ready() -> void:
     if target_path != NodePath():
         _target = get_node_or_null(target_path) as Node3D
+    if _target != null:
+        _last_target_position = _target.global_position
     _root = Node3D.new()
     _root.name = "LoadedRegions"
     add_child(_root)
@@ -98,7 +100,13 @@ func _refresh(center: Vector2i) -> void:
     )
     for candidate in candidates:
         _queue.append(candidate)
-    _queue.sort_custom(func(a: Vector2i, b: Vector2i) -> bool: return a.distance_squared_to(center) < b.distance_squared_to(center))
+    _queue.sort_custom(func(a: Vector2i, b: Vector2i) -> bool:
+        var da := Vector2(float(a.x - center.x), float(a.y - center.y))
+        var db := Vector2(float(b.x - center.x), float(b.y - center.y))
+        var pa := da.length_squared() - maxf(0.0, da.normalized().dot(_travel_direction)) * float(extra_ahead * extra_ahead)
+        var pb := db.length_squared() - maxf(0.0, db.normalized().dot(_travel_direction)) * float(extra_ahead * extra_ahead)
+        return pa < pb
+    )
     if _queue.size() > max_queued_tiles:
         _queue.resize(max_queued_tiles)
     for key in _loaded.keys():
