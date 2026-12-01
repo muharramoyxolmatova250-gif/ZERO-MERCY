@@ -16,16 +16,17 @@
     "norway": 8,
     "poland": 8,
     "portugal": 8,
-    "slovakia": 8
+    "slovakia": 8,
+    "spain": 8
   },
   "completed_regions": [
     "andorra"
   ],
-  "last_updated_utc": "2026-12-01T16:36:42.267197+00:00",
+  "last_updated_utc": "2026-12-01T16:46:33.565129+00:00",
   "last_batch": {
-    "region_id": "slovakia",
+    "region_id": "spain",
     "start": 0,
     "processed": 8,
-    "total_tiles": 675
+    "total_tiles": 4636
   }
 }
