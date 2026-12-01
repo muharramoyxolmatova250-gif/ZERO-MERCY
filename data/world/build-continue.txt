@@ -1,1 +1,1 @@
-continue from saved global tile cursor; next verified 8-tile batch
+portugal 0 8
