@@ -7,6 +7,7 @@ on:
     branches: [world-build]
     paths:
       - ".github/workflows/build-global-country-tiles.yml"
+      - ".github/workflows/continue-global-map-build.yml"
       - "tools/geodata/**"
       - "tests/test_global_*.py"
       - "tests/test_osm_urban_tile_bboxes.py"
