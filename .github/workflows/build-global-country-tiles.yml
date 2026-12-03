@@ -101,6 +101,7 @@ jobs:
           key: zero-mercy-pbf-v1-${{ steps.select.outputs.safe_region }}
       - name: Download selected country extract
         if: steps.select.outputs.has_work == 'true'
+        timeout-minutes: 60
         env:
           REGION_ID: ${{ steps.select.outputs.region_id }}
         run: |
