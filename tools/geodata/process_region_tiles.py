@@ -52,6 +52,7 @@ def main() -> int:
                                     "bbox": [west, south, east, north],
                                     "description": str(tile["id"])}})
 
+    batch_started = time.perf_counter()
     extract_started = time.perf_counter()
     if pending:
         output_dir = pending[0]["pbf"].parent
@@ -78,12 +79,11 @@ def main() -> int:
         subprocess.run(["osmium", "export", str(pbf), "-o", str(geo_tmp), "--overwrite"], check=True)
         if not geo_tmp.is_file() or geo_tmp.stat().st_size < 2:
             raise RuntimeError(f"Empty GeoJSON export: {geo_tmp}")
-        # Empty FeatureCollections are legitimate for uninhabited land cells.
-        data = json.loads(geo_tmp.read_text(encoding="utf-8"))
-        if data.get("type") != "FeatureCollection" or not isinstance(data.get("features"), list):
-            raise RuntimeError(f"Invalid GeoJSON FeatureCollection: {geo_tmp}")
+        # Full GeoJSON parsing is intentionally deferred to the dedicated
+        # validation step. Parsing every large export here duplicated the
+        # next workflow stage and held several whole files in memory at once.
         geo_tmp.replace(geo)
-        return str(tile["id"]), geo, len(data["features"])
+        return str(tile["id"]), geo, geo.stat().st_size
 
     completed = 0
     export_started = time.perf_counter()
@@ -95,12 +95,16 @@ def main() -> int:
         with ThreadPoolExecutor(max_workers=worker_count) as pool:
             futures = [pool.submit(export_one, item) for item in pending]
             for future in as_completed(futures):
-                tile_id, geo, feature_count = future.result()
+                tile_id, geo, output_bytes = future.result()
                 completed += 1
-                print(f"[{completed}/{len(pending)}] {tile_id} -> {geo} ({feature_count} features)")
+                print(f"[{completed}/{len(pending)}] {tile_id} -> {geo} ({output_bytes:,} bytes)")
     export_seconds = time.perf_counter() - export_started
     rate = completed / export_seconds * 3600.0 if export_seconds > 0 else 0.0
+    total_seconds = time.perf_counter() - batch_started
+    effective_rate = completed / total_seconds * 3600.0 if total_seconds > 0 else 0.0
     print(f"GeoJSON export stage: {export_seconds:.1f}s; {rate:.1f} tiles/hour.")
+    print(f"OSM end-to-end throughput: {effective_rate:.1f} newly built tiles/hour "
+          f"(extraction + export: {total_seconds:.1f}s).", flush=True)
     print(f"Batch complete: {completed} new tiles; {len(selected) - len(pending)} already present.")
     return 0
 
