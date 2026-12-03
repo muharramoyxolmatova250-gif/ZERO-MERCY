@@ -42,10 +42,10 @@ permissions:
   contents: write
 
 concurrency:
-  # Keep one active world-data writer. A newer optimized run replaces stale
-  # queued/running builds instead of letting duplicate PBF downloads compete.
+  # Never cancel an expensive country PBF download mid-stream. GitHub keeps
+  # one pending run and replaces older pending runs with the newest commit.
   group: zero-mercy-country-tiles-world-build
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   build-country-batch:
