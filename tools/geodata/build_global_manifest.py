@@ -34,7 +34,7 @@ def read_json(url: str, attempts: int = 5) -> dict:
         except (urllib.error.URLError, TimeoutError, OSError) as exc:
             last_error = exc
             if attempt + 1 < attempts:
-                delay = min(30, 3 * (2 ** attempt))
+                delay = min(12, 2 * (2 ** attempt))
                 print(f"Geofabrik index request failed ({exc}); retrying in {delay}s...", file=sys.stderr)
                 time.sleep(delay)
     raise RuntimeError(f"Could not retrieve Geofabrik index after {attempts} attempts: {last_error}")
@@ -173,7 +173,7 @@ def build_offline_catalog(existing_path: Path) -> dict:
     return catalog
 
 
-def download(entry: dict, force: bool = False, attempts: int = 5) -> Path:
+def download(entry: dict, force: bool = False, attempts: int = 4) -> Path:
     PBF_DIR.mkdir(parents=True, exist_ok=True)
     filename = safe_id(entry["id"].replace("/", "_")) + ".osm.pbf"
     target = PBF_DIR / filename
@@ -213,11 +213,14 @@ def download(entry: dict, force: bool = False, attempts: int = 5) -> Path:
                 if offset:
                     headers["Range"] = f"bytes={offset}-"
                 request = urllib.request.Request(source_url, headers=headers)
-                with urllib.request.urlopen(request, timeout=300) as response:
+                with urllib.request.urlopen(request, timeout=90) as response:
                     append = offset > 0 and getattr(response, "status", 200) == 206
                     if offset and not append:
                         offset = 0
                     mode = "ab" if append else "wb"
+                    total_header = response.headers.get("Content-Length")
+                    total_bytes = (offset + int(total_header)) if total_header and total_header.isdigit() else None
+                    print(f"Connected to PBF source; resuming at {offset / (1024 * 1024):.1f} MiB.", flush=True)
                     with temporary.open(mode) as out:
                         downloaded = offset
                         last_report = downloaded
@@ -227,8 +230,11 @@ def download(entry: dict, force: bool = False, attempts: int = 5) -> Path:
                                 break
                             out.write(chunk)
                             downloaded += len(chunk)
-                            if downloaded - last_report >= 64 * 1024 * 1024:
-                                print(f"Download progress: {downloaded / (1024 * 1024):.0f} MiB", flush=True)
+                            if downloaded - last_report >= 16 * 1024 * 1024:
+                                if total_bytes:
+                                    print(f"Download progress: {downloaded / (1024 * 1024):.0f} / {total_bytes / (1024 * 1024):.0f} MiB ({downloaded * 100 / total_bytes:.1f}%)", flush=True)
+                                else:
+                                    print(f"Download progress: {downloaded / (1024 * 1024):.0f} MiB", flush=True)
                                 last_report = downloaded
                 if temporary.stat().st_size < 1024:
                     raise RuntimeError("Downloaded PBF is unexpectedly small.")
