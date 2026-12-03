@@ -67,8 +67,9 @@ jobs:
       - name: Install Osmium
         run: |
           sudo apt-get update
-          sudo apt-get install -y osmium-tool
+          sudo apt-get install -y osmium-tool aria2
           osmium --version
+          aria2c --version
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
