@@ -157,7 +157,7 @@ jobs:
             --bbox-file "data/world/tile_jobs/urban_bboxes/$SAFE_REGION.json" \
             --output "data/world/tile_jobs/$SAFE_REGION.json" \
             --index-output data/world/region_tiles.json
-          python tools/geodata/rebuild_global_runtime_index.py
+          echo "Runtime index incrementally merged by plan_region_tiles.py; skipped full history rescan."
           ended=$(date +%s)
           elapsed=$((ended - started))
           echo "PLAN_AND_INDEX_SECONDS=$elapsed"
