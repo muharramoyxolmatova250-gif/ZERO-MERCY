@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Batch-extract OSM tiles in one Osmium run, then export each tile to GeoJSON."""
 from __future__ import annotations
-import argparse, json, subprocess
+import argparse, json, os, subprocess
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
@@ -18,6 +18,8 @@ def main() -> int:
     p.add_argument("--start", type=int, default=0)
     p.add_argument("--count", type=int, default=32)
     p.add_argument("--force", action="store_true")
+    p.add_argument("--workers", type=int, default=max(1, min(4, os.cpu_count() or 2)),
+                   help="Concurrent GeoJSON exports; defaults to a CPU-aware limit.")
     p.add_argument("--strategy", choices=("simple", "smart", "complete_ways"), default="simple",
                    help="Osmium extraction strategy; simple is fastest for adjacent clipped runtime tiles.")
     a = p.parse_args()
@@ -27,8 +29,8 @@ def main() -> int:
     tiles = plan.get("tiles", [])
     if not isinstance(tiles, list):
         p.error("Plan has no tiles array.")
-    if a.start < 0 or a.count < 1:
-        p.error("--start must be >=0 and --count >=1")
+    if a.start < 0 or a.count < 1 or a.workers < 1:
+        p.error("--start must be >=0, --count >=1 and --workers >=1")
     selected = tiles[a.start:a.start + a.count]
     if not selected:
         print("No tile jobs in requested range.")
@@ -82,7 +84,9 @@ def main() -> int:
     if pending:
         # The expensive PBF extraction remains a single Osmium pass; independent
         # GeoJSON conversions run concurrently to reduce per-tile overhead.
-        with ThreadPoolExecutor(max_workers=min(8, len(pending))) as pool:
+        worker_count = min(a.workers, len(pending))
+        print(f"GeoJSON export parallelism: {worker_count} workers.", flush=True)
+        with ThreadPoolExecutor(max_workers=worker_count) as pool:
             futures = [pool.submit(export_one, item) for item in pending]
             for future in as_completed(futures):
                 tile_id, geo, feature_count = future.result()
