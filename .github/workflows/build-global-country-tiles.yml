@@ -2,7 +2,7 @@ name: Build global ZERO MERCY country tiles
 
 on:
   # User starts once; successful batches continue through workflow_run.
-  # Every automatic run uses 256 tiles, including after interrupted batches.
+  # Every automatic run uses a conservative 32-tile batch until throughput is benchmarked.
   push:
     branches: [world-build]
     paths:
@@ -27,7 +27,7 @@ on:
       tile_count:
         description: Tiles to process in this run
         required: false
-        default: "256"
+        default: "32"
         type: string
       tile_degrees:
         description: Global grid tile width in degrees
@@ -44,7 +44,7 @@ permissions:
 concurrency:
   # Never cancel an expensive country PBF download mid-stream. GitHub keeps
   # one pending run and replaces older pending runs with the newest commit.
-  group: zero-mercy-country-tiles-world-build-v2
+  group: zero-mercy-country-tiles-world-build-v3
   cancel-in-progress: false
 
 jobs:
@@ -84,12 +84,12 @@ jobs:
           python tests/test_global_build_state.py
           python tests/test_etopo_tile_index.py
           python tests/test_osm_urban_tile_bboxes.py
-      - name: Select next 256-tile batch
+      - name: Select next 32-tile batch
         id: select
         env:
           INPUT_REGION_ID: ${{ inputs.region_id || '' }}
           INPUT_TILE_START: ${{ inputs.tile_start || '' }}
-          INPUT_TILE_COUNT: ${{ inputs.tile_count || '256' }}
+          INPUT_TILE_COUNT: ${{ inputs.tile_count || '32' }}
         run: |
           python tools/geodata/select_global_country_batch.py \
             --region-id "$INPUT_REGION_ID" --tile-start "$INPUT_TILE_START" \
@@ -260,4 +260,4 @@ jobs:
             fi
           fi
 
-# 256-tile throughput batch: 2026-12-03
+# Conservative 32-tile batch while diagnosing long Osmium extraction: 2026-12-03
