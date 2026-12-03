@@ -1,8 +1,8 @@
 name: Build global ZERO MERCY country tiles
 
 on:
-  # User starts once; successful batches continue through workflow_run. The
-  # continuation gate stops when the previous run made no new commit.
+  # User starts once; successful batches continue through workflow_run.
+  # Every automatic run uses 64 tiles, including after interrupted batches.
   push:
     branches: [world-build]
     paths:
@@ -83,7 +83,7 @@ jobs:
           python tests/test_global_build_state.py
           python tests/test_etopo_tile_index.py
           python tests/test_osm_urban_tile_bboxes.py
-      - name: Select next country batch
+      - name: Select next 64-tile batch
         id: select
         env:
           INPUT_REGION_ID: ${{ inputs.region_id || '' }}
@@ -145,7 +145,6 @@ jobs:
       - name: Process bounded tile batch
         if: steps.select.outputs.has_work == 'true'
         env:
-          REGION_ID: ${{ steps.select.outputs.region_id }}
           SAFE_REGION: ${{ steps.select.outputs.safe_region }}
           TILE_START: ${{ steps.select.outputs.tile_start }}
           TILE_COUNT: ${{ steps.select.outputs.tile_count }}
@@ -218,19 +217,12 @@ jobs:
           if git diff --cached --quiet; then
             echo "No changed tile outputs in this batch."
           else
-            # Catalogue files are refreshed locally but owned and committed by the base workflow.
             git restore data/world/global_regions.json data/world/global_country_queue.json
-            # Remove untracked extraction scratch; staged game tiles remain staged.
             git clean -fd
-            # This marker records the last successful batch. workflow_run continues
-            # the chain because GITHUB_TOKEN pushes do not start push workflows.
-            printf "%s %s %s\n" "$SAFE_REGION" "$TILE_START" "$TILE_COUNT" > data/world/build-continue.txt
+            printf "%s %s %s\\n" "$SAFE_REGION" "$TILE_START" "$TILE_COUNT" > data/world/build-continue.txt
             git add data/world/build-continue.txt
             git commit -m "Build verified global OSM tiles for $SAFE_REGION"
             branch="$BUILD_BRANCH"
-            # A code/config commit can land while this batch is processing.
-            # Rebase against the newest branch tip and retry the push instead
-            # of discarding an already validated tile batch.
             pushed=false
             for attempt in 1 2 3 4 5; do
               git fetch origin "$branch"
@@ -248,4 +240,4 @@ jobs:
             fi
           fi
 
-# Continuation trigger repair: 2026-11-30
+# 64-tile batch enforcement: 2026-12-03
