@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Batch-extract OSM tiles in one Osmium run, then export each tile to GeoJSON."""
 from __future__ import annotations
-import argparse, json, os, subprocess
+import argparse, json, os, subprocess, time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
@@ -52,6 +52,7 @@ def main() -> int:
                                     "bbox": [west, south, east, north],
                                     "description": str(tile["id"])}})
 
+    extract_started = time.perf_counter()
     if pending:
         output_dir = pending[0]["pbf"].parent
         config_path = output_dir / f"{plan.get('region', 'region')}.extracts.json"
@@ -63,6 +64,10 @@ def main() -> int:
             run(["osmium", "extract", "--config", str(config_path), "--strategy", a.strategy, "--verbose", str(a.source), "--overwrite"])
         finally:
             config_path.unlink(missing_ok=True)
+
+    extract_seconds = time.perf_counter() - extract_started
+    print(f"OSM extraction stage: {extract_seconds:.1f}s for {len(pending)} pending tiles.",
+          flush=True)
 
     def export_one(item: dict) -> tuple[str, Path, int]:
         tile, pbf, geo, temp_pbf = item["tile"], item["pbf"], item["geo"], item["temp_pbf"]
@@ -81,6 +86,7 @@ def main() -> int:
         return str(tile["id"]), geo, len(data["features"])
 
     completed = 0
+    export_started = time.perf_counter()
     if pending:
         # The expensive PBF extraction remains a single Osmium pass; independent
         # GeoJSON conversions run concurrently to reduce per-tile overhead.
@@ -92,6 +98,9 @@ def main() -> int:
                 tile_id, geo, feature_count = future.result()
                 completed += 1
                 print(f"[{completed}/{len(pending)}] {tile_id} -> {geo} ({feature_count} features)")
+    export_seconds = time.perf_counter() - export_started
+    rate = completed / export_seconds * 3600.0 if export_seconds > 0 else 0.0
+    print(f"GeoJSON export stage: {export_seconds:.1f}s; {rate:.1f} tiles/hour.")
     print(f"Batch complete: {completed} new tiles; {len(selected) - len(pending)} already present.")
     return 0
 
