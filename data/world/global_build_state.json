@@ -28,18 +28,19 @@
     "armenia": 8,
     "australia": 64,
     "azerbaijan": 32,
-    "bangladesh": 64
+    "bangladesh": 64,
+    "belarus": 32
   },
   "completed_regions": [
     "andorra",
     "antarctica",
     "bahamas"
   ],
-  "last_updated_utc": "2026-12-03T16:10:20.436820+00:00",
+  "last_updated_utc": "2026-12-03T16:16:24.455809+00:00",
   "last_batch": {
-    "region_id": "bangladesh",
+    "region_id": "belarus",
     "start": 0,
-    "processed": 64,
-    "total_tiles": 1259
+    "processed": 32,
+    "total_tiles": 2188
   }
 }
