@@ -32,18 +32,19 @@
     "belarus": 32,
     "belize": 32,
     "benin": 32,
-    "bhutan": 32
+    "bhutan": 32,
+    "bolivia": 32
   },
   "completed_regions": [
     "andorra",
     "antarctica",
     "bahamas"
   ],
-  "last_updated_utc": "2026-12-03T16:22:39.177546+00:00",
+  "last_updated_utc": "2026-12-03T16:24:51.457429+00:00",
   "last_batch": {
-    "region_id": "bhutan",
+    "region_id": "bolivia",
     "start": 0,
     "processed": 32,
-    "total_tiles": 211
+    "total_tiles": 2811
   }
 }
