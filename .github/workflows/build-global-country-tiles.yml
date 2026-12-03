@@ -106,7 +106,14 @@ jobs:
         env:
           REGION_ID: ${{ steps.select.outputs.region_id }}
         run: |
+          started=$(date +%s)
           python tools/geodata/build_global_manifest.py --offline-catalog --region "$REGION_ID" --download
+          ended=$(date +%s)
+          elapsed=$((ended - started))
+          echo "PBF_DOWNLOAD_SECONDS=$elapsed"
+          if [ "$elapsed" -gt 0 ]; then
+            awk -v s="$elapsed" 'BEGIN { printf "PBF download stage: %.1f minutes; %.1f seconds per minute.\\n", s/60, s/60 }'
+          fi
       - name: Cache country PBF for following batches
         if: steps.select.outputs.has_work == 'true'
         continue-on-error: true
@@ -140,6 +147,7 @@ jobs:
           SAFE_REGION: ${{ steps.select.outputs.safe_region }}
           TILE_DEGREES: ${{ inputs.tile_degrees || '0.1' }}
         run: |
+          started=$(date +%s)
           python tools/geodata/build_osm_urban_tile_bboxes.py "data/osm/pbf/$SAFE_REGION.osm.pbf" \
             --queue data/world/global_country_queue.json --region-id "$REGION_ID" \
             --output "data/world/tile_jobs/urban_bboxes/$SAFE_REGION.json" --tile-deg "$TILE_DEGREES"
@@ -150,6 +158,10 @@ jobs:
             --output "data/world/tile_jobs/$SAFE_REGION.json" \
             --index-output data/world/region_tiles.json
           python tools/geodata/rebuild_global_runtime_index.py
+          ended=$(date +%s)
+          elapsed=$((ended - started))
+          echo "PLAN_AND_INDEX_SECONDS=$elapsed"
+          echo "Plan/index stage: $((elapsed / 60)) min $((elapsed % 60)) sec."
       - name: Process bounded tile batch
         if: steps.select.outputs.has_work == 'true'
         env:
