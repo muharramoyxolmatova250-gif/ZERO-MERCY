@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build cropped ETOPO terrain samples for a bounded batch of global OSM tile jobs."""
 from __future__ import annotations
-import argparse, json, subprocess, sys
+import argparse, json, subprocess, sys, time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
@@ -52,6 +52,7 @@ def main() -> int:
         source_bboxes.setdefault(source_name, bbox)
         pending.append((tile, height_path, metadata_path, source_name))
 
+    batch_started = time.perf_counter()
     # Fetch distinct 15-degree ETOPO source rasters concurrently. The old
     # serial loop made a batch wait for every large TIFF download in turn.
     sources = {}
@@ -95,8 +96,11 @@ def main() -> int:
             built += 1
             print(f"DEM PASS {tile_id}: {meta['width']}x{meta['height']} samples, "
                   f"{meta['min_elevation_m']:.1f}..{meta['max_elevation_m']:.1f} m")
+    elapsed = time.perf_counter() - batch_started
+    rate = built / elapsed * 3600.0 if elapsed > 0 else 0.0
     print(f"DEM batch complete: {built} built, {skipped} reused; "
           f"{len(sources)} unique source TIFFs, {min(a.workers, len(pending) or 1)} conversion workers.")
+    print(f"DEM throughput: {rate:.1f} tiles/hour (batch elapsed {elapsed:.1f}s).", flush=True)
     return 0
 
 if __name__ == "__main__":
