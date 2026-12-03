@@ -35,8 +35,8 @@ jobs:
           fi
           jobs_json="$(gh api "repos/$GH_REPO/actions/runs/$RUN_ID/jobs")"
           if echo "$jobs_json" | jq -e '.jobs[] | select(.conclusion == "timed_out" or any(.steps[]?; .conclusion == "cancelled"))' >/dev/null; then
-            echo "A batch was interrupted. Resume the saved world-build cursor with an eight-tile batch."
-            gh workflow run build-global-country-tiles.yml --repo "$GH_REPO" --ref "$BUILD_BRANCH" -f tile_count=8
+            echo "A batch was interrupted. Resume the saved cursor using the full 64-tile batch."
+            gh workflow run build-global-country-tiles.yml --repo "$GH_REPO" --ref "$BUILD_BRANCH" -f tile_count=64
           else
             echo "Run ended for another reason; not retrying automatically."
           fi
