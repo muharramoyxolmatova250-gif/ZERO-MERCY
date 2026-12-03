@@ -10,6 +10,8 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import shutil
+import subprocess
 import sys
 import time
 import urllib.error
@@ -207,6 +209,24 @@ def download(entry: dict, force: bool = False, attempts: int = 4) -> Path:
         print(f"Trying PBF source: {source_url}")
         for attempt in range(attempts):
             try:
+                # aria2 uses parallel HTTP range requests when available; this
+                # improves throughput for large country extracts.
+                aria2 = shutil.which("aria2c")
+                if aria2:
+                    command = [
+                        aria2, "--continue=true", "--allow-overwrite=true",
+                        "--auto-file-renaming=false", "--max-connection-per-server=8",
+                        "--split=8", "--min-split-size=4M", "--file-allocation=none",
+                        "--summary-interval=15", "--console-log-level=notice",
+                        f"--dir={temporary.parent}", f"--out={temporary.name}", source_url,
+                    ]
+                    print("Using aria2 parallel ranged download (8 connections).", flush=True)
+                    subprocess.run(command, check=True)
+                    if temporary.stat().st_size < 1024:
+                        raise RuntimeError("Downloaded PBF is unexpectedly small.")
+                    temporary.replace(target)
+                    print(f"Saved {target} ({target.stat().st_size:,} bytes) from {source_url}")
+                    return target
                 # Resume interrupted downloads instead of deleting gigabytes on retry.
                 offset = temporary.stat().st_size if temporary.exists() and not force else 0
                 headers = {"User-Agent": USER_AGENT}
