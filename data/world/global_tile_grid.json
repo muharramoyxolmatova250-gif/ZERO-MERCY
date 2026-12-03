@@ -20,7 +20,7 @@
     "osm_offset": 0,
     "dem_offset": 810000
   },
-  "osm_cells_with_files": 568,
-  "dem_cells_with_files": 592,
+  "osm_cells_with_files": 595,
+  "dem_cells_with_files": 619,
   "note": "All cells exist implicitly in this grid. Unset bits mean source data is not yet built; they are not fabricated empty terrain or city files."
 }

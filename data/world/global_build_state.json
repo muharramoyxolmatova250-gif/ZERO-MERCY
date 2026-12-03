@@ -31,13 +31,14 @@
   },
   "completed_regions": [
     "andorra",
-    "antarctica"
+    "antarctica",
+    "bahamas"
   ],
-  "last_updated_utc": "2026-12-03T16:03:54.273459+00:00",
+  "last_updated_utc": "2026-12-03T16:05:21.499568+00:00",
   "last_batch": {
-    "region_id": "azerbaijan",
+    "region_id": "bahamas",
     "start": 0,
-    "processed": 32,
-    "total_tiles": 805
+    "processed": 27,
+    "total_tiles": 27
   }
 }

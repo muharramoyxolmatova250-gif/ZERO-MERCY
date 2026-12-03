@@ -1206089,5 +1206089,518 @@
     "projection": "global_equirectangular",
     "dem_height_path": "res://data/terrain/tiles/global/448_395.f32",
     "dem_metadata_path": "res://data/terrain/tiles/global/448_395.json"
+  },
+  "-1494,141": {
+    "geojson_path": "res://data/osm/tiles/bahamas/-771_265.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bahamas/-771_265.geojson"
+    ],
+    "source_regions": [
+      "bahamas"
+    ],
+    "center_lat": 26.55,
+    "center_lon": -77.05000000000001,
+    "origin_x": -16625642.0,
+    "origin_z": 1575178.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-771_265",
+    "region": "bahamas",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-771_265.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-771_265.json"
+  },
+  "-1496,139": {
+    "geojson_path": "res://data/osm/tiles/bahamas/-773_267.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bahamas/-773_267.geojson"
+    ],
+    "source_regions": [
+      "bahamas"
+    ],
+    "center_lat": 26.75,
+    "center_lon": -77.25,
+    "origin_x": -16647906.0,
+    "origin_z": 1552914.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-773_267",
+    "region": "bahamas",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-773_267.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-773_267.json"
+  },
+  "-1496,140": {
+    "geojson_path": "res://data/osm/tiles/bahamas/-773_266.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bahamas/-773_266.geojson"
+    ],
+    "source_regions": [
+      "bahamas"
+    ],
+    "center_lat": 26.650000000000002,
+    "center_lon": -77.25,
+    "origin_x": -16647906.0,
+    "origin_z": 1564046.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-773_266",
+    "region": "bahamas",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-773_266.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-773_266.json"
+  },
+  "-1497,139": {
+    "geojson_path": "res://data/osm/tiles/bahamas/-774_267.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bahamas/-774_267.geojson"
+    ],
+    "source_regions": [
+      "bahamas"
+    ],
+    "center_lat": 26.75,
+    "center_lon": -77.35000000000001,
+    "origin_x": -16659038.0,
+    "origin_z": 1552914.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-774_267",
+    "region": "bahamas",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-774_267.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-774_267.json"
+  },
+  "-1494,143": {
+    "geojson_path": "res://data/osm/tiles/bahamas/-771_263.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bahamas/-771_263.geojson"
+    ],
+    "source_regions": [
+      "bahamas"
+    ],
+    "center_lat": 26.35,
+    "center_lon": -77.05000000000001,
+    "origin_x": -16625642.0,
+    "origin_z": 1597442.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-771_263",
+    "region": "bahamas",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-771_263.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-771_263.json"
+  },
+  "-1497,140": {
+    "geojson_path": "res://data/osm/tiles/bahamas/-774_266.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bahamas/-774_266.geojson"
+    ],
+    "source_regions": [
+      "bahamas"
+    ],
+    "center_lat": 26.650000000000002,
+    "center_lon": -77.35000000000001,
+    "origin_x": -16659038.0,
+    "origin_z": 1564046.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-774_266",
+    "region": "bahamas",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-774_266.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-774_266.json"
+  },
+  "-1499,138": {
+    "geojson_path": "res://data/osm/tiles/bahamas/-776_268.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bahamas/-776_268.geojson"
+    ],
+    "source_regions": [
+      "bahamas"
+    ],
+    "center_lat": 26.85,
+    "center_lon": -77.55000000000001,
+    "origin_x": -16681302.0,
+    "origin_z": 1541782.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-776_268",
+    "region": "bahamas",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-776_268.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-776_268.json"
+  },
+  "-1494,144": {
+    "geojson_path": "res://data/osm/tiles/bahamas/-771_262.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bahamas/-771_262.geojson"
+    ],
+    "source_regions": [
+      "bahamas"
+    ],
+    "center_lat": 26.25,
+    "center_lon": -77.05000000000001,
+    "origin_x": -16625642.0,
+    "origin_z": 1608574.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-771_262",
+    "region": "bahamas",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-771_262.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-771_262.json"
+  },
+  "-1506,140": {
+    "geojson_path": "res://data/osm/tiles/bahamas/-783_266.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bahamas/-783_266.geojson"
+    ],
+    "source_regions": [
+      "bahamas"
+    ],
+    "center_lat": 26.650000000000002,
+    "center_lon": -78.25,
+    "origin_x": -16759226.0,
+    "origin_z": 1564046.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-783_266",
+    "region": "bahamas",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-783_266.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-783_266.json"
+  },
+  "-1507,140": {
+    "geojson_path": "res://data/osm/tiles/bahamas/-784_266.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bahamas/-784_266.geojson"
+    ],
+    "source_regions": [
+      "bahamas"
+    ],
+    "center_lat": 26.650000000000002,
+    "center_lon": -78.35000000000001,
+    "origin_x": -16770358.0,
+    "origin_z": 1564046.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-784_266",
+    "region": "bahamas",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-784_266.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-784_266.json"
+  },
+  "-1507,141": {
+    "geojson_path": "res://data/osm/tiles/bahamas/-784_265.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bahamas/-784_265.geojson"
+    ],
+    "source_regions": [
+      "bahamas"
+    ],
+    "center_lat": 26.55,
+    "center_lon": -78.35000000000001,
+    "origin_x": -16770358.0,
+    "origin_z": 1575178.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-784_265",
+    "region": "bahamas",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-784_265.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-784_265.json"
+  },
+  "-1510,140": {
+    "geojson_path": "res://data/osm/tiles/bahamas/-787_266.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bahamas/-787_266.geojson"
+    ],
+    "source_regions": [
+      "bahamas"
+    ],
+    "center_lat": 26.650000000000002,
+    "center_lon": -78.65,
+    "origin_x": -16803754.0,
+    "origin_z": 1564046.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-787_266",
+    "region": "bahamas",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-787_266.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-787_266.json"
+  },
+  "-1510,141": {
+    "geojson_path": "res://data/osm/tiles/bahamas/-787_265.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bahamas/-787_265.geojson"
+    ],
+    "source_regions": [
+      "bahamas"
+    ],
+    "center_lat": 26.55,
+    "center_lon": -78.65,
+    "origin_x": -16803754.0,
+    "origin_z": 1575178.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-787_265",
+    "region": "bahamas",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-787_265.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-787_265.json"
+  },
+  "-1511,140": {
+    "geojson_path": "res://data/osm/tiles/bahamas/-788_266.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bahamas/-788_266.geojson"
+    ],
+    "source_regions": [
+      "bahamas"
+    ],
+    "center_lat": 26.650000000000002,
+    "center_lon": -78.75,
+    "origin_x": -16814886.0,
+    "origin_z": 1564046.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-788_266",
+    "region": "bahamas",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-788_266.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-788_266.json"
+  },
+  "-1510,142": {
+    "geojson_path": "res://data/osm/tiles/bahamas/-787_264.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bahamas/-787_264.geojson"
+    ],
+    "source_regions": [
+      "bahamas"
+    ],
+    "center_lat": 26.450000000000003,
+    "center_lon": -78.65,
+    "origin_x": -16803754.0,
+    "origin_z": 1586310.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-787_264",
+    "region": "bahamas",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-787_264.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-787_264.json"
+  },
+  "-1511,141": {
+    "geojson_path": "res://data/osm/tiles/bahamas/-788_265.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bahamas/-788_265.geojson"
+    ],
+    "source_regions": [
+      "bahamas"
+    ],
+    "center_lat": 26.55,
+    "center_lon": -78.75,
+    "origin_x": -16814886.0,
+    "origin_z": 1575178.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-788_265",
+    "region": "bahamas",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-788_265.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-788_265.json"
+  },
+  "-1513,139": {
+    "geojson_path": "res://data/osm/tiles/bahamas/-790_267.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bahamas/-790_267.geojson"
+    ],
+    "source_regions": [
+      "bahamas"
+    ],
+    "center_lat": 26.75,
+    "center_lon": -78.95,
+    "origin_x": -16837150.0,
+    "origin_z": 1552914.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-790_267",
+    "region": "bahamas",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-790_267.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-790_267.json"
+  },
+  "-1511,142": {
+    "geojson_path": "res://data/osm/tiles/bahamas/-788_264.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bahamas/-788_264.geojson"
+    ],
+    "source_regions": [
+      "bahamas"
+    ],
+    "center_lat": 26.450000000000003,
+    "center_lon": -78.75,
+    "origin_x": -16814886.0,
+    "origin_z": 1586310.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-788_264",
+    "region": "bahamas",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-788_264.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-788_264.json"
+  },
+  "-1512,141": {
+    "geojson_path": "res://data/osm/tiles/bahamas/-789_265.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bahamas/-789_265.geojson"
+    ],
+    "source_regions": [
+      "bahamas"
+    ],
+    "center_lat": 26.55,
+    "center_lon": -78.85000000000001,
+    "origin_x": -16826018.0,
+    "origin_z": 1575178.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-789_265",
+    "region": "bahamas",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-789_265.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-789_265.json"
+  },
+  "-1513,140": {
+    "geojson_path": "res://data/osm/tiles/bahamas/-790_266.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bahamas/-790_266.geojson"
+    ],
+    "source_regions": [
+      "bahamas"
+    ],
+    "center_lat": 26.650000000000002,
+    "center_lon": -78.95,
+    "origin_x": -16837150.0,
+    "origin_z": 1564046.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-790_266",
+    "region": "bahamas",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-790_266.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-790_266.json"
+  },
+  "-1503,155": {
+    "geojson_path": "res://data/osm/tiles/bahamas/-780_251.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bahamas/-780_251.geojson"
+    ],
+    "source_regions": [
+      "bahamas"
+    ],
+    "center_lat": 25.150000000000002,
+    "center_lon": -77.95,
+    "origin_x": -16725830.0,
+    "origin_z": 1731026.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-780_251",
+    "region": "bahamas",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-780_251.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-780_251.json"
+  },
+  "-1504,155": {
+    "geojson_path": "res://data/osm/tiles/bahamas/-781_251.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bahamas/-781_251.geojson"
+    ],
+    "source_regions": [
+      "bahamas"
+    ],
+    "center_lat": 25.150000000000002,
+    "center_lon": -78.05000000000001,
+    "origin_x": -16736962.0,
+    "origin_z": 1731026.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-781_251",
+    "region": "bahamas",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-781_251.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-781_251.json"
+  },
+  "-1501,159": {
+    "geojson_path": "res://data/osm/tiles/bahamas/-778_247.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bahamas/-778_247.geojson"
+    ],
+    "source_regions": [
+      "bahamas"
+    ],
+    "center_lat": 24.75,
+    "center_lon": -77.75,
+    "origin_x": -16703566.0,
+    "origin_z": 1775554.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-778_247",
+    "region": "bahamas",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-778_247.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-778_247.json"
+  },
+  "-1500,163": {
+    "geojson_path": "res://data/osm/tiles/bahamas/-777_243.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bahamas/-777_243.geojson"
+    ],
+    "source_regions": [
+      "bahamas"
+    ],
+    "center_lat": 24.35,
+    "center_lon": -77.65,
+    "origin_x": -16692434.0,
+    "origin_z": 1820082.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-777_243",
+    "region": "bahamas",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-777_243.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-777_243.json"
+  },
+  "-1499,165": {
+    "geojson_path": "res://data/osm/tiles/bahamas/-776_241.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bahamas/-776_241.geojson"
+    ],
+    "source_regions": [
+      "bahamas"
+    ],
+    "center_lat": 24.150000000000002,
+    "center_lon": -77.55000000000001,
+    "origin_x": -16681302.0,
+    "origin_z": 1842346.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-776_241",
+    "region": "bahamas",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-776_241.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-776_241.json"
+  },
+  "-1500,164": {
+    "geojson_path": "res://data/osm/tiles/bahamas/-777_242.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bahamas/-777_242.geojson"
+    ],
+    "source_regions": [
+      "bahamas"
+    ],
+    "center_lat": 24.25,
+    "center_lon": -77.65,
+    "origin_x": -16692434.0,
+    "origin_z": 1831214.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-777_242",
+    "region": "bahamas",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-777_242.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-777_242.json"
+  },
+  "-1499,166": {
+    "geojson_path": "res://data/osm/tiles/bahamas/-776_240.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bahamas/-776_240.geojson"
+    ],
+    "source_regions": [
+      "bahamas"
+    ],
+    "center_lat": 24.05,
+    "center_lon": -77.55000000000001,
+    "origin_x": -16681302.0,
+    "origin_z": 1853478.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-776_240",
+    "region": "bahamas",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-776_240.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-776_240.json"
   }
 }
