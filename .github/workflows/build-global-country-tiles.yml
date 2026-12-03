@@ -44,7 +44,7 @@ permissions:
 concurrency:
   # Never cancel an expensive country PBF download mid-stream. GitHub keeps
   # one pending run and replaces older pending runs with the newest commit.
-  group: zero-mercy-country-tiles-world-build-v3
+  group: zero-mercy-country-tiles-world-build-v4
   cancel-in-progress: false
 
 jobs:
