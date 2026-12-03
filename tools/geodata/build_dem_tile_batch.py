@@ -52,9 +52,21 @@ def main() -> int:
         source_bboxes.setdefault(source_name, bbox)
         pending.append((tile, height_path, metadata_path, source_name))
 
+    # Fetch distinct 15-degree ETOPO source rasters concurrently. The old
+    # serial loop made a batch wait for every large TIFF download in turn.
     sources = {}
-    for source_name, bbox in source_bboxes.items():
-        sources[source_name] = download(*bbox, a.source_dir)
+    if source_bboxes:
+        download_workers = min(4, len(source_bboxes))
+        with ThreadPoolExecutor(max_workers=download_workers) as pool:
+            futures = {
+                pool.submit(download, *bbox, a.source_dir): source_name
+                for source_name, bbox in source_bboxes.items()
+            }
+            for future in as_completed(futures):
+                source_name = futures[future]
+                sources[source_name] = future.result()
+                print(f"ETOPO source ready: {source_name} ({len(sources)}/{len(source_bboxes)})",
+                      flush=True)
 
     def convert_one(job):
         tile, height_path, metadata_path, source_name = job
