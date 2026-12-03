@@ -26,7 +26,7 @@ jobs:
           FAILED_RUN_ID: ${{ github.event.workflow_run.id }}
           RUN_ATTEMPT: ${{ github.event.workflow_run.run_attempt }}
         run: |
-          echo "Batch failed on attempt $RUN_ATTEMPT; retrying the same saved 64-tile batch."
+          echo "Batch failed on attempt $RUN_ATTEMPT; retrying the same saved 256-tile batch."
           sleep 30
           gh run rerun "$FAILED_RUN_ID" --failed --repo "$GH_REPO"
 
@@ -56,4 +56,4 @@ jobs:
             exit 0
           fi
           echo "Progress commit detected ($PREVIOUS_SHA -> $current_sha); dispatching next batch."
-          gh workflow run build-global-country-tiles.yml --repo "$GH_REPO" --ref "$BUILD_BRANCH" -f tile_count=64
+          gh workflow run build-global-country-tiles.yml --repo "$GH_REPO" --ref "$BUILD_BRANCH" -f tile_count=256
