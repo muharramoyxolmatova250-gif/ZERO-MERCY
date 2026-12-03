@@ -1287920,5 +1287920,4014 @@
     "projection": "global_equirectangular",
     "dem_height_path": "res://data/terrain/tiles/global/16_62.f32",
     "dem_metadata_path": "res://data/terrain/tiles/global/16_62.json"
+  },
+  "166,131": {
+    "geojson_path": "res://data/osm/tiles/bhutan/889_275.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/889_275.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.55,
+    "center_lon": 88.95,
+    "origin_x": 1853478.0,
+    "origin_z": 1463858.0,
+    "region_size_m": 12022.56,
+    "tile_id": "889_275",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/889_275.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/889_275.json"
+  },
+  "167,130": {
+    "geojson_path": "res://data/osm/tiles/bhutan/890_276.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/890_276.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.650000000000002,
+    "center_lon": 89.05000000000001,
+    "origin_x": 1864610.0,
+    "origin_z": 1452726.0,
+    "region_size_m": 12022.56,
+    "tile_id": "890_276",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/890_276.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/890_276.json"
+  },
+  "166,132": {
+    "geojson_path": "res://data/osm/tiles/bhutan/889_274.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/889_274.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.450000000000003,
+    "center_lon": 88.95,
+    "origin_x": 1853478.0,
+    "origin_z": 1474990.0,
+    "region_size_m": 12022.56,
+    "tile_id": "889_274",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/889_274.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/889_274.json"
+  },
+  "167,131": {
+    "geojson_path": "res://data/osm/tiles/bhutan/890_275.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/890_275.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.55,
+    "center_lon": 89.05000000000001,
+    "origin_x": 1864610.0,
+    "origin_z": 1463858.0,
+    "region_size_m": 12022.56,
+    "tile_id": "890_275",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/890_275.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/890_275.json"
+  },
+  "168,130": {
+    "geojson_path": "res://data/osm/tiles/bhutan/891_276.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/891_276.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.650000000000002,
+    "center_lon": 89.15,
+    "origin_x": 1875742.0,
+    "origin_z": 1452726.0,
+    "region_size_m": 12022.56,
+    "tile_id": "891_276",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/891_276.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/891_276.json"
+  },
+  "171,127": {
+    "geojson_path": "res://data/osm/tiles/bhutan/894_279.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/894_279.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.950000000000003,
+    "center_lon": 89.45,
+    "origin_x": 1909138.0,
+    "origin_z": 1419330.0,
+    "region_size_m": 12022.56,
+    "tile_id": "894_279",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/894_279.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/894_279.json"
+  },
+  "165,134": {
+    "geojson_path": "res://data/osm/tiles/bhutan/888_272.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/888_272.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.25,
+    "center_lon": 88.85000000000001,
+    "origin_x": 1842346.0,
+    "origin_z": 1497254.0,
+    "region_size_m": 12022.56,
+    "tile_id": "888_272",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/888_272.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/888_272.json"
+  },
+  "166,133": {
+    "geojson_path": "res://data/osm/tiles/bhutan/889_273.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/889_273.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.35,
+    "center_lon": 88.95,
+    "origin_x": 1853478.0,
+    "origin_z": 1486122.0,
+    "region_size_m": 12022.56,
+    "tile_id": "889_273",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/889_273.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/889_273.json"
+  },
+  "167,132": {
+    "geojson_path": "res://data/osm/tiles/bhutan/890_274.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/890_274.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.450000000000003,
+    "center_lon": 89.05000000000001,
+    "origin_x": 1864610.0,
+    "origin_z": 1474990.0,
+    "region_size_m": 12022.56,
+    "tile_id": "890_274",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/890_274.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/890_274.json"
+  },
+  "168,131": {
+    "geojson_path": "res://data/osm/tiles/bhutan/891_275.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/891_275.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.55,
+    "center_lon": 89.15,
+    "origin_x": 1875742.0,
+    "origin_z": 1463858.0,
+    "region_size_m": 12022.56,
+    "tile_id": "891_275",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/891_275.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/891_275.json"
+  },
+  "171,128": {
+    "geojson_path": "res://data/osm/tiles/bhutan/894_278.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/894_278.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.85,
+    "center_lon": 89.45,
+    "origin_x": 1909138.0,
+    "origin_z": 1430462.0,
+    "region_size_m": 12022.56,
+    "tile_id": "894_278",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/894_278.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/894_278.json"
+  },
+  "173,126": {
+    "geojson_path": "res://data/osm/tiles/bhutan/896_280.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/896_280.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 28.05,
+    "center_lon": 89.65,
+    "origin_x": 1931402.0,
+    "origin_z": 1408198.0,
+    "region_size_m": 12022.56,
+    "tile_id": "896_280",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/896_280.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/896_280.json"
+  },
+  "165,135": {
+    "geojson_path": "res://data/osm/tiles/bhutan/888_271.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/888_271.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.150000000000002,
+    "center_lon": 88.85000000000001,
+    "origin_x": 1842346.0,
+    "origin_z": 1508386.0,
+    "region_size_m": 12022.56,
+    "tile_id": "888_271",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/888_271.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/888_271.json"
+  },
+  "166,134": {
+    "geojson_path": "res://data/osm/tiles/bhutan/889_272.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/889_272.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.25,
+    "center_lon": 88.95,
+    "origin_x": 1853478.0,
+    "origin_z": 1497254.0,
+    "region_size_m": 12022.56,
+    "tile_id": "889_272",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/889_272.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/889_272.json"
+  },
+  "167,133": {
+    "geojson_path": "res://data/osm/tiles/bhutan/890_273.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/890_273.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.35,
+    "center_lon": 89.05000000000001,
+    "origin_x": 1864610.0,
+    "origin_z": 1486122.0,
+    "region_size_m": 12022.56,
+    "tile_id": "890_273",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/890_273.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/890_273.json"
+  },
+  "168,132": {
+    "geojson_path": "res://data/osm/tiles/bhutan/891_274.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/891_274.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.450000000000003,
+    "center_lon": 89.15,
+    "origin_x": 1875742.0,
+    "origin_z": 1474990.0,
+    "region_size_m": 12022.56,
+    "tile_id": "891_274",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/891_274.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/891_274.json"
+  },
+  "174,126": {
+    "geojson_path": "res://data/osm/tiles/bhutan/897_280.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/897_280.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 28.05,
+    "center_lon": 89.75,
+    "origin_x": 1942534.0,
+    "origin_z": 1408198.0,
+    "region_size_m": 12022.56,
+    "tile_id": "897_280",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/897_280.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/897_280.json"
+  },
+  "165,136": {
+    "geojson_path": "res://data/osm/tiles/bhutan/888_270.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/888_270.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.05,
+    "center_lon": 88.85000000000001,
+    "origin_x": 1842346.0,
+    "origin_z": 1519518.0,
+    "region_size_m": 12022.56,
+    "tile_id": "888_270",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/888_270.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/888_270.json"
+  },
+  "166,135": {
+    "geojson_path": "res://data/osm/tiles/bhutan/889_271.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/889_271.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.150000000000002,
+    "center_lon": 88.95,
+    "origin_x": 1853478.0,
+    "origin_z": 1508386.0,
+    "region_size_m": 12022.56,
+    "tile_id": "889_271",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/889_271.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/889_271.json"
+  },
+  "167,134": {
+    "geojson_path": "res://data/osm/tiles/bhutan/890_272.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/890_272.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.25,
+    "center_lon": 89.05000000000001,
+    "origin_x": 1864610.0,
+    "origin_z": 1497254.0,
+    "region_size_m": 12022.56,
+    "tile_id": "890_272",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/890_272.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/890_272.json"
+  },
+  "169,132": {
+    "geojson_path": "res://data/osm/tiles/bhutan/892_274.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/892_274.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.450000000000003,
+    "center_lon": 89.25,
+    "origin_x": 1886874.0,
+    "origin_z": 1474990.0,
+    "region_size_m": 12022.56,
+    "tile_id": "892_274",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/892_274.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/892_274.json"
+  },
+  "170,131": {
+    "geojson_path": "res://data/osm/tiles/bhutan/893_275.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/893_275.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.55,
+    "center_lon": 89.35000000000001,
+    "origin_x": 1898006.0,
+    "origin_z": 1463858.0,
+    "region_size_m": 12022.56,
+    "tile_id": "893_275",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/893_275.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/893_275.json"
+  },
+  "174,127": {
+    "geojson_path": "res://data/osm/tiles/bhutan/897_279.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/897_279.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.950000000000003,
+    "center_lon": 89.75,
+    "origin_x": 1942534.0,
+    "origin_z": 1419330.0,
+    "region_size_m": 12022.56,
+    "tile_id": "897_279",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/897_279.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/897_279.json"
+  },
+  "165,137": {
+    "geojson_path": "res://data/osm/tiles/bhutan/888_269.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/888_269.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 26.950000000000003,
+    "center_lon": 88.85000000000001,
+    "origin_x": 1842346.0,
+    "origin_z": 1530650.0,
+    "region_size_m": 12022.56,
+    "tile_id": "888_269",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/888_269.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/888_269.json"
+  },
+  "166,136": {
+    "geojson_path": "res://data/osm/tiles/bhutan/889_270.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/889_270.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.05,
+    "center_lon": 88.95,
+    "origin_x": 1853478.0,
+    "origin_z": 1519518.0,
+    "region_size_m": 12022.56,
+    "tile_id": "889_270",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/889_270.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/889_270.json"
+  },
+  "167,135": {
+    "geojson_path": "res://data/osm/tiles/bhutan/890_271.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/890_271.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.150000000000002,
+    "center_lon": 89.05000000000001,
+    "origin_x": 1864610.0,
+    "origin_z": 1508386.0,
+    "region_size_m": 12022.56,
+    "tile_id": "890_271",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/890_271.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/890_271.json"
+  },
+  "169,133": {
+    "geojson_path": "res://data/osm/tiles/bhutan/892_273.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/892_273.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.35,
+    "center_lon": 89.25,
+    "origin_x": 1886874.0,
+    "origin_z": 1486122.0,
+    "region_size_m": 12022.56,
+    "tile_id": "892_273",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/892_273.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/892_273.json"
+  },
+  "170,132": {
+    "geojson_path": "res://data/osm/tiles/bhutan/893_274.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/893_274.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.450000000000003,
+    "center_lon": 89.35000000000001,
+    "origin_x": 1898006.0,
+    "origin_z": 1474990.0,
+    "region_size_m": 12022.56,
+    "tile_id": "893_274",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/893_274.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/893_274.json"
+  },
+  "171,131": {
+    "geojson_path": "res://data/osm/tiles/bhutan/894_275.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/894_275.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.55,
+    "center_lon": 89.45,
+    "origin_x": 1909138.0,
+    "origin_z": 1463858.0,
+    "region_size_m": 12022.56,
+    "tile_id": "894_275",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/894_275.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/894_275.json"
+  },
+  "174,128": {
+    "geojson_path": "res://data/osm/tiles/bhutan/897_278.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/897_278.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.85,
+    "center_lon": 89.75,
+    "origin_x": 1942534.0,
+    "origin_z": 1430462.0,
+    "region_size_m": 12022.56,
+    "tile_id": "897_278",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/897_278.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/897_278.json"
+  },
+  "176,126": {
+    "geojson_path": "res://data/osm/tiles/bhutan/899_280.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/899_280.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 28.05,
+    "center_lon": 89.95,
+    "origin_x": 1964798.0,
+    "origin_z": 1408198.0,
+    "region_size_m": 12022.56,
+    "tile_id": "899_280",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/899_280.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/899_280.json"
+  },
+  "166,137": {
+    "geojson_path": "res://data/osm/tiles/bhutan/889_269.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/889_269.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 26.950000000000003,
+    "center_lon": 88.95,
+    "origin_x": 1853478.0,
+    "origin_z": 1530650.0,
+    "region_size_m": 12022.56,
+    "tile_id": "889_269",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/889_269.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/889_269.json"
+  },
+  "168,135": {
+    "geojson_path": "res://data/osm/tiles/bhutan/891_271.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/891_271.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.150000000000002,
+    "center_lon": 89.15,
+    "origin_x": 1875742.0,
+    "origin_z": 1508386.0,
+    "region_size_m": 12022.56,
+    "tile_id": "891_271",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/891_271.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/891_271.json"
+  },
+  "170,133": {
+    "geojson_path": "res://data/osm/tiles/bhutan/893_273.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/893_273.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.35,
+    "center_lon": 89.35000000000001,
+    "origin_x": 1898006.0,
+    "origin_z": 1486122.0,
+    "region_size_m": 12022.56,
+    "tile_id": "893_273",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/893_273.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/893_273.json"
+  },
+  "171,132": {
+    "geojson_path": "res://data/osm/tiles/bhutan/894_274.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/894_274.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.450000000000003,
+    "center_lon": 89.45,
+    "origin_x": 1909138.0,
+    "origin_z": 1474990.0,
+    "region_size_m": 12022.56,
+    "tile_id": "894_274",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/894_274.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/894_274.json"
+  },
+  "172,131": {
+    "geojson_path": "res://data/osm/tiles/bhutan/895_275.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/895_275.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.55,
+    "center_lon": 89.55000000000001,
+    "origin_x": 1920270.0,
+    "origin_z": 1463858.0,
+    "region_size_m": 12022.56,
+    "tile_id": "895_275",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/895_275.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/895_275.json"
+  },
+  "177,126": {
+    "geojson_path": "res://data/osm/tiles/bhutan/900_280.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/900_280.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 28.05,
+    "center_lon": 90.05000000000001,
+    "origin_x": 1975930.0,
+    "origin_z": 1408198.0,
+    "region_size_m": 12022.56,
+    "tile_id": "900_280",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/900_280.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/900_280.json"
+  },
+  "167,137": {
+    "geojson_path": "res://data/osm/tiles/bhutan/890_269.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/890_269.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 26.950000000000003,
+    "center_lon": 89.05000000000001,
+    "origin_x": 1864610.0,
+    "origin_z": 1530650.0,
+    "region_size_m": 12022.56,
+    "tile_id": "890_269",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/890_269.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/890_269.json"
+  },
+  "168,136": {
+    "geojson_path": "res://data/osm/tiles/bhutan/891_270.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/891_270.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.05,
+    "center_lon": 89.15,
+    "origin_x": 1875742.0,
+    "origin_z": 1519518.0,
+    "region_size_m": 12022.56,
+    "tile_id": "891_270",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/891_270.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/891_270.json"
+  },
+  "170,134": {
+    "geojson_path": "res://data/osm/tiles/bhutan/893_272.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/893_272.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.25,
+    "center_lon": 89.35000000000001,
+    "origin_x": 1898006.0,
+    "origin_z": 1497254.0,
+    "region_size_m": 12022.56,
+    "tile_id": "893_272",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/893_272.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/893_272.json"
+  },
+  "171,133": {
+    "geojson_path": "res://data/osm/tiles/bhutan/894_273.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/894_273.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.35,
+    "center_lon": 89.45,
+    "origin_x": 1909138.0,
+    "origin_z": 1486122.0,
+    "region_size_m": 12022.56,
+    "tile_id": "894_273",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/894_273.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/894_273.json"
+  },
+  "172,132": {
+    "geojson_path": "res://data/osm/tiles/bhutan/895_274.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/895_274.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.450000000000003,
+    "center_lon": 89.55000000000001,
+    "origin_x": 1920270.0,
+    "origin_z": 1474990.0,
+    "region_size_m": 12022.56,
+    "tile_id": "895_274",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/895_274.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/895_274.json"
+  },
+  "173,131": {
+    "geojson_path": "res://data/osm/tiles/bhutan/896_275.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/896_275.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.55,
+    "center_lon": 89.65,
+    "origin_x": 1931402.0,
+    "origin_z": 1463858.0,
+    "region_size_m": 12022.56,
+    "tile_id": "896_275",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/896_275.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/896_275.json"
+  },
+  "178,126": {
+    "geojson_path": "res://data/osm/tiles/bhutan/901_280.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/901_280.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 28.05,
+    "center_lon": 90.15,
+    "origin_x": 1987062.0,
+    "origin_z": 1408198.0,
+    "region_size_m": 12022.56,
+    "tile_id": "901_280",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/901_280.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/901_280.json"
+  },
+  "167,138": {
+    "geojson_path": "res://data/osm/tiles/bhutan/890_268.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/890_268.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 26.85,
+    "center_lon": 89.05000000000001,
+    "origin_x": 1864610.0,
+    "origin_z": 1541782.0,
+    "region_size_m": 12022.56,
+    "tile_id": "890_268",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/890_268.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/890_268.json"
+  },
+  "168,137": {
+    "geojson_path": "res://data/osm/tiles/bhutan/891_269.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/891_269.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 26.950000000000003,
+    "center_lon": 89.15,
+    "origin_x": 1875742.0,
+    "origin_z": 1530650.0,
+    "region_size_m": 12022.56,
+    "tile_id": "891_269",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/891_269.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/891_269.json"
+  },
+  "169,136": {
+    "geojson_path": "res://data/osm/tiles/bhutan/892_270.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/892_270.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.05,
+    "center_lon": 89.25,
+    "origin_x": 1886874.0,
+    "origin_z": 1519518.0,
+    "region_size_m": 12022.56,
+    "tile_id": "892_270",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/892_270.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/892_270.json"
+  },
+  "171,134": {
+    "geojson_path": "res://data/osm/tiles/bhutan/894_272.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/894_272.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.25,
+    "center_lon": 89.45,
+    "origin_x": 1909138.0,
+    "origin_z": 1497254.0,
+    "region_size_m": 12022.56,
+    "tile_id": "894_272",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/894_272.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/894_272.json"
+  },
+  "172,133": {
+    "geojson_path": "res://data/osm/tiles/bhutan/895_273.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/895_273.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.35,
+    "center_lon": 89.55000000000001,
+    "origin_x": 1920270.0,
+    "origin_z": 1486122.0,
+    "region_size_m": 12022.56,
+    "tile_id": "895_273",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/895_273.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/895_273.json"
+  },
+  "173,132": {
+    "geojson_path": "res://data/osm/tiles/bhutan/896_274.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/896_274.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.450000000000003,
+    "center_lon": 89.65,
+    "origin_x": 1931402.0,
+    "origin_z": 1474990.0,
+    "region_size_m": 12022.56,
+    "tile_id": "896_274",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/896_274.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/896_274.json"
+  },
+  "174,131": {
+    "geojson_path": "res://data/osm/tiles/bhutan/897_275.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/897_275.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.55,
+    "center_lon": 89.75,
+    "origin_x": 1942534.0,
+    "origin_z": 1463858.0,
+    "region_size_m": 12022.56,
+    "tile_id": "897_275",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/897_275.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/897_275.json"
+  },
+  "175,130": {
+    "geojson_path": "res://data/osm/tiles/bhutan/898_276.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/898_276.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.650000000000002,
+    "center_lon": 89.85000000000001,
+    "origin_x": 1953666.0,
+    "origin_z": 1452726.0,
+    "region_size_m": 12022.56,
+    "tile_id": "898_276",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/898_276.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/898_276.json"
+  },
+  "179,126": {
+    "geojson_path": "res://data/osm/tiles/bhutan/902_280.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/902_280.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 28.05,
+    "center_lon": 90.25,
+    "origin_x": 1998194.0,
+    "origin_z": 1408198.0,
+    "region_size_m": 12022.56,
+    "tile_id": "902_280",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/902_280.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/902_280.json"
+  },
+  "168,138": {
+    "geojson_path": "res://data/osm/tiles/bhutan/891_268.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/891_268.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 26.85,
+    "center_lon": 89.15,
+    "origin_x": 1875742.0,
+    "origin_z": 1541782.0,
+    "region_size_m": 12022.56,
+    "tile_id": "891_268",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/891_268.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/891_268.json"
+  },
+  "169,137": {
+    "geojson_path": "res://data/osm/tiles/bhutan/892_269.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/892_269.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 26.950000000000003,
+    "center_lon": 89.25,
+    "origin_x": 1886874.0,
+    "origin_z": 1530650.0,
+    "region_size_m": 12022.56,
+    "tile_id": "892_269",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/892_269.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/892_269.json"
+  },
+  "170,136": {
+    "geojson_path": "res://data/osm/tiles/bhutan/893_270.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/893_270.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.05,
+    "center_lon": 89.35000000000001,
+    "origin_x": 1898006.0,
+    "origin_z": 1519518.0,
+    "region_size_m": 12022.56,
+    "tile_id": "893_270",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/893_270.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/893_270.json"
+  },
+  "172,134": {
+    "geojson_path": "res://data/osm/tiles/bhutan/895_272.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/895_272.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.25,
+    "center_lon": 89.55000000000001,
+    "origin_x": 1920270.0,
+    "origin_z": 1497254.0,
+    "region_size_m": 12022.56,
+    "tile_id": "895_272",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/895_272.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/895_272.json"
+  },
+  "173,133": {
+    "geojson_path": "res://data/osm/tiles/bhutan/896_273.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/896_273.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.35,
+    "center_lon": 89.65,
+    "origin_x": 1931402.0,
+    "origin_z": 1486122.0,
+    "region_size_m": 12022.56,
+    "tile_id": "896_273",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/896_273.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/896_273.json"
+  },
+  "174,132": {
+    "geojson_path": "res://data/osm/tiles/bhutan/897_274.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/897_274.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.450000000000003,
+    "center_lon": 89.75,
+    "origin_x": 1942534.0,
+    "origin_z": 1474990.0,
+    "region_size_m": 12022.56,
+    "tile_id": "897_274",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/897_274.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/897_274.json"
+  },
+  "175,131": {
+    "geojson_path": "res://data/osm/tiles/bhutan/898_275.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/898_275.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.55,
+    "center_lon": 89.85000000000001,
+    "origin_x": 1953666.0,
+    "origin_z": 1463858.0,
+    "region_size_m": 12022.56,
+    "tile_id": "898_275",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/898_275.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/898_275.json"
+  },
+  "176,130": {
+    "geojson_path": "res://data/osm/tiles/bhutan/899_276.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/899_276.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.650000000000002,
+    "center_lon": 89.95,
+    "origin_x": 1964798.0,
+    "origin_z": 1452726.0,
+    "region_size_m": 12022.56,
+    "tile_id": "899_276",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/899_276.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/899_276.json"
+  },
+  "168,139": {
+    "geojson_path": "res://data/osm/tiles/bhutan/891_267.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/891_267.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 26.75,
+    "center_lon": 89.15,
+    "origin_x": 1875742.0,
+    "origin_z": 1552914.0,
+    "region_size_m": 12022.56,
+    "tile_id": "891_267",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/891_267.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/891_267.json"
+  },
+  "169,138": {
+    "geojson_path": "res://data/osm/tiles/bhutan/892_268.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/892_268.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 26.85,
+    "center_lon": 89.25,
+    "origin_x": 1886874.0,
+    "origin_z": 1541782.0,
+    "region_size_m": 12022.56,
+    "tile_id": "892_268",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/892_268.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/892_268.json"
+  },
+  "171,136": {
+    "geojson_path": "res://data/osm/tiles/bhutan/894_270.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/894_270.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.05,
+    "center_lon": 89.45,
+    "origin_x": 1909138.0,
+    "origin_z": 1519518.0,
+    "region_size_m": 12022.56,
+    "tile_id": "894_270",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/894_270.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/894_270.json"
+  },
+  "172,135": {
+    "geojson_path": "res://data/osm/tiles/bhutan/895_271.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/895_271.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.150000000000002,
+    "center_lon": 89.55000000000001,
+    "origin_x": 1920270.0,
+    "origin_z": 1508386.0,
+    "region_size_m": 12022.56,
+    "tile_id": "895_271",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/895_271.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/895_271.json"
+  },
+  "174,133": {
+    "geojson_path": "res://data/osm/tiles/bhutan/897_273.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/897_273.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.35,
+    "center_lon": 89.75,
+    "origin_x": 1942534.0,
+    "origin_z": 1486122.0,
+    "region_size_m": 12022.56,
+    "tile_id": "897_273",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/897_273.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/897_273.json"
+  },
+  "175,132": {
+    "geojson_path": "res://data/osm/tiles/bhutan/898_274.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/898_274.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.450000000000003,
+    "center_lon": 89.85000000000001,
+    "origin_x": 1953666.0,
+    "origin_z": 1474990.0,
+    "region_size_m": 12022.56,
+    "tile_id": "898_274",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/898_274.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/898_274.json"
+  },
+  "176,131": {
+    "geojson_path": "res://data/osm/tiles/bhutan/899_275.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/899_275.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.55,
+    "center_lon": 89.95,
+    "origin_x": 1964798.0,
+    "origin_z": 1463858.0,
+    "region_size_m": 12022.56,
+    "tile_id": "899_275",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/899_275.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/899_275.json"
+  },
+  "169,139": {
+    "geojson_path": "res://data/osm/tiles/bhutan/892_267.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/892_267.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 26.75,
+    "center_lon": 89.25,
+    "origin_x": 1886874.0,
+    "origin_z": 1552914.0,
+    "region_size_m": 12022.56,
+    "tile_id": "892_267",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/892_267.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/892_267.json"
+  },
+  "170,138": {
+    "geojson_path": "res://data/osm/tiles/bhutan/893_268.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/893_268.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 26.85,
+    "center_lon": 89.35000000000001,
+    "origin_x": 1898006.0,
+    "origin_z": 1541782.0,
+    "region_size_m": 12022.56,
+    "tile_id": "893_268",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/893_268.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/893_268.json"
+  },
+  "171,137": {
+    "geojson_path": "res://data/osm/tiles/bhutan/894_269.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/894_269.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 26.950000000000003,
+    "center_lon": 89.45,
+    "origin_x": 1909138.0,
+    "origin_z": 1530650.0,
+    "region_size_m": 12022.56,
+    "tile_id": "894_269",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/894_269.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/894_269.json"
+  },
+  "172,136": {
+    "geojson_path": "res://data/osm/tiles/bhutan/895_270.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/895_270.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.05,
+    "center_lon": 89.55000000000001,
+    "origin_x": 1920270.0,
+    "origin_z": 1519518.0,
+    "region_size_m": 12022.56,
+    "tile_id": "895_270",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/895_270.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/895_270.json"
+  },
+  "176,132": {
+    "geojson_path": "res://data/osm/tiles/bhutan/899_274.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/899_274.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.450000000000003,
+    "center_lon": 89.95,
+    "origin_x": 1964798.0,
+    "origin_z": 1474990.0,
+    "region_size_m": 12022.56,
+    "tile_id": "899_274",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/899_274.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/899_274.json"
+  },
+  "177,131": {
+    "geojson_path": "res://data/osm/tiles/bhutan/900_275.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/900_275.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.55,
+    "center_lon": 90.05000000000001,
+    "origin_x": 1975930.0,
+    "origin_z": 1463858.0,
+    "region_size_m": 12022.56,
+    "tile_id": "900_275",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/900_275.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/900_275.json"
+  },
+  "178,130": {
+    "geojson_path": "res://data/osm/tiles/bhutan/901_276.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/901_276.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.650000000000002,
+    "center_lon": 90.15,
+    "origin_x": 1987062.0,
+    "origin_z": 1452726.0,
+    "region_size_m": 12022.56,
+    "tile_id": "901_276",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/901_276.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/901_276.json"
+  },
+  "171,138": {
+    "geojson_path": "res://data/osm/tiles/bhutan/894_268.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/894_268.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 26.85,
+    "center_lon": 89.45,
+    "origin_x": 1909138.0,
+    "origin_z": 1541782.0,
+    "region_size_m": 12022.56,
+    "tile_id": "894_268",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/894_268.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/894_268.json"
+  },
+  "172,137": {
+    "geojson_path": "res://data/osm/tiles/bhutan/895_269.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/895_269.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 26.950000000000003,
+    "center_lon": 89.55000000000001,
+    "origin_x": 1920270.0,
+    "origin_z": 1530650.0,
+    "region_size_m": 12022.56,
+    "tile_id": "895_269",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/895_269.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/895_269.json"
+  },
+  "173,136": {
+    "geojson_path": "res://data/osm/tiles/bhutan/896_270.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/896_270.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.05,
+    "center_lon": 89.65,
+    "origin_x": 1931402.0,
+    "origin_z": 1519518.0,
+    "region_size_m": 12022.56,
+    "tile_id": "896_270",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/896_270.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/896_270.json"
+  },
+  "176,133": {
+    "geojson_path": "res://data/osm/tiles/bhutan/899_273.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/899_273.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.35,
+    "center_lon": 89.95,
+    "origin_x": 1964798.0,
+    "origin_z": 1486122.0,
+    "region_size_m": 12022.56,
+    "tile_id": "899_273",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/899_273.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/899_273.json"
+  },
+  "177,132": {
+    "geojson_path": "res://data/osm/tiles/bhutan/900_274.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/900_274.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.450000000000003,
+    "center_lon": 90.05000000000001,
+    "origin_x": 1975930.0,
+    "origin_z": 1474990.0,
+    "region_size_m": 12022.56,
+    "tile_id": "900_274",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/900_274.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/900_274.json"
+  },
+  "178,131": {
+    "geojson_path": "res://data/osm/tiles/bhutan/901_275.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/901_275.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.55,
+    "center_lon": 90.15,
+    "origin_x": 1987062.0,
+    "origin_z": 1463858.0,
+    "region_size_m": 12022.56,
+    "tile_id": "901_275",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/901_275.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/901_275.json"
+  },
+  "172,138": {
+    "geojson_path": "res://data/osm/tiles/bhutan/895_268.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/895_268.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 26.85,
+    "center_lon": 89.55000000000001,
+    "origin_x": 1920270.0,
+    "origin_z": 1541782.0,
+    "region_size_m": 12022.56,
+    "tile_id": "895_268",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/895_268.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/895_268.json"
+  },
+  "173,137": {
+    "geojson_path": "res://data/osm/tiles/bhutan/896_269.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/896_269.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 26.950000000000003,
+    "center_lon": 89.65,
+    "origin_x": 1931402.0,
+    "origin_z": 1530650.0,
+    "region_size_m": 12022.56,
+    "tile_id": "896_269",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/896_269.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/896_269.json"
+  },
+  "176,134": {
+    "geojson_path": "res://data/osm/tiles/bhutan/899_272.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/899_272.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.25,
+    "center_lon": 89.95,
+    "origin_x": 1964798.0,
+    "origin_z": 1497254.0,
+    "region_size_m": 12022.56,
+    "tile_id": "899_272",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/899_272.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/899_272.json"
+  },
+  "178,132": {
+    "geojson_path": "res://data/osm/tiles/bhutan/901_274.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/901_274.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.450000000000003,
+    "center_lon": 90.15,
+    "origin_x": 1987062.0,
+    "origin_z": 1474990.0,
+    "region_size_m": 12022.56,
+    "tile_id": "901_274",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/901_274.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/901_274.json"
+  },
+  "173,138": {
+    "geojson_path": "res://data/osm/tiles/bhutan/896_268.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/896_268.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 26.85,
+    "center_lon": 89.65,
+    "origin_x": 1931402.0,
+    "origin_z": 1541782.0,
+    "region_size_m": 12022.56,
+    "tile_id": "896_268",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/896_268.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/896_268.json"
+  },
+  "174,137": {
+    "geojson_path": "res://data/osm/tiles/bhutan/897_269.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/897_269.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 26.950000000000003,
+    "center_lon": 89.75,
+    "origin_x": 1942534.0,
+    "origin_z": 1530650.0,
+    "region_size_m": 12022.56,
+    "tile_id": "897_269",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/897_269.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/897_269.json"
+  },
+  "175,136": {
+    "geojson_path": "res://data/osm/tiles/bhutan/898_270.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/898_270.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.05,
+    "center_lon": 89.85000000000001,
+    "origin_x": 1953666.0,
+    "origin_z": 1519518.0,
+    "region_size_m": 12022.56,
+    "tile_id": "898_270",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/898_270.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/898_270.json"
+  },
+  "180,131": {
+    "geojson_path": "res://data/osm/tiles/bhutan/903_275.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/903_275.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.55,
+    "center_lon": 90.35000000000001,
+    "origin_x": 2009326.0,
+    "origin_z": 1463858.0,
+    "region_size_m": 12022.56,
+    "tile_id": "903_275",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/903_275.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/903_275.json"
+  },
+  "181,130": {
+    "geojson_path": "res://data/osm/tiles/bhutan/904_276.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/904_276.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.650000000000002,
+    "center_lon": 90.45,
+    "origin_x": 2020458.0,
+    "origin_z": 1452726.0,
+    "region_size_m": 12022.56,
+    "tile_id": "904_276",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/904_276.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/904_276.json"
+  },
+  "185,126": {
+    "geojson_path": "res://data/osm/tiles/bhutan/908_280.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/908_280.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 28.05,
+    "center_lon": 90.85000000000001,
+    "origin_x": 2064986.0,
+    "origin_z": 1408198.0,
+    "region_size_m": 12022.56,
+    "tile_id": "908_280",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/908_280.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/908_280.json"
+  },
+  "173,139": {
+    "geojson_path": "res://data/osm/tiles/bhutan/896_267.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/896_267.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 26.75,
+    "center_lon": 89.65,
+    "origin_x": 1931402.0,
+    "origin_z": 1552914.0,
+    "region_size_m": 12022.56,
+    "tile_id": "896_267",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/896_267.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/896_267.json"
+  },
+  "174,138": {
+    "geojson_path": "res://data/osm/tiles/bhutan/897_268.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/897_268.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 26.85,
+    "center_lon": 89.75,
+    "origin_x": 1942534.0,
+    "origin_z": 1541782.0,
+    "region_size_m": 12022.56,
+    "tile_id": "897_268",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/897_268.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/897_268.json"
+  },
+  "175,137": {
+    "geojson_path": "res://data/osm/tiles/bhutan/898_269.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/898_269.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 26.950000000000003,
+    "center_lon": 89.85000000000001,
+    "origin_x": 1953666.0,
+    "origin_z": 1530650.0,
+    "region_size_m": 12022.56,
+    "tile_id": "898_269",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/898_269.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/898_269.json"
+  },
+  "176,136": {
+    "geojson_path": "res://data/osm/tiles/bhutan/899_270.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/899_270.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.05,
+    "center_lon": 89.95,
+    "origin_x": 1964798.0,
+    "origin_z": 1519518.0,
+    "region_size_m": 12022.56,
+    "tile_id": "899_270",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/899_270.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/899_270.json"
+  },
+  "180,132": {
+    "geojson_path": "res://data/osm/tiles/bhutan/903_274.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/903_274.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.450000000000003,
+    "center_lon": 90.35000000000001,
+    "origin_x": 2009326.0,
+    "origin_z": 1474990.0,
+    "region_size_m": 12022.56,
+    "tile_id": "903_274",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/903_274.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/903_274.json"
+  },
+  "181,131": {
+    "geojson_path": "res://data/osm/tiles/bhutan/904_275.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/904_275.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.55,
+    "center_lon": 90.45,
+    "origin_x": 2020458.0,
+    "origin_z": 1463858.0,
+    "region_size_m": 12022.56,
+    "tile_id": "904_275",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/904_275.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/904_275.json"
+  },
+  "182,130": {
+    "geojson_path": "res://data/osm/tiles/bhutan/905_276.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/905_276.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.650000000000002,
+    "center_lon": 90.55000000000001,
+    "origin_x": 2031590.0,
+    "origin_z": 1452726.0,
+    "region_size_m": 12022.56,
+    "tile_id": "905_276",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/905_276.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/905_276.json"
+  },
+  "185,127": {
+    "geojson_path": "res://data/osm/tiles/bhutan/908_279.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/908_279.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.950000000000003,
+    "center_lon": 90.85000000000001,
+    "origin_x": 2064986.0,
+    "origin_z": 1419330.0,
+    "region_size_m": 12022.56,
+    "tile_id": "908_279",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/908_279.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/908_279.json"
+  },
+  "186,126": {
+    "geojson_path": "res://data/osm/tiles/bhutan/909_280.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/909_280.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 28.05,
+    "center_lon": 90.95,
+    "origin_x": 2076118.0,
+    "origin_z": 1408198.0,
+    "region_size_m": 12022.56,
+    "tile_id": "909_280",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/909_280.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/909_280.json"
+  },
+  "174,139": {
+    "geojson_path": "res://data/osm/tiles/bhutan/897_267.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/897_267.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 26.75,
+    "center_lon": 89.75,
+    "origin_x": 1942534.0,
+    "origin_z": 1552914.0,
+    "region_size_m": 12022.56,
+    "tile_id": "897_267",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/897_267.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/897_267.json"
+  },
+  "175,138": {
+    "geojson_path": "res://data/osm/tiles/bhutan/898_268.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/898_268.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 26.85,
+    "center_lon": 89.85000000000001,
+    "origin_x": 1953666.0,
+    "origin_z": 1541782.0,
+    "region_size_m": 12022.56,
+    "tile_id": "898_268",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/898_268.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/898_268.json"
+  },
+  "176,137": {
+    "geojson_path": "res://data/osm/tiles/bhutan/899_269.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/899_269.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 26.950000000000003,
+    "center_lon": 89.95,
+    "origin_x": 1964798.0,
+    "origin_z": 1530650.0,
+    "region_size_m": 12022.56,
+    "tile_id": "899_269",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/899_269.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/899_269.json"
+  },
+  "178,135": {
+    "geojson_path": "res://data/osm/tiles/bhutan/901_271.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/901_271.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.150000000000002,
+    "center_lon": 90.15,
+    "origin_x": 1987062.0,
+    "origin_z": 1508386.0,
+    "region_size_m": 12022.56,
+    "tile_id": "901_271",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/901_271.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/901_271.json"
+  },
+  "181,132": {
+    "geojson_path": "res://data/osm/tiles/bhutan/904_274.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/904_274.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.450000000000003,
+    "center_lon": 90.45,
+    "origin_x": 2020458.0,
+    "origin_z": 1474990.0,
+    "region_size_m": 12022.56,
+    "tile_id": "904_274",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/904_274.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/904_274.json"
+  },
+  "182,131": {
+    "geojson_path": "res://data/osm/tiles/bhutan/905_275.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/905_275.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.55,
+    "center_lon": 90.55000000000001,
+    "origin_x": 2031590.0,
+    "origin_z": 1463858.0,
+    "region_size_m": 12022.56,
+    "tile_id": "905_275",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/905_275.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/905_275.json"
+  },
+  "183,130": {
+    "geojson_path": "res://data/osm/tiles/bhutan/906_276.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/906_276.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.650000000000002,
+    "center_lon": 90.65,
+    "origin_x": 2042722.0,
+    "origin_z": 1452726.0,
+    "region_size_m": 12022.56,
+    "tile_id": "906_276",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/906_276.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/906_276.json"
+  },
+  "184,129": {
+    "geojson_path": "res://data/osm/tiles/bhutan/907_277.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/907_277.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.75,
+    "center_lon": 90.75,
+    "origin_x": 2053854.0,
+    "origin_z": 1441594.0,
+    "region_size_m": 12022.56,
+    "tile_id": "907_277",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/907_277.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/907_277.json"
+  },
+  "186,127": {
+    "geojson_path": "res://data/osm/tiles/bhutan/909_279.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/909_279.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.950000000000003,
+    "center_lon": 90.95,
+    "origin_x": 2076118.0,
+    "origin_z": 1419330.0,
+    "region_size_m": 12022.56,
+    "tile_id": "909_279",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/909_279.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/909_279.json"
+  },
+  "175,139": {
+    "geojson_path": "res://data/osm/tiles/bhutan/898_267.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/898_267.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 26.75,
+    "center_lon": 89.85000000000001,
+    "origin_x": 1953666.0,
+    "origin_z": 1552914.0,
+    "region_size_m": 12022.56,
+    "tile_id": "898_267",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/898_267.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/898_267.json"
+  },
+  "178,136": {
+    "geojson_path": "res://data/osm/tiles/bhutan/901_270.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/901_270.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.05,
+    "center_lon": 90.15,
+    "origin_x": 1987062.0,
+    "origin_z": 1519518.0,
+    "region_size_m": 12022.56,
+    "tile_id": "901_270",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/901_270.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/901_270.json"
+  },
+  "182,132": {
+    "geojson_path": "res://data/osm/tiles/bhutan/905_274.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/905_274.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.450000000000003,
+    "center_lon": 90.55000000000001,
+    "origin_x": 2031590.0,
+    "origin_z": 1474990.0,
+    "region_size_m": 12022.56,
+    "tile_id": "905_274",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/905_274.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/905_274.json"
+  },
+  "183,131": {
+    "geojson_path": "res://data/osm/tiles/bhutan/906_275.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/906_275.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.55,
+    "center_lon": 90.65,
+    "origin_x": 2042722.0,
+    "origin_z": 1463858.0,
+    "region_size_m": 12022.56,
+    "tile_id": "906_275",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/906_275.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/906_275.json"
+  },
+  "184,130": {
+    "geojson_path": "res://data/osm/tiles/bhutan/907_276.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/907_276.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.650000000000002,
+    "center_lon": 90.75,
+    "origin_x": 2053854.0,
+    "origin_z": 1452726.0,
+    "region_size_m": 12022.56,
+    "tile_id": "907_276",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/907_276.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/907_276.json"
+  },
+  "187,127": {
+    "geojson_path": "res://data/osm/tiles/bhutan/910_279.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/910_279.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.950000000000003,
+    "center_lon": 91.05000000000001,
+    "origin_x": 2087250.0,
+    "origin_z": 1419330.0,
+    "region_size_m": 12022.56,
+    "tile_id": "910_279",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/910_279.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/910_279.json"
+  },
+  "176,139": {
+    "geojson_path": "res://data/osm/tiles/bhutan/899_267.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/899_267.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 26.75,
+    "center_lon": 89.95,
+    "origin_x": 1964798.0,
+    "origin_z": 1552914.0,
+    "region_size_m": 12022.56,
+    "tile_id": "899_267",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/899_267.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/899_267.json"
+  },
+  "182,133": {
+    "geojson_path": "res://data/osm/tiles/bhutan/905_273.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/905_273.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.35,
+    "center_lon": 90.55000000000001,
+    "origin_x": 2031590.0,
+    "origin_z": 1486122.0,
+    "region_size_m": 12022.56,
+    "tile_id": "905_273",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/905_273.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/905_273.json"
+  },
+  "183,132": {
+    "geojson_path": "res://data/osm/tiles/bhutan/906_274.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/906_274.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.450000000000003,
+    "center_lon": 90.65,
+    "origin_x": 2042722.0,
+    "origin_z": 1474990.0,
+    "region_size_m": 12022.56,
+    "tile_id": "906_274",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/906_274.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/906_274.json"
+  },
+  "184,131": {
+    "geojson_path": "res://data/osm/tiles/bhutan/907_275.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/907_275.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.55,
+    "center_lon": 90.75,
+    "origin_x": 2053854.0,
+    "origin_z": 1463858.0,
+    "region_size_m": 12022.56,
+    "tile_id": "907_275",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/907_275.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/907_275.json"
+  },
+  "187,128": {
+    "geojson_path": "res://data/osm/tiles/bhutan/910_278.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/910_278.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.85,
+    "center_lon": 91.05000000000001,
+    "origin_x": 2087250.0,
+    "origin_z": 1430462.0,
+    "region_size_m": 12022.56,
+    "tile_id": "910_278",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/910_278.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/910_278.json"
+  },
+  "189,126": {
+    "geojson_path": "res://data/osm/tiles/bhutan/912_280.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/912_280.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 28.05,
+    "center_lon": 91.25,
+    "origin_x": 2109514.0,
+    "origin_z": 1408198.0,
+    "region_size_m": 12022.56,
+    "tile_id": "912_280",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/912_280.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/912_280.json"
+  },
+  "182,134": {
+    "geojson_path": "res://data/osm/tiles/bhutan/905_272.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/905_272.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.25,
+    "center_lon": 90.55000000000001,
+    "origin_x": 2031590.0,
+    "origin_z": 1497254.0,
+    "region_size_m": 12022.56,
+    "tile_id": "905_272",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/905_272.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/905_272.json"
+  },
+  "183,133": {
+    "geojson_path": "res://data/osm/tiles/bhutan/906_273.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/906_273.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.35,
+    "center_lon": 90.65,
+    "origin_x": 2042722.0,
+    "origin_z": 1486122.0,
+    "region_size_m": 12022.56,
+    "tile_id": "906_273",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/906_273.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/906_273.json"
+  },
+  "184,132": {
+    "geojson_path": "res://data/osm/tiles/bhutan/907_274.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/907_274.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.450000000000003,
+    "center_lon": 90.75,
+    "origin_x": 2053854.0,
+    "origin_z": 1474990.0,
+    "region_size_m": 12022.56,
+    "tile_id": "907_274",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/907_274.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/907_274.json"
+  },
+  "185,131": {
+    "geojson_path": "res://data/osm/tiles/bhutan/908_275.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/908_275.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.55,
+    "center_lon": 90.85000000000001,
+    "origin_x": 2064986.0,
+    "origin_z": 1463858.0,
+    "region_size_m": 12022.56,
+    "tile_id": "908_275",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/908_275.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/908_275.json"
+  },
+  "187,129": {
+    "geojson_path": "res://data/osm/tiles/bhutan/910_277.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/910_277.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.75,
+    "center_lon": 91.05000000000001,
+    "origin_x": 2087250.0,
+    "origin_z": 1441594.0,
+    "region_size_m": 12022.56,
+    "tile_id": "910_277",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/910_277.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/910_277.json"
+  },
+  "188,128": {
+    "geojson_path": "res://data/osm/tiles/bhutan/911_278.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/911_278.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.85,
+    "center_lon": 91.15,
+    "origin_x": 2098382.0,
+    "origin_z": 1430462.0,
+    "region_size_m": 12022.56,
+    "tile_id": "911_278",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/911_278.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/911_278.json"
+  },
+  "179,138": {
+    "geojson_path": "res://data/osm/tiles/bhutan/902_268.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/902_268.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 26.85,
+    "center_lon": 90.25,
+    "origin_x": 1998194.0,
+    "origin_z": 1541782.0,
+    "region_size_m": 12022.56,
+    "tile_id": "902_268",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/902_268.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/902_268.json"
+  },
+  "180,137": {
+    "geojson_path": "res://data/osm/tiles/bhutan/903_269.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/903_269.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 26.950000000000003,
+    "center_lon": 90.35000000000001,
+    "origin_x": 2009326.0,
+    "origin_z": 1530650.0,
+    "region_size_m": 12022.56,
+    "tile_id": "903_269",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/903_269.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/903_269.json"
+  },
+  "182,135": {
+    "geojson_path": "res://data/osm/tiles/bhutan/905_271.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/905_271.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.150000000000002,
+    "center_lon": 90.55000000000001,
+    "origin_x": 2031590.0,
+    "origin_z": 1508386.0,
+    "region_size_m": 12022.56,
+    "tile_id": "905_271",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/905_271.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/905_271.json"
+  },
+  "183,134": {
+    "geojson_path": "res://data/osm/tiles/bhutan/906_272.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/906_272.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.25,
+    "center_lon": 90.65,
+    "origin_x": 2042722.0,
+    "origin_z": 1497254.0,
+    "region_size_m": 12022.56,
+    "tile_id": "906_272",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/906_272.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/906_272.json"
+  },
+  "185,132": {
+    "geojson_path": "res://data/osm/tiles/bhutan/908_274.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/908_274.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.450000000000003,
+    "center_lon": 90.85000000000001,
+    "origin_x": 2064986.0,
+    "origin_z": 1474990.0,
+    "region_size_m": 12022.56,
+    "tile_id": "908_274",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/908_274.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/908_274.json"
+  },
+  "186,131": {
+    "geojson_path": "res://data/osm/tiles/bhutan/909_275.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/909_275.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.55,
+    "center_lon": 90.95,
+    "origin_x": 2076118.0,
+    "origin_z": 1463858.0,
+    "region_size_m": 12022.56,
+    "tile_id": "909_275",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/909_275.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/909_275.json"
+  },
+  "187,130": {
+    "geojson_path": "res://data/osm/tiles/bhutan/910_276.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/910_276.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.650000000000002,
+    "center_lon": 91.05000000000001,
+    "origin_x": 2087250.0,
+    "origin_z": 1452726.0,
+    "region_size_m": 12022.56,
+    "tile_id": "910_276",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/910_276.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/910_276.json"
+  },
+  "188,129": {
+    "geojson_path": "res://data/osm/tiles/bhutan/911_277.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/911_277.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.75,
+    "center_lon": 91.15,
+    "origin_x": 2098382.0,
+    "origin_z": 1441594.0,
+    "region_size_m": 12022.56,
+    "tile_id": "911_277",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/911_277.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/911_277.json"
+  },
+  "182,136": {
+    "geojson_path": "res://data/osm/tiles/bhutan/905_270.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/905_270.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.05,
+    "center_lon": 90.55000000000001,
+    "origin_x": 2031590.0,
+    "origin_z": 1519518.0,
+    "region_size_m": 12022.56,
+    "tile_id": "905_270",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/905_270.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/905_270.json"
+  },
+  "183,135": {
+    "geojson_path": "res://data/osm/tiles/bhutan/906_271.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/906_271.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.150000000000002,
+    "center_lon": 90.65,
+    "origin_x": 2042722.0,
+    "origin_z": 1508386.0,
+    "region_size_m": 12022.56,
+    "tile_id": "906_271",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/906_271.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/906_271.json"
+  },
+  "184,134": {
+    "geojson_path": "res://data/osm/tiles/bhutan/907_272.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/907_272.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.25,
+    "center_lon": 90.75,
+    "origin_x": 2053854.0,
+    "origin_z": 1497254.0,
+    "region_size_m": 12022.56,
+    "tile_id": "907_272",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/907_272.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/907_272.json"
+  },
+  "186,132": {
+    "geojson_path": "res://data/osm/tiles/bhutan/909_274.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/909_274.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.450000000000003,
+    "center_lon": 90.95,
+    "origin_x": 2076118.0,
+    "origin_z": 1474990.0,
+    "region_size_m": 12022.56,
+    "tile_id": "909_274",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/909_274.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/909_274.json"
+  },
+  "188,130": {
+    "geojson_path": "res://data/osm/tiles/bhutan/911_276.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/911_276.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.650000000000002,
+    "center_lon": 91.15,
+    "origin_x": 2098382.0,
+    "origin_z": 1452726.0,
+    "region_size_m": 12022.56,
+    "tile_id": "911_276",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/911_276.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/911_276.json"
+  },
+  "189,129": {
+    "geojson_path": "res://data/osm/tiles/bhutan/912_277.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/912_277.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.75,
+    "center_lon": 91.25,
+    "origin_x": 2109514.0,
+    "origin_z": 1441594.0,
+    "region_size_m": 12022.56,
+    "tile_id": "912_277",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/912_277.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/912_277.json"
+  },
+  "181,138": {
+    "geojson_path": "res://data/osm/tiles/bhutan/904_268.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/904_268.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 26.85,
+    "center_lon": 90.45,
+    "origin_x": 2020458.0,
+    "origin_z": 1541782.0,
+    "region_size_m": 12022.56,
+    "tile_id": "904_268",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/904_268.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/904_268.json"
+  },
+  "182,137": {
+    "geojson_path": "res://data/osm/tiles/bhutan/905_269.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/905_269.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 26.950000000000003,
+    "center_lon": 90.55000000000001,
+    "origin_x": 2031590.0,
+    "origin_z": 1530650.0,
+    "region_size_m": 12022.56,
+    "tile_id": "905_269",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/905_269.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/905_269.json"
+  },
+  "184,135": {
+    "geojson_path": "res://data/osm/tiles/bhutan/907_271.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/907_271.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.150000000000002,
+    "center_lon": 90.75,
+    "origin_x": 2053854.0,
+    "origin_z": 1508386.0,
+    "region_size_m": 12022.56,
+    "tile_id": "907_271",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/907_271.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/907_271.json"
+  },
+  "188,131": {
+    "geojson_path": "res://data/osm/tiles/bhutan/911_275.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/911_275.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.55,
+    "center_lon": 91.15,
+    "origin_x": 2098382.0,
+    "origin_z": 1463858.0,
+    "region_size_m": 12022.56,
+    "tile_id": "911_275",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/911_275.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/911_275.json"
+  },
+  "189,130": {
+    "geojson_path": "res://data/osm/tiles/bhutan/912_276.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/912_276.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.650000000000002,
+    "center_lon": 91.25,
+    "origin_x": 2109514.0,
+    "origin_z": 1452726.0,
+    "region_size_m": 12022.56,
+    "tile_id": "912_276",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/912_276.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/912_276.json"
+  },
+  "182,138": {
+    "geojson_path": "res://data/osm/tiles/bhutan/905_268.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/905_268.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 26.85,
+    "center_lon": 90.55000000000001,
+    "origin_x": 2031590.0,
+    "origin_z": 1541782.0,
+    "region_size_m": 12022.56,
+    "tile_id": "905_268",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/905_268.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/905_268.json"
+  },
+  "184,136": {
+    "geojson_path": "res://data/osm/tiles/bhutan/907_270.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/907_270.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.05,
+    "center_lon": 90.75,
+    "origin_x": 2053854.0,
+    "origin_z": 1519518.0,
+    "region_size_m": 12022.56,
+    "tile_id": "907_270",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/907_270.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/907_270.json"
+  },
+  "185,135": {
+    "geojson_path": "res://data/osm/tiles/bhutan/908_271.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/908_271.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.150000000000002,
+    "center_lon": 90.85000000000001,
+    "origin_x": 2064986.0,
+    "origin_z": 1508386.0,
+    "region_size_m": 12022.56,
+    "tile_id": "908_271",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/908_271.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/908_271.json"
+  },
+  "187,133": {
+    "geojson_path": "res://data/osm/tiles/bhutan/910_273.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/910_273.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.35,
+    "center_lon": 91.05000000000001,
+    "origin_x": 2087250.0,
+    "origin_z": 1486122.0,
+    "region_size_m": 12022.56,
+    "tile_id": "910_273",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/910_273.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/910_273.json"
+  },
+  "188,132": {
+    "geojson_path": "res://data/osm/tiles/bhutan/911_274.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/911_274.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.450000000000003,
+    "center_lon": 91.15,
+    "origin_x": 2098382.0,
+    "origin_z": 1474990.0,
+    "region_size_m": 12022.56,
+    "tile_id": "911_274",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/911_274.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/911_274.json"
+  },
+  "189,131": {
+    "geojson_path": "res://data/osm/tiles/bhutan/912_275.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/912_275.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.55,
+    "center_lon": 91.25,
+    "origin_x": 2109514.0,
+    "origin_z": 1463858.0,
+    "region_size_m": 12022.56,
+    "tile_id": "912_275",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/912_275.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/912_275.json"
+  },
+  "185,136": {
+    "geojson_path": "res://data/osm/tiles/bhutan/908_270.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/908_270.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.05,
+    "center_lon": 90.85000000000001,
+    "origin_x": 2064986.0,
+    "origin_z": 1519518.0,
+    "region_size_m": 12022.56,
+    "tile_id": "908_270",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/908_270.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/908_270.json"
+  },
+  "186,135": {
+    "geojson_path": "res://data/osm/tiles/bhutan/909_271.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/909_271.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.150000000000002,
+    "center_lon": 90.95,
+    "origin_x": 2076118.0,
+    "origin_z": 1508386.0,
+    "region_size_m": 12022.56,
+    "tile_id": "909_271",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/909_271.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/909_271.json"
+  },
+  "188,133": {
+    "geojson_path": "res://data/osm/tiles/bhutan/911_273.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/911_273.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.35,
+    "center_lon": 91.15,
+    "origin_x": 2098382.0,
+    "origin_z": 1486122.0,
+    "region_size_m": 12022.56,
+    "tile_id": "911_273",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/911_273.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/911_273.json"
+  },
+  "189,132": {
+    "geojson_path": "res://data/osm/tiles/bhutan/912_274.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/912_274.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.450000000000003,
+    "center_lon": 91.25,
+    "origin_x": 2109514.0,
+    "origin_z": 1474990.0,
+    "region_size_m": 12022.56,
+    "tile_id": "912_274",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/912_274.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/912_274.json"
+  },
+  "191,130": {
+    "geojson_path": "res://data/osm/tiles/bhutan/914_276.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/914_276.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.650000000000002,
+    "center_lon": 91.45,
+    "origin_x": 2131778.0,
+    "origin_z": 1452726.0,
+    "region_size_m": 12022.56,
+    "tile_id": "914_276",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/914_276.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/914_276.json"
+  },
+  "185,137": {
+    "geojson_path": "res://data/osm/tiles/bhutan/908_269.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/908_269.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 26.950000000000003,
+    "center_lon": 90.85000000000001,
+    "origin_x": 2064986.0,
+    "origin_z": 1530650.0,
+    "region_size_m": 12022.56,
+    "tile_id": "908_269",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/908_269.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/908_269.json"
+  },
+  "188,134": {
+    "geojson_path": "res://data/osm/tiles/bhutan/911_272.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/911_272.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.25,
+    "center_lon": 91.15,
+    "origin_x": 2098382.0,
+    "origin_z": 1497254.0,
+    "region_size_m": 12022.56,
+    "tile_id": "911_272",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/911_272.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/911_272.json"
+  },
+  "189,133": {
+    "geojson_path": "res://data/osm/tiles/bhutan/912_273.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/912_273.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.35,
+    "center_lon": 91.25,
+    "origin_x": 2109514.0,
+    "origin_z": 1486122.0,
+    "region_size_m": 12022.56,
+    "tile_id": "912_273",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/912_273.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/912_273.json"
+  },
+  "191,131": {
+    "geojson_path": "res://data/osm/tiles/bhutan/914_275.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/914_275.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.55,
+    "center_lon": 91.45,
+    "origin_x": 2131778.0,
+    "origin_z": 1463858.0,
+    "region_size_m": 12022.56,
+    "tile_id": "914_275",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/914_275.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/914_275.json"
+  },
+  "192,130": {
+    "geojson_path": "res://data/osm/tiles/bhutan/915_276.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/915_276.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.650000000000002,
+    "center_lon": 91.55000000000001,
+    "origin_x": 2142910.0,
+    "origin_z": 1452726.0,
+    "region_size_m": 12022.56,
+    "tile_id": "915_276",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/915_276.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/915_276.json"
+  },
+  "186,137": {
+    "geojson_path": "res://data/osm/tiles/bhutan/909_269.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/909_269.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 26.950000000000003,
+    "center_lon": 90.95,
+    "origin_x": 2076118.0,
+    "origin_z": 1530650.0,
+    "region_size_m": 12022.56,
+    "tile_id": "909_269",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/909_269.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/909_269.json"
+  },
+  "189,134": {
+    "geojson_path": "res://data/osm/tiles/bhutan/912_272.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/912_272.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.25,
+    "center_lon": 91.25,
+    "origin_x": 2109514.0,
+    "origin_z": 1497254.0,
+    "region_size_m": 12022.56,
+    "tile_id": "912_272",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/912_272.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/912_272.json"
+  },
+  "190,133": {
+    "geojson_path": "res://data/osm/tiles/bhutan/913_273.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/913_273.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.35,
+    "center_lon": 91.35000000000001,
+    "origin_x": 2120646.0,
+    "origin_z": 1486122.0,
+    "region_size_m": 12022.56,
+    "tile_id": "913_273",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/913_273.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/913_273.json"
+  },
+  "192,131": {
+    "geojson_path": "res://data/osm/tiles/bhutan/915_275.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/915_275.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.55,
+    "center_lon": 91.55000000000001,
+    "origin_x": 2142910.0,
+    "origin_z": 1463858.0,
+    "region_size_m": 12022.56,
+    "tile_id": "915_275",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/915_275.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/915_275.json"
+  },
+  "186,138": {
+    "geojson_path": "res://data/osm/tiles/bhutan/909_268.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/909_268.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 26.85,
+    "center_lon": 90.95,
+    "origin_x": 2076118.0,
+    "origin_z": 1541782.0,
+    "region_size_m": 12022.56,
+    "tile_id": "909_268",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/909_268.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/909_268.json"
+  },
+  "187,137": {
+    "geojson_path": "res://data/osm/tiles/bhutan/910_269.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/910_269.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 26.950000000000003,
+    "center_lon": 91.05000000000001,
+    "origin_x": 2087250.0,
+    "origin_z": 1530650.0,
+    "region_size_m": 12022.56,
+    "tile_id": "910_269",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/910_269.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/910_269.json"
+  },
+  "189,135": {
+    "geojson_path": "res://data/osm/tiles/bhutan/912_271.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/912_271.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.150000000000002,
+    "center_lon": 91.25,
+    "origin_x": 2109514.0,
+    "origin_z": 1508386.0,
+    "region_size_m": 12022.56,
+    "tile_id": "912_271",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/912_271.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/912_271.json"
+  },
+  "190,134": {
+    "geojson_path": "res://data/osm/tiles/bhutan/913_272.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/913_272.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.25,
+    "center_lon": 91.35000000000001,
+    "origin_x": 2120646.0,
+    "origin_z": 1497254.0,
+    "region_size_m": 12022.56,
+    "tile_id": "913_272",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/913_272.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/913_272.json"
+  },
+  "191,133": {
+    "geojson_path": "res://data/osm/tiles/bhutan/914_273.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/914_273.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.35,
+    "center_lon": 91.45,
+    "origin_x": 2131778.0,
+    "origin_z": 1486122.0,
+    "region_size_m": 12022.56,
+    "tile_id": "914_273",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/914_273.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/914_273.json"
+  },
+  "192,132": {
+    "geojson_path": "res://data/osm/tiles/bhutan/915_274.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/915_274.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.450000000000003,
+    "center_lon": 91.55000000000001,
+    "origin_x": 2142910.0,
+    "origin_z": 1474990.0,
+    "region_size_m": 12022.56,
+    "tile_id": "915_274",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/915_274.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/915_274.json"
+  },
+  "193,131": {
+    "geojson_path": "res://data/osm/tiles/bhutan/916_275.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/916_275.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.55,
+    "center_lon": 91.65,
+    "origin_x": 2154042.0,
+    "origin_z": 1463858.0,
+    "region_size_m": 12022.56,
+    "tile_id": "916_275",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/916_275.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/916_275.json"
+  },
+  "187,138": {
+    "geojson_path": "res://data/osm/tiles/bhutan/910_268.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/910_268.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 26.85,
+    "center_lon": 91.05000000000001,
+    "origin_x": 2087250.0,
+    "origin_z": 1541782.0,
+    "region_size_m": 12022.56,
+    "tile_id": "910_268",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/910_268.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/910_268.json"
+  },
+  "188,137": {
+    "geojson_path": "res://data/osm/tiles/bhutan/911_269.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/911_269.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 26.950000000000003,
+    "center_lon": 91.15,
+    "origin_x": 2098382.0,
+    "origin_z": 1530650.0,
+    "region_size_m": 12022.56,
+    "tile_id": "911_269",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/911_269.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/911_269.json"
+  },
+  "189,136": {
+    "geojson_path": "res://data/osm/tiles/bhutan/912_270.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/912_270.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.05,
+    "center_lon": 91.25,
+    "origin_x": 2109514.0,
+    "origin_z": 1519518.0,
+    "region_size_m": 12022.56,
+    "tile_id": "912_270",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/912_270.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/912_270.json"
+  },
+  "191,134": {
+    "geojson_path": "res://data/osm/tiles/bhutan/914_272.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/914_272.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.25,
+    "center_lon": 91.45,
+    "origin_x": 2131778.0,
+    "origin_z": 1497254.0,
+    "region_size_m": 12022.56,
+    "tile_id": "914_272",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/914_272.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/914_272.json"
+  },
+  "192,133": {
+    "geojson_path": "res://data/osm/tiles/bhutan/915_273.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/915_273.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.35,
+    "center_lon": 91.55000000000001,
+    "origin_x": 2142910.0,
+    "origin_z": 1486122.0,
+    "region_size_m": 12022.56,
+    "tile_id": "915_273",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/915_273.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/915_273.json"
+  },
+  "193,132": {
+    "geojson_path": "res://data/osm/tiles/bhutan/916_274.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/916_274.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.450000000000003,
+    "center_lon": 91.65,
+    "origin_x": 2154042.0,
+    "origin_z": 1474990.0,
+    "region_size_m": 12022.56,
+    "tile_id": "916_274",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/916_274.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/916_274.json"
+  },
+  "194,131": {
+    "geojson_path": "res://data/osm/tiles/bhutan/917_275.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/917_275.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.55,
+    "center_lon": 91.75,
+    "origin_x": 2165174.0,
+    "origin_z": 1463858.0,
+    "region_size_m": 12022.56,
+    "tile_id": "917_275",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/917_275.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/917_275.json"
+  },
+  "188,138": {
+    "geojson_path": "res://data/osm/tiles/bhutan/911_268.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/911_268.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 26.85,
+    "center_lon": 91.15,
+    "origin_x": 2098382.0,
+    "origin_z": 1541782.0,
+    "region_size_m": 12022.56,
+    "tile_id": "911_268",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/911_268.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/911_268.json"
+  },
+  "189,137": {
+    "geojson_path": "res://data/osm/tiles/bhutan/912_269.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/912_269.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 26.950000000000003,
+    "center_lon": 91.25,
+    "origin_x": 2109514.0,
+    "origin_z": 1530650.0,
+    "region_size_m": 12022.56,
+    "tile_id": "912_269",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/912_269.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/912_269.json"
+  },
+  "190,136": {
+    "geojson_path": "res://data/osm/tiles/bhutan/913_270.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/913_270.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.05,
+    "center_lon": 91.35000000000001,
+    "origin_x": 2120646.0,
+    "origin_z": 1519518.0,
+    "region_size_m": 12022.56,
+    "tile_id": "913_270",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/913_270.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/913_270.json"
+  },
+  "192,134": {
+    "geojson_path": "res://data/osm/tiles/bhutan/915_272.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/915_272.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.25,
+    "center_lon": 91.55000000000001,
+    "origin_x": 2142910.0,
+    "origin_z": 1497254.0,
+    "region_size_m": 12022.56,
+    "tile_id": "915_272",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/915_272.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/915_272.json"
+  },
+  "193,133": {
+    "geojson_path": "res://data/osm/tiles/bhutan/916_273.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/916_273.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.35,
+    "center_lon": 91.65,
+    "origin_x": 2154042.0,
+    "origin_z": 1486122.0,
+    "region_size_m": 12022.56,
+    "tile_id": "916_273",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/916_273.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/916_273.json"
+  },
+  "194,132": {
+    "geojson_path": "res://data/osm/tiles/bhutan/917_274.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/917_274.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.450000000000003,
+    "center_lon": 91.75,
+    "origin_x": 2165174.0,
+    "origin_z": 1474990.0,
+    "region_size_m": 12022.56,
+    "tile_id": "917_274",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/917_274.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/917_274.json"
+  },
+  "189,138": {
+    "geojson_path": "res://data/osm/tiles/bhutan/912_268.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/912_268.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 26.85,
+    "center_lon": 91.25,
+    "origin_x": 2109514.0,
+    "origin_z": 1541782.0,
+    "region_size_m": 12022.56,
+    "tile_id": "912_268",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/912_268.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/912_268.json"
+  },
+  "190,137": {
+    "geojson_path": "res://data/osm/tiles/bhutan/913_269.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/913_269.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 26.950000000000003,
+    "center_lon": 91.35000000000001,
+    "origin_x": 2120646.0,
+    "origin_z": 1530650.0,
+    "region_size_m": 12022.56,
+    "tile_id": "913_269",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/913_269.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/913_269.json"
+  },
+  "191,136": {
+    "geojson_path": "res://data/osm/tiles/bhutan/914_270.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/914_270.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.05,
+    "center_lon": 91.45,
+    "origin_x": 2131778.0,
+    "origin_z": 1519518.0,
+    "region_size_m": 12022.56,
+    "tile_id": "914_270",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/914_270.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/914_270.json"
+  },
+  "192,135": {
+    "geojson_path": "res://data/osm/tiles/bhutan/915_271.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/915_271.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.150000000000002,
+    "center_lon": 91.55000000000001,
+    "origin_x": 2142910.0,
+    "origin_z": 1508386.0,
+    "region_size_m": 12022.56,
+    "tile_id": "915_271",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/915_271.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/915_271.json"
+  },
+  "193,134": {
+    "geojson_path": "res://data/osm/tiles/bhutan/916_272.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/916_272.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.25,
+    "center_lon": 91.65,
+    "origin_x": 2154042.0,
+    "origin_z": 1497254.0,
+    "region_size_m": 12022.56,
+    "tile_id": "916_272",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/916_272.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/916_272.json"
+  },
+  "194,133": {
+    "geojson_path": "res://data/osm/tiles/bhutan/917_273.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/917_273.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.35,
+    "center_lon": 91.75,
+    "origin_x": 2165174.0,
+    "origin_z": 1486122.0,
+    "region_size_m": 12022.56,
+    "tile_id": "917_273",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/917_273.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/917_273.json"
+  },
+  "195,132": {
+    "geojson_path": "res://data/osm/tiles/bhutan/918_274.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/918_274.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.450000000000003,
+    "center_lon": 91.85000000000001,
+    "origin_x": 2176306.0,
+    "origin_z": 1474990.0,
+    "region_size_m": 12022.56,
+    "tile_id": "918_274",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/918_274.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/918_274.json"
+  },
+  "190,138": {
+    "geojson_path": "res://data/osm/tiles/bhutan/913_268.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/913_268.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 26.85,
+    "center_lon": 91.35000000000001,
+    "origin_x": 2120646.0,
+    "origin_z": 1541782.0,
+    "region_size_m": 12022.56,
+    "tile_id": "913_268",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/913_268.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/913_268.json"
+  },
+  "191,137": {
+    "geojson_path": "res://data/osm/tiles/bhutan/914_269.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/914_269.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 26.950000000000003,
+    "center_lon": 91.45,
+    "origin_x": 2131778.0,
+    "origin_z": 1530650.0,
+    "region_size_m": 12022.56,
+    "tile_id": "914_269",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/914_269.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/914_269.json"
+  },
+  "192,136": {
+    "geojson_path": "res://data/osm/tiles/bhutan/915_270.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/915_270.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.05,
+    "center_lon": 91.55000000000001,
+    "origin_x": 2142910.0,
+    "origin_z": 1519518.0,
+    "region_size_m": 12022.56,
+    "tile_id": "915_270",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/915_270.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/915_270.json"
+  },
+  "193,135": {
+    "geojson_path": "res://data/osm/tiles/bhutan/916_271.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/916_271.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.150000000000002,
+    "center_lon": 91.65,
+    "origin_x": 2154042.0,
+    "origin_z": 1508386.0,
+    "region_size_m": 12022.56,
+    "tile_id": "916_271",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/916_271.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/916_271.json"
+  },
+  "195,133": {
+    "geojson_path": "res://data/osm/tiles/bhutan/918_273.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/918_273.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.35,
+    "center_lon": 91.85000000000001,
+    "origin_x": 2176306.0,
+    "origin_z": 1486122.0,
+    "region_size_m": 12022.56,
+    "tile_id": "918_273",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/918_273.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/918_273.json"
+  },
+  "196,132": {
+    "geojson_path": "res://data/osm/tiles/bhutan/919_274.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/919_274.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.450000000000003,
+    "center_lon": 91.95,
+    "origin_x": 2187438.0,
+    "origin_z": 1474990.0,
+    "region_size_m": 12022.56,
+    "tile_id": "919_274",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/919_274.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/919_274.json"
+  },
+  "191,138": {
+    "geojson_path": "res://data/osm/tiles/bhutan/914_268.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/914_268.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 26.85,
+    "center_lon": 91.45,
+    "origin_x": 2131778.0,
+    "origin_z": 1541782.0,
+    "region_size_m": 12022.56,
+    "tile_id": "914_268",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/914_268.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/914_268.json"
+  },
+  "192,137": {
+    "geojson_path": "res://data/osm/tiles/bhutan/915_269.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/915_269.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 26.950000000000003,
+    "center_lon": 91.55000000000001,
+    "origin_x": 2142910.0,
+    "origin_z": 1530650.0,
+    "region_size_m": 12022.56,
+    "tile_id": "915_269",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/915_269.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/915_269.json"
+  },
+  "195,134": {
+    "geojson_path": "res://data/osm/tiles/bhutan/918_272.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/918_272.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.25,
+    "center_lon": 91.85000000000001,
+    "origin_x": 2176306.0,
+    "origin_z": 1497254.0,
+    "region_size_m": 12022.56,
+    "tile_id": "918_272",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/918_272.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/918_272.json"
+  },
+  "196,133": {
+    "geojson_path": "res://data/osm/tiles/bhutan/919_273.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/919_273.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.35,
+    "center_lon": 91.95,
+    "origin_x": 2187438.0,
+    "origin_z": 1486122.0,
+    "region_size_m": 12022.56,
+    "tile_id": "919_273",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/919_273.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/919_273.json"
+  },
+  "191,139": {
+    "geojson_path": "res://data/osm/tiles/bhutan/914_267.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/914_267.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 26.75,
+    "center_lon": 91.45,
+    "origin_x": 2131778.0,
+    "origin_z": 1552914.0,
+    "region_size_m": 12022.56,
+    "tile_id": "914_267",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/914_267.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/914_267.json"
+  },
+  "192,138": {
+    "geojson_path": "res://data/osm/tiles/bhutan/915_268.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/915_268.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 26.85,
+    "center_lon": 91.55000000000001,
+    "origin_x": 2142910.0,
+    "origin_z": 1541782.0,
+    "region_size_m": 12022.56,
+    "tile_id": "915_268",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/915_268.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/915_268.json"
+  },
+  "192,139": {
+    "geojson_path": "res://data/osm/tiles/bhutan/915_267.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/915_267.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 26.75,
+    "center_lon": 91.55000000000001,
+    "origin_x": 2142910.0,
+    "origin_z": 1552914.0,
+    "region_size_m": 12022.56,
+    "tile_id": "915_267",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/915_267.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/915_267.json"
+  },
+  "193,138": {
+    "geojson_path": "res://data/osm/tiles/bhutan/916_268.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/916_268.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 26.85,
+    "center_lon": 91.65,
+    "origin_x": 2154042.0,
+    "origin_z": 1541782.0,
+    "region_size_m": 12022.56,
+    "tile_id": "916_268",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/916_268.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/916_268.json"
+  },
+  "196,135": {
+    "geojson_path": "res://data/osm/tiles/bhutan/919_271.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/919_271.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.150000000000002,
+    "center_lon": 91.95,
+    "origin_x": 2187438.0,
+    "origin_z": 1508386.0,
+    "region_size_m": 12022.56,
+    "tile_id": "919_271",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/919_271.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/919_271.json"
+  },
+  "196,136": {
+    "geojson_path": "res://data/osm/tiles/bhutan/919_270.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/919_270.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.05,
+    "center_lon": 91.95,
+    "origin_x": 2187438.0,
+    "origin_z": 1519518.0,
+    "region_size_m": 12022.56,
+    "tile_id": "919_270",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/919_270.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/919_270.json"
+  },
+  "197,135": {
+    "geojson_path": "res://data/osm/tiles/bhutan/920_271.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/920_271.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.150000000000002,
+    "center_lon": 92.05000000000001,
+    "origin_x": 2198570.0,
+    "origin_z": 1508386.0,
+    "region_size_m": 12022.56,
+    "tile_id": "920_271",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/920_271.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/920_271.json"
+  },
+  "197,136": {
+    "geojson_path": "res://data/osm/tiles/bhutan/920_270.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/bhutan/920_270.geojson"
+    ],
+    "source_regions": [
+      "bhutan"
+    ],
+    "center_lat": 27.05,
+    "center_lon": 92.05000000000001,
+    "origin_x": 2198570.0,
+    "origin_z": 1519518.0,
+    "region_size_m": 12022.56,
+    "tile_id": "920_270",
+    "region": "bhutan",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/920_270.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/920_270.json"
   }
 }
