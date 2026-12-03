@@ -9,6 +9,7 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import os
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -33,6 +34,20 @@ def build(runtime_path: Path, metadata_path: Path, bitmap_path: Path, root: Path
     osm = bytearray(BITSET_BYTES)
     dem = bytearray(BITSET_BYTES)
     osm_count = dem_count = 0
+    # Runtime entries can point at shared source files. Cache each filesystem
+    # stat once and use os.stat directly (Path.is_file()+Path.stat() performed
+    # two metadata syscalls per path on the hot path).
+    stat_cache: dict[str, int] = {}
+
+    def file_size(relative_path: str) -> int:
+        normalized = str(relative_path).removeprefix("res://")
+        if normalized not in stat_cache:
+            try:
+                stat_cache[normalized] = os.stat(root / normalized).st_size
+            except OSError:
+                stat_cache[normalized] = 0
+        return stat_cache[normalized]
+
     for key, entry in runtime.items():
         if key.startswith("_") or not isinstance(entry, dict):
             continue
@@ -41,13 +56,12 @@ def build(runtime_path: Path, metadata_path: Path, bitmap_path: Path, root: Path
         except (KeyError, TypeError, ValueError):
             continue
         paths = entry.get("geojson_paths") or ([entry.get("geojson_path")] if entry.get("geojson_path") else [])
-        if any((root / str(p).removeprefix("res://")).is_file()
-               and (root / str(p).removeprefix("res://")).stat().st_size > 100 for p in paths):
+        if any(file_size(str(p)) > 100 for p in paths):
             if not (osm[idx >> 3] & (1 << (idx & 7))):
                 set_bit(osm, idx)
                 osm_count += 1
         dem_path = str(entry.get("dem_height_path", "")).removeprefix("res://")
-        if dem_path and (root / dem_path).is_file() and (root / dem_path).stat().st_size > 0:
+        if dem_path and file_size(dem_path) > 0:
             if not (dem[idx >> 3] & (1 << (idx & 7))):
                 set_bit(dem, idx)
                 dem_count += 1
