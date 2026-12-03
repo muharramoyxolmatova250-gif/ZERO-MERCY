@@ -1271143,5 +1271143,2228 @@
     "projection": "global_equirectangular",
     "dem_height_path": "res://data/terrain/tiles/global/235_539.f32",
     "dem_metadata_path": "res://data/terrain/tiles/global/235_539.json"
+  },
+  "-1605,223": {
+    "geojson_path": "res://data/osm/tiles/belize/-882_183.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/belize/-882_183.geojson"
+    ],
+    "source_regions": [
+      "belize"
+    ],
+    "center_lat": 18.35,
+    "center_lon": -88.15,
+    "origin_x": -17861294.0,
+    "origin_z": 2488002.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-882_183",
+    "region": "belize",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-882_183.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-882_183.json"
+  },
+  "-1606,222": {
+    "geojson_path": "res://data/osm/tiles/belize/-883_184.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/belize/-883_184.geojson"
+    ],
+    "source_regions": [
+      "belize"
+    ],
+    "center_lat": 18.450000000000003,
+    "center_lon": -88.25,
+    "origin_x": -17872426.0,
+    "origin_z": 2476870.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-883_184",
+    "region": "belize",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-883_184.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-883_184.json"
+  },
+  "-1607,222": {
+    "geojson_path": "res://data/osm/tiles/belize/-884_184.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/belize/-884_184.geojson"
+    ],
+    "source_regions": [
+      "belize"
+    ],
+    "center_lat": 18.450000000000003,
+    "center_lon": -88.35000000000001,
+    "origin_x": -17883558.0,
+    "origin_z": 2476870.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-884_184",
+    "region": "belize",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-884_184.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-884_184.json"
+  },
+  "-1607,223": {
+    "geojson_path": "res://data/osm/tiles/belize/-884_183.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/belize/-884_183.geojson"
+    ],
+    "source_regions": [
+      "belize"
+    ],
+    "center_lat": 18.35,
+    "center_lon": -88.35000000000001,
+    "origin_x": -17883558.0,
+    "origin_z": 2488002.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-884_183",
+    "region": "belize",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-884_183.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-884_183.json"
+  },
+  "-1608,222": {
+    "geojson_path": "res://data/osm/tiles/belize/-885_184.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/belize/-885_184.geojson"
+    ],
+    "source_regions": [
+      "belize"
+    ],
+    "center_lat": 18.450000000000003,
+    "center_lon": -88.45,
+    "origin_x": -17894690.0,
+    "origin_z": 2476870.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-885_184",
+    "region": "belize",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-885_184.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-885_184.json"
+  },
+  "-1607,224": {
+    "geojson_path": "res://data/osm/tiles/belize/-884_182.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/belize/-884_182.geojson"
+    ],
+    "source_regions": [
+      "belize"
+    ],
+    "center_lat": 18.25,
+    "center_lon": -88.35000000000001,
+    "origin_x": -17883558.0,
+    "origin_z": 2499134.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-884_182",
+    "region": "belize",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-884_182.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-884_182.json"
+  },
+  "-1608,223": {
+    "geojson_path": "res://data/osm/tiles/belize/-885_183.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/belize/-885_183.geojson"
+    ],
+    "source_regions": [
+      "belize"
+    ],
+    "center_lat": 18.35,
+    "center_lon": -88.45,
+    "origin_x": -17894690.0,
+    "origin_z": 2488002.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-885_183",
+    "region": "belize",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-885_183.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-885_183.json"
+  },
+  "-1609,222": {
+    "geojson_path": "res://data/osm/tiles/belize/-886_184.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/belize/-886_184.geojson"
+    ],
+    "source_regions": [
+      "belize"
+    ],
+    "center_lat": 18.450000000000003,
+    "center_lon": -88.55000000000001,
+    "origin_x": -17905822.0,
+    "origin_z": 2476870.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-886_184",
+    "region": "belize",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-886_184.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-886_184.json"
+  },
+  "-1606,226": {
+    "geojson_path": "res://data/osm/tiles/belize/-883_180.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/belize/-883_180.geojson"
+    ],
+    "source_regions": [
+      "belize"
+    ],
+    "center_lat": 18.05,
+    "center_lon": -88.25,
+    "origin_x": -17872426.0,
+    "origin_z": 2521398.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-883_180",
+    "region": "belize",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-883_180.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-883_180.json"
+  },
+  "-1607,225": {
+    "geojson_path": "res://data/osm/tiles/belize/-884_181.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/belize/-884_181.geojson"
+    ],
+    "source_regions": [
+      "belize"
+    ],
+    "center_lat": 18.15,
+    "center_lon": -88.35000000000001,
+    "origin_x": -17883558.0,
+    "origin_z": 2510266.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-884_181",
+    "region": "belize",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-884_181.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-884_181.json"
+  },
+  "-1608,224": {
+    "geojson_path": "res://data/osm/tiles/belize/-885_182.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/belize/-885_182.geojson"
+    ],
+    "source_regions": [
+      "belize"
+    ],
+    "center_lat": 18.25,
+    "center_lon": -88.45,
+    "origin_x": -17894690.0,
+    "origin_z": 2499134.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-885_182",
+    "region": "belize",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-885_182.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-885_182.json"
+  },
+  "-1609,223": {
+    "geojson_path": "res://data/osm/tiles/belize/-886_183.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/belize/-886_183.geojson"
+    ],
+    "source_regions": [
+      "belize"
+    ],
+    "center_lat": 18.35,
+    "center_lon": -88.55000000000001,
+    "origin_x": -17905822.0,
+    "origin_z": 2488002.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-886_183",
+    "region": "belize",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-886_183.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-886_183.json"
+  },
+  "-1609,224": {
+    "geojson_path": "res://data/osm/tiles/belize/-886_182.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/belize/-886_182.geojson"
+    ],
+    "source_regions": [
+      "belize"
+    ],
+    "center_lat": 18.25,
+    "center_lon": -88.55000000000001,
+    "origin_x": -17905822.0,
+    "origin_z": 2499134.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-886_182",
+    "region": "belize",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-886_182.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-886_182.json"
+  },
+  "-1607,227": {
+    "geojson_path": "res://data/osm/tiles/belize/-884_179.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/belize/-884_179.geojson"
+    ],
+    "source_regions": [
+      "belize"
+    ],
+    "center_lat": 17.950000000000003,
+    "center_lon": -88.35000000000001,
+    "origin_x": -17883558.0,
+    "origin_z": 2532530.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-884_179",
+    "region": "belize",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-884_179.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-884_179.json"
+  },
+  "-1609,225": {
+    "geojson_path": "res://data/osm/tiles/belize/-886_181.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/belize/-886_181.geojson"
+    ],
+    "source_regions": [
+      "belize"
+    ],
+    "center_lat": 18.15,
+    "center_lon": -88.55000000000001,
+    "origin_x": -17905822.0,
+    "origin_z": 2510266.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-886_181",
+    "region": "belize",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-886_181.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-886_181.json"
+  },
+  "-1610,224": {
+    "geojson_path": "res://data/osm/tiles/belize/-887_182.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/belize/-887_182.geojson"
+    ],
+    "source_regions": [
+      "belize"
+    ],
+    "center_lat": 18.25,
+    "center_lon": -88.65,
+    "origin_x": -17916954.0,
+    "origin_z": 2499134.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-887_182",
+    "region": "belize",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-887_182.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-887_182.json"
+  },
+  "-1607,228": {
+    "geojson_path": "res://data/osm/tiles/belize/-884_178.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/belize/-884_178.geojson"
+    ],
+    "source_regions": [
+      "belize"
+    ],
+    "center_lat": 17.85,
+    "center_lon": -88.35000000000001,
+    "origin_x": -17883558.0,
+    "origin_z": 2543662.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-884_178",
+    "region": "belize",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-884_178.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-884_178.json"
+  },
+  "-1609,226": {
+    "geojson_path": "res://data/osm/tiles/belize/-886_180.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/belize/-886_180.geojson"
+    ],
+    "source_regions": [
+      "belize"
+    ],
+    "center_lat": 18.05,
+    "center_lon": -88.55000000000001,
+    "origin_x": -17905822.0,
+    "origin_z": 2521398.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-886_180",
+    "region": "belize",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-886_180.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-886_180.json"
+  },
+  "-1610,225": {
+    "geojson_path": "res://data/osm/tiles/belize/-887_181.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/belize/-887_181.geojson"
+    ],
+    "source_regions": [
+      "belize"
+    ],
+    "center_lat": 18.15,
+    "center_lon": -88.65,
+    "origin_x": -17916954.0,
+    "origin_z": 2510266.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-887_181",
+    "region": "belize",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-887_181.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-887_181.json"
+  },
+  "-1605,231": {
+    "geojson_path": "res://data/osm/tiles/belize/-882_175.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/belize/-882_175.geojson"
+    ],
+    "source_regions": [
+      "belize"
+    ],
+    "center_lat": 17.55,
+    "center_lon": -88.15,
+    "origin_x": -17861294.0,
+    "origin_z": 2577058.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-882_175",
+    "region": "belize",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-882_175.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-882_175.json"
+  },
+  "-1608,228": {
+    "geojson_path": "res://data/osm/tiles/belize/-885_178.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/belize/-885_178.geojson"
+    ],
+    "source_regions": [
+      "belize"
+    ],
+    "center_lat": 17.85,
+    "center_lon": -88.45,
+    "origin_x": -17894690.0,
+    "origin_z": 2543662.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-885_178",
+    "region": "belize",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-885_178.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-885_178.json"
+  },
+  "-1609,227": {
+    "geojson_path": "res://data/osm/tiles/belize/-886_179.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/belize/-886_179.geojson"
+    ],
+    "source_regions": [
+      "belize"
+    ],
+    "center_lat": 17.950000000000003,
+    "center_lon": -88.55000000000001,
+    "origin_x": -17905822.0,
+    "origin_z": 2532530.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-886_179",
+    "region": "belize",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-886_179.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-886_179.json"
+  },
+  "-1610,226": {
+    "geojson_path": "res://data/osm/tiles/belize/-887_180.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/belize/-887_180.geojson"
+    ],
+    "source_regions": [
+      "belize"
+    ],
+    "center_lat": 18.05,
+    "center_lon": -88.65,
+    "origin_x": -17916954.0,
+    "origin_z": 2521398.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-887_180",
+    "region": "belize",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-887_180.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-887_180.json"
+  },
+  "-1611,225": {
+    "geojson_path": "res://data/osm/tiles/belize/-888_181.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/belize/-888_181.geojson"
+    ],
+    "source_regions": [
+      "belize"
+    ],
+    "center_lat": 18.15,
+    "center_lon": -88.75,
+    "origin_x": -17928086.0,
+    "origin_z": 2510266.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-888_181",
+    "region": "belize",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-888_181.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-888_181.json"
+  },
+  "-1605,232": {
+    "geojson_path": "res://data/osm/tiles/belize/-882_174.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/belize/-882_174.geojson"
+    ],
+    "source_regions": [
+      "belize"
+    ],
+    "center_lat": 17.450000000000003,
+    "center_lon": -88.15,
+    "origin_x": -17861294.0,
+    "origin_z": 2588190.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-882_174",
+    "region": "belize",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-882_174.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-882_174.json"
+  },
+  "-1606,231": {
+    "geojson_path": "res://data/osm/tiles/belize/-883_175.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/belize/-883_175.geojson"
+    ],
+    "source_regions": [
+      "belize"
+    ],
+    "center_lat": 17.55,
+    "center_lon": -88.25,
+    "origin_x": -17872426.0,
+    "origin_z": 2577058.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-883_175",
+    "region": "belize",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-883_175.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-883_175.json"
+  },
+  "-1607,230": {
+    "geojson_path": "res://data/osm/tiles/belize/-884_176.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/belize/-884_176.geojson"
+    ],
+    "source_regions": [
+      "belize"
+    ],
+    "center_lat": 17.65,
+    "center_lon": -88.35000000000001,
+    "origin_x": -17883558.0,
+    "origin_z": 2565926.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-884_176",
+    "region": "belize",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-884_176.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-884_176.json"
+  },
+  "-1608,229": {
+    "geojson_path": "res://data/osm/tiles/belize/-885_177.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/belize/-885_177.geojson"
+    ],
+    "source_regions": [
+      "belize"
+    ],
+    "center_lat": 17.75,
+    "center_lon": -88.45,
+    "origin_x": -17894690.0,
+    "origin_z": 2554794.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-885_177",
+    "region": "belize",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-885_177.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-885_177.json"
+  },
+  "-1610,227": {
+    "geojson_path": "res://data/osm/tiles/belize/-887_179.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/belize/-887_179.geojson"
+    ],
+    "source_regions": [
+      "belize"
+    ],
+    "center_lat": 17.950000000000003,
+    "center_lon": -88.65,
+    "origin_x": -17916954.0,
+    "origin_z": 2532530.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-887_179",
+    "region": "belize",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-887_179.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-887_179.json"
+  },
+  "-1606,232": {
+    "geojson_path": "res://data/osm/tiles/belize/-883_174.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/belize/-883_174.geojson"
+    ],
+    "source_regions": [
+      "belize"
+    ],
+    "center_lat": 17.450000000000003,
+    "center_lon": -88.25,
+    "origin_x": -17872426.0,
+    "origin_z": 2588190.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-883_174",
+    "region": "belize",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-883_174.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-883_174.json"
+  },
+  "-1607,231": {
+    "geojson_path": "res://data/osm/tiles/belize/-884_175.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/belize/-884_175.geojson"
+    ],
+    "source_regions": [
+      "belize"
+    ],
+    "center_lat": 17.55,
+    "center_lon": -88.35000000000001,
+    "origin_x": -17883558.0,
+    "origin_z": 2577058.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-884_175",
+    "region": "belize",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-884_175.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-884_175.json"
+  },
+  "-1608,230": {
+    "geojson_path": "res://data/osm/tiles/belize/-885_176.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/belize/-885_176.geojson"
+    ],
+    "source_regions": [
+      "belize"
+    ],
+    "center_lat": 17.65,
+    "center_lon": -88.45,
+    "origin_x": -17894690.0,
+    "origin_z": 2565926.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-885_176",
+    "region": "belize",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-885_176.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-885_176.json"
+  },
+  "-1609,229": {
+    "geojson_path": "res://data/osm/tiles/belize/-886_177.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/belize/-886_177.geojson"
+    ],
+    "source_regions": [
+      "belize"
+    ],
+    "center_lat": 17.75,
+    "center_lon": -88.55000000000001,
+    "origin_x": -17905822.0,
+    "origin_z": 2554794.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-886_177",
+    "region": "belize",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-886_177.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-886_177.json"
+  },
+  "-1610,228": {
+    "geojson_path": "res://data/osm/tiles/belize/-887_178.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/belize/-887_178.geojson"
+    ],
+    "source_regions": [
+      "belize"
+    ],
+    "center_lat": 17.85,
+    "center_lon": -88.65,
+    "origin_x": -17916954.0,
+    "origin_z": 2543662.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-887_178",
+    "region": "belize",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-887_178.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-887_178.json"
+  },
+  "-1611,227": {
+    "geojson_path": "res://data/osm/tiles/belize/-888_179.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/belize/-888_179.geojson"
+    ],
+    "source_regions": [
+      "belize"
+    ],
+    "center_lat": 17.950000000000003,
+    "center_lon": -88.75,
+    "origin_x": -17928086.0,
+    "origin_z": 2532530.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-888_179",
+    "region": "belize",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-888_179.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-888_179.json"
+  },
+  "-1607,232": {
+    "geojson_path": "res://data/osm/tiles/belize/-884_174.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/belize/-884_174.geojson"
+    ],
+    "source_regions": [
+      "belize"
+    ],
+    "center_lat": 17.450000000000003,
+    "center_lon": -88.35000000000001,
+    "origin_x": -17883558.0,
+    "origin_z": 2588190.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-884_174",
+    "region": "belize",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-884_174.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-884_174.json"
+  },
+  "-1608,231": {
+    "geojson_path": "res://data/osm/tiles/belize/-885_175.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/belize/-885_175.geojson"
+    ],
+    "source_regions": [
+      "belize"
+    ],
+    "center_lat": 17.55,
+    "center_lon": -88.45,
+    "origin_x": -17894690.0,
+    "origin_z": 2577058.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-885_175",
+    "region": "belize",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-885_175.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-885_175.json"
+  },
+  "-1609,230": {
+    "geojson_path": "res://data/osm/tiles/belize/-886_176.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/belize/-886_176.geojson"
+    ],
+    "source_regions": [
+      "belize"
+    ],
+    "center_lat": 17.65,
+    "center_lon": -88.55000000000001,
+    "origin_x": -17905822.0,
+    "origin_z": 2565926.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-886_176",
+    "region": "belize",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-886_176.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-886_176.json"
+  },
+  "-1610,229": {
+    "geojson_path": "res://data/osm/tiles/belize/-887_177.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/belize/-887_177.geojson"
+    ],
+    "source_regions": [
+      "belize"
+    ],
+    "center_lat": 17.75,
+    "center_lon": -88.65,
+    "origin_x": -17916954.0,
+    "origin_z": 2554794.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-887_177",
+    "region": "belize",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-887_177.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-887_177.json"
+  },
+  "-1611,228": {
+    "geojson_path": "res://data/osm/tiles/belize/-888_178.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/belize/-888_178.geojson"
+    ],
+    "source_regions": [
+      "belize"
+    ],
+    "center_lat": 17.85,
+    "center_lon": -88.75,
+    "origin_x": -17928086.0,
+    "origin_z": 2543662.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-888_178",
+    "region": "belize",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-888_178.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-888_178.json"
+  },
+  "-1612,227": {
+    "geojson_path": "res://data/osm/tiles/belize/-889_179.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/belize/-889_179.geojson"
+    ],
+    "source_regions": [
+      "belize"
+    ],
+    "center_lat": 17.950000000000003,
+    "center_lon": -88.85000000000001,
+    "origin_x": -17939218.0,
+    "origin_z": 2532530.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-889_179",
+    "region": "belize",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-889_179.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-889_179.json"
+  },
+  "-1608,232": {
+    "geojson_path": "res://data/osm/tiles/belize/-885_174.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/belize/-885_174.geojson"
+    ],
+    "source_regions": [
+      "belize"
+    ],
+    "center_lat": 17.450000000000003,
+    "center_lon": -88.45,
+    "origin_x": -17894690.0,
+    "origin_z": 2588190.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-885_174",
+    "region": "belize",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-885_174.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-885_174.json"
+  },
+  "-1609,231": {
+    "geojson_path": "res://data/osm/tiles/belize/-886_175.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/belize/-886_175.geojson"
+    ],
+    "source_regions": [
+      "belize"
+    ],
+    "center_lat": 17.55,
+    "center_lon": -88.55000000000001,
+    "origin_x": -17905822.0,
+    "origin_z": 2577058.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-886_175",
+    "region": "belize",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-886_175.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-886_175.json"
+  },
+  "-1610,230": {
+    "geojson_path": "res://data/osm/tiles/belize/-887_176.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/belize/-887_176.geojson"
+    ],
+    "source_regions": [
+      "belize"
+    ],
+    "center_lat": 17.65,
+    "center_lon": -88.65,
+    "origin_x": -17916954.0,
+    "origin_z": 2565926.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-887_176",
+    "region": "belize",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-887_176.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-887_176.json"
+  },
+  "-1611,229": {
+    "geojson_path": "res://data/osm/tiles/belize/-888_177.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/belize/-888_177.geojson"
+    ],
+    "source_regions": [
+      "belize"
+    ],
+    "center_lat": 17.75,
+    "center_lon": -88.75,
+    "origin_x": -17928086.0,
+    "origin_z": 2554794.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-888_177",
+    "region": "belize",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-888_177.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-888_177.json"
+  },
+  "-1612,228": {
+    "geojson_path": "res://data/osm/tiles/belize/-889_178.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/belize/-889_178.geojson"
+    ],
+    "source_regions": [
+      "belize"
+    ],
+    "center_lat": 17.85,
+    "center_lon": -88.85000000000001,
+    "origin_x": -17939218.0,
+    "origin_z": 2543662.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-889_178",
+    "region": "belize",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-889_178.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-889_178.json"
+  },
+  "-1613,227": {
+    "geojson_path": "res://data/osm/tiles/belize/-890_179.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/belize/-890_179.geojson"
+    ],
+    "source_regions": [
+      "belize"
+    ],
+    "center_lat": 17.950000000000003,
+    "center_lon": -88.95,
+    "origin_x": -17950350.0,
+    "origin_z": 2532530.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-890_179",
+    "region": "belize",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-890_179.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-890_179.json"
+  },
+  "-1609,232": {
+    "geojson_path": "res://data/osm/tiles/belize/-886_174.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/belize/-886_174.geojson"
+    ],
+    "source_regions": [
+      "belize"
+    ],
+    "center_lat": 17.450000000000003,
+    "center_lon": -88.55000000000001,
+    "origin_x": -17905822.0,
+    "origin_z": 2588190.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-886_174",
+    "region": "belize",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-886_174.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-886_174.json"
+  },
+  "-1610,231": {
+    "geojson_path": "res://data/osm/tiles/belize/-887_175.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/belize/-887_175.geojson"
+    ],
+    "source_regions": [
+      "belize"
+    ],
+    "center_lat": 17.55,
+    "center_lon": -88.65,
+    "origin_x": -17916954.0,
+    "origin_z": 2577058.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-887_175",
+    "region": "belize",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-887_175.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-887_175.json"
+  },
+  "-1613,228": {
+    "geojson_path": "res://data/osm/tiles/belize/-890_178.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/belize/-890_178.geojson"
+    ],
+    "source_regions": [
+      "belize"
+    ],
+    "center_lat": 17.85,
+    "center_lon": -88.95,
+    "origin_x": -17950350.0,
+    "origin_z": 2543662.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-890_178",
+    "region": "belize",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-890_178.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-890_178.json"
+  },
+  "-1605,237": {
+    "geojson_path": "res://data/osm/tiles/belize/-882_169.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/belize/-882_169.geojson"
+    ],
+    "source_regions": [
+      "belize"
+    ],
+    "center_lat": 16.950000000000003,
+    "center_lon": -88.15,
+    "origin_x": -17861294.0,
+    "origin_z": 2643850.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-882_169",
+    "region": "belize",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-882_169.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-882_169.json"
+  },
+  "-1607,235": {
+    "geojson_path": "res://data/osm/tiles/belize/-884_171.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/belize/-884_171.geojson"
+    ],
+    "source_regions": [
+      "belize"
+    ],
+    "center_lat": 17.15,
+    "center_lon": -88.35000000000001,
+    "origin_x": -17883558.0,
+    "origin_z": 2621586.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-884_171",
+    "region": "belize",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-884_171.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-884_171.json"
+  },
+  "-1609,233": {
+    "geojson_path": "res://data/osm/tiles/belize/-886_173.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/belize/-886_173.geojson"
+    ],
+    "source_regions": [
+      "belize"
+    ],
+    "center_lat": 17.35,
+    "center_lon": -88.55000000000001,
+    "origin_x": -17905822.0,
+    "origin_z": 2599322.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-886_173",
+    "region": "belize",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-886_173.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-886_173.json"
+  },
+  "-1606,237": {
+    "geojson_path": "res://data/osm/tiles/belize/-883_169.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/belize/-883_169.geojson"
+    ],
+    "source_regions": [
+      "belize"
+    ],
+    "center_lat": 16.950000000000003,
+    "center_lon": -88.25,
+    "origin_x": -17872426.0,
+    "origin_z": 2643850.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-883_169",
+    "region": "belize",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-883_169.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-883_169.json"
+  },
+  "-1607,236": {
+    "geojson_path": "res://data/osm/tiles/belize/-884_170.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/belize/-884_170.geojson"
+    ],
+    "source_regions": [
+      "belize"
+    ],
+    "center_lat": 17.05,
+    "center_lon": -88.35000000000001,
+    "origin_x": -17883558.0,
+    "origin_z": 2632718.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-884_170",
+    "region": "belize",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-884_170.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-884_170.json"
+  },
+  "-1610,233": {
+    "geojson_path": "res://data/osm/tiles/belize/-887_173.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/belize/-887_173.geojson"
+    ],
+    "source_regions": [
+      "belize"
+    ],
+    "center_lat": 17.35,
+    "center_lon": -88.65,
+    "origin_x": -17916954.0,
+    "origin_z": 2599322.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-887_173",
+    "region": "belize",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-887_173.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-887_173.json"
+  },
+  "-1606,238": {
+    "geojson_path": "res://data/osm/tiles/belize/-883_168.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/belize/-883_168.geojson"
+    ],
+    "source_regions": [
+      "belize"
+    ],
+    "center_lat": 16.85,
+    "center_lon": -88.25,
+    "origin_x": -17872426.0,
+    "origin_z": 2654982.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-883_168",
+    "region": "belize",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-883_168.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-883_168.json"
+  },
+  "-1607,237": {
+    "geojson_path": "res://data/osm/tiles/belize/-884_169.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/belize/-884_169.geojson"
+    ],
+    "source_regions": [
+      "belize"
+    ],
+    "center_lat": 16.950000000000003,
+    "center_lon": -88.35000000000001,
+    "origin_x": -17883558.0,
+    "origin_z": 2643850.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-884_169",
+    "region": "belize",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-884_169.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-884_169.json"
+  },
+  "-1608,236": {
+    "geojson_path": "res://data/osm/tiles/belize/-885_170.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/belize/-885_170.geojson"
+    ],
+    "source_regions": [
+      "belize"
+    ],
+    "center_lat": 17.05,
+    "center_lon": -88.45,
+    "origin_x": -17894690.0,
+    "origin_z": 2632718.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-885_170",
+    "region": "belize",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-885_170.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-885_170.json"
+  },
+  "-1609,235": {
+    "geojson_path": "res://data/osm/tiles/belize/-886_171.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/belize/-886_171.geojson"
+    ],
+    "source_regions": [
+      "belize"
+    ],
+    "center_lat": 17.15,
+    "center_lon": -88.55000000000001,
+    "origin_x": -17905822.0,
+    "origin_z": 2621586.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-886_171",
+    "region": "belize",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-886_171.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-886_171.json"
+  },
+  "-1610,234": {
+    "geojson_path": "res://data/osm/tiles/belize/-887_172.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/belize/-887_172.geojson"
+    ],
+    "source_regions": [
+      "belize"
+    ],
+    "center_lat": 17.25,
+    "center_lon": -88.65,
+    "origin_x": -17916954.0,
+    "origin_z": 2610454.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-887_172",
+    "region": "belize",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-887_172.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-887_172.json"
+  },
+  "-1611,233": {
+    "geojson_path": "res://data/osm/tiles/belize/-888_173.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/belize/-888_173.geojson"
+    ],
+    "source_regions": [
+      "belize"
+    ],
+    "center_lat": 17.35,
+    "center_lon": -88.75,
+    "origin_x": -17928086.0,
+    "origin_z": 2599322.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-888_173",
+    "region": "belize",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-888_173.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-888_173.json"
+  },
+  "-1607,238": {
+    "geojson_path": "res://data/osm/tiles/belize/-884_168.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/belize/-884_168.geojson"
+    ],
+    "source_regions": [
+      "belize"
+    ],
+    "center_lat": 16.85,
+    "center_lon": -88.35000000000001,
+    "origin_x": -17883558.0,
+    "origin_z": 2654982.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-884_168",
+    "region": "belize",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-884_168.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-884_168.json"
+  },
+  "-1608,237": {
+    "geojson_path": "res://data/osm/tiles/belize/-885_169.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/belize/-885_169.geojson"
+    ],
+    "source_regions": [
+      "belize"
+    ],
+    "center_lat": 16.950000000000003,
+    "center_lon": -88.45,
+    "origin_x": -17894690.0,
+    "origin_z": 2643850.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-885_169",
+    "region": "belize",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-885_169.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-885_169.json"
+  },
+  "-1609,236": {
+    "geojson_path": "res://data/osm/tiles/belize/-886_170.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/belize/-886_170.geojson"
+    ],
+    "source_regions": [
+      "belize"
+    ],
+    "center_lat": 17.05,
+    "center_lon": -88.55000000000001,
+    "origin_x": -17905822.0,
+    "origin_z": 2632718.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-886_170",
+    "region": "belize",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-886_170.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-886_170.json"
+  },
+  "-1610,235": {
+    "geojson_path": "res://data/osm/tiles/belize/-887_171.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/belize/-887_171.geojson"
+    ],
+    "source_regions": [
+      "belize"
+    ],
+    "center_lat": 17.15,
+    "center_lon": -88.65,
+    "origin_x": -17916954.0,
+    "origin_z": 2621586.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-887_171",
+    "region": "belize",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-887_171.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-887_171.json"
+  },
+  "-1611,234": {
+    "geojson_path": "res://data/osm/tiles/belize/-888_172.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/belize/-888_172.geojson"
+    ],
+    "source_regions": [
+      "belize"
+    ],
+    "center_lat": 17.25,
+    "center_lon": -88.75,
+    "origin_x": -17928086.0,
+    "origin_z": 2610454.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-888_172",
+    "region": "belize",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-888_172.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-888_172.json"
+  },
+  "-1612,233": {
+    "geojson_path": "res://data/osm/tiles/belize/-889_173.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/belize/-889_173.geojson"
+    ],
+    "source_regions": [
+      "belize"
+    ],
+    "center_lat": 17.35,
+    "center_lon": -88.85000000000001,
+    "origin_x": -17939218.0,
+    "origin_z": 2599322.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-889_173",
+    "region": "belize",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-889_173.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-889_173.json"
+  },
+  "-1607,239": {
+    "geojson_path": "res://data/osm/tiles/belize/-884_167.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/belize/-884_167.geojson"
+    ],
+    "source_regions": [
+      "belize"
+    ],
+    "center_lat": 16.75,
+    "center_lon": -88.35000000000001,
+    "origin_x": -17883558.0,
+    "origin_z": 2666114.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-884_167",
+    "region": "belize",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-884_167.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-884_167.json"
+  },
+  "-1610,236": {
+    "geojson_path": "res://data/osm/tiles/belize/-887_170.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/belize/-887_170.geojson"
+    ],
+    "source_regions": [
+      "belize"
+    ],
+    "center_lat": 17.05,
+    "center_lon": -88.65,
+    "origin_x": -17916954.0,
+    "origin_z": 2632718.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-887_170",
+    "region": "belize",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-887_170.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-887_170.json"
+  },
+  "-1611,235": {
+    "geojson_path": "res://data/osm/tiles/belize/-888_171.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/belize/-888_171.geojson"
+    ],
+    "source_regions": [
+      "belize"
+    ],
+    "center_lat": 17.15,
+    "center_lon": -88.75,
+    "origin_x": -17928086.0,
+    "origin_z": 2621586.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-888_171",
+    "region": "belize",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-888_171.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-888_171.json"
+  },
+  "-1612,234": {
+    "geojson_path": "res://data/osm/tiles/belize/-889_172.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/belize/-889_172.geojson"
+    ],
+    "source_regions": [
+      "belize"
+    ],
+    "center_lat": 17.25,
+    "center_lon": -88.85000000000001,
+    "origin_x": -17939218.0,
+    "origin_z": 2610454.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-889_172",
+    "region": "belize",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-889_172.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-889_172.json"
+  },
+  "-1613,233": {
+    "geojson_path": "res://data/osm/tiles/belize/-890_173.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/belize/-890_173.geojson"
+    ],
+    "source_regions": [
+      "belize"
+    ],
+    "center_lat": 17.35,
+    "center_lon": -88.95,
+    "origin_x": -17950350.0,
+    "origin_z": 2599322.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-890_173",
+    "region": "belize",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-890_173.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-890_173.json"
+  },
+  "-1607,240": {
+    "geojson_path": "res://data/osm/tiles/belize/-884_166.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/belize/-884_166.geojson"
+    ],
+    "source_regions": [
+      "belize"
+    ],
+    "center_lat": 16.65,
+    "center_lon": -88.35000000000001,
+    "origin_x": -17883558.0,
+    "origin_z": 2677246.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-884_166",
+    "region": "belize",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-884_166.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-884_166.json"
+  },
+  "-1608,239": {
+    "geojson_path": "res://data/osm/tiles/belize/-885_167.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/belize/-885_167.geojson"
+    ],
+    "source_regions": [
+      "belize"
+    ],
+    "center_lat": 16.75,
+    "center_lon": -88.45,
+    "origin_x": -17894690.0,
+    "origin_z": 2666114.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-885_167",
+    "region": "belize",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-885_167.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-885_167.json"
+  },
+  "-1612,235": {
+    "geojson_path": "res://data/osm/tiles/belize/-889_171.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/belize/-889_171.geojson"
+    ],
+    "source_regions": [
+      "belize"
+    ],
+    "center_lat": 17.15,
+    "center_lon": -88.85000000000001,
+    "origin_x": -17939218.0,
+    "origin_z": 2621586.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-889_171",
+    "region": "belize",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-889_171.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-889_171.json"
+  },
+  "-1613,234": {
+    "geojson_path": "res://data/osm/tiles/belize/-890_172.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/belize/-890_172.geojson"
+    ],
+    "source_regions": [
+      "belize"
+    ],
+    "center_lat": 17.25,
+    "center_lon": -88.95,
+    "origin_x": -17950350.0,
+    "origin_z": 2610454.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-890_172",
+    "region": "belize",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-890_172.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-890_172.json"
+  },
+  "-1614,233": {
+    "geojson_path": "res://data/osm/tiles/belize/-891_173.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/belize/-891_173.geojson"
+    ],
+    "source_regions": [
+      "belize"
+    ],
+    "center_lat": 17.35,
+    "center_lon": -89.05000000000001,
+    "origin_x": -17961482.0,
+    "origin_z": 2599322.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-891_173",
+    "region": "belize",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-891_173.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-891_173.json"
+  },
+  "-1607,241": {
+    "geojson_path": "res://data/osm/tiles/belize/-884_165.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/belize/-884_165.geojson"
+    ],
+    "source_regions": [
+      "belize"
+    ],
+    "center_lat": 16.55,
+    "center_lon": -88.35000000000001,
+    "origin_x": -17883558.0,
+    "origin_z": 2688378.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-884_165",
+    "region": "belize",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-884_165.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-884_165.json"
+  },
+  "-1608,240": {
+    "geojson_path": "res://data/osm/tiles/belize/-885_166.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/belize/-885_166.geojson"
+    ],
+    "source_regions": [
+      "belize"
+    ],
+    "center_lat": 16.65,
+    "center_lon": -88.45,
+    "origin_x": -17894690.0,
+    "origin_z": 2677246.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-885_166",
+    "region": "belize",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-885_166.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-885_166.json"
+  },
+  "-1613,235": {
+    "geojson_path": "res://data/osm/tiles/belize/-890_171.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/belize/-890_171.geojson"
+    ],
+    "source_regions": [
+      "belize"
+    ],
+    "center_lat": 17.15,
+    "center_lon": -88.95,
+    "origin_x": -17950350.0,
+    "origin_z": 2621586.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-890_171",
+    "region": "belize",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-890_171.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-890_171.json"
+  },
+  "-1614,234": {
+    "geojson_path": "res://data/osm/tiles/belize/-891_172.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/belize/-891_172.geojson"
+    ],
+    "source_regions": [
+      "belize"
+    ],
+    "center_lat": 17.25,
+    "center_lon": -89.05000000000001,
+    "origin_x": -17961482.0,
+    "origin_z": 2610454.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-891_172",
+    "region": "belize",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-891_172.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-891_172.json"
+  },
+  "-1608,241": {
+    "geojson_path": "res://data/osm/tiles/belize/-885_165.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/belize/-885_165.geojson"
+    ],
+    "source_regions": [
+      "belize"
+    ],
+    "center_lat": 16.55,
+    "center_lon": -88.45,
+    "origin_x": -17894690.0,
+    "origin_z": 2688378.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-885_165",
+    "region": "belize",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-885_165.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-885_165.json"
+  },
+  "-1609,240": {
+    "geojson_path": "res://data/osm/tiles/belize/-886_166.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/belize/-886_166.geojson"
+    ],
+    "source_regions": [
+      "belize"
+    ],
+    "center_lat": 16.65,
+    "center_lon": -88.55000000000001,
+    "origin_x": -17905822.0,
+    "origin_z": 2677246.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-886_166",
+    "region": "belize",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-886_166.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-886_166.json"
+  },
+  "-1613,236": {
+    "geojson_path": "res://data/osm/tiles/belize/-890_170.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/belize/-890_170.geojson"
+    ],
+    "source_regions": [
+      "belize"
+    ],
+    "center_lat": 17.05,
+    "center_lon": -88.95,
+    "origin_x": -17950350.0,
+    "origin_z": 2632718.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-890_170",
+    "region": "belize",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-890_170.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-890_170.json"
+  },
+  "-1614,235": {
+    "geojson_path": "res://data/osm/tiles/belize/-891_171.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/belize/-891_171.geojson"
+    ],
+    "source_regions": [
+      "belize"
+    ],
+    "center_lat": 17.15,
+    "center_lon": -89.05000000000001,
+    "origin_x": -17961482.0,
+    "origin_z": 2621586.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-891_171",
+    "region": "belize",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-891_171.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-891_171.json"
+  },
+  "-1615,234": {
+    "geojson_path": "res://data/osm/tiles/belize/-892_172.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/belize/-892_172.geojson"
+    ],
+    "source_regions": [
+      "belize"
+    ],
+    "center_lat": 17.25,
+    "center_lon": -89.15,
+    "origin_x": -17972614.0,
+    "origin_z": 2610454.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-892_172",
+    "region": "belize",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-892_172.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-892_172.json"
+  },
+  "-1609,241": {
+    "geojson_path": "res://data/osm/tiles/belize/-886_165.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/belize/-886_165.geojson"
+    ],
+    "source_regions": [
+      "belize"
+    ],
+    "center_lat": 16.55,
+    "center_lon": -88.55000000000001,
+    "origin_x": -17905822.0,
+    "origin_z": 2688378.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-886_165",
+    "region": "belize",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-886_165.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-886_165.json"
+  },
+  "-1614,236": {
+    "geojson_path": "res://data/osm/tiles/belize/-891_170.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/belize/-891_170.geojson"
+    ],
+    "source_regions": [
+      "belize"
+    ],
+    "center_lat": 17.05,
+    "center_lon": -89.05000000000001,
+    "origin_x": -17961482.0,
+    "origin_z": 2632718.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-891_170",
+    "region": "belize",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-891_170.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-891_170.json"
+  },
+  "-1615,235": {
+    "geojson_path": "res://data/osm/tiles/belize/-892_171.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/belize/-892_171.geojson"
+    ],
+    "source_regions": [
+      "belize"
+    ],
+    "center_lat": 17.15,
+    "center_lon": -89.15,
+    "origin_x": -17972614.0,
+    "origin_z": 2621586.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-892_171",
+    "region": "belize",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-892_171.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-892_171.json"
+  },
+  "-1608,243": {
+    "geojson_path": "res://data/osm/tiles/belize/-885_163.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/belize/-885_163.geojson"
+    ],
+    "source_regions": [
+      "belize"
+    ],
+    "center_lat": 16.35,
+    "center_lon": -88.45,
+    "origin_x": -17894690.0,
+    "origin_z": 2710642.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-885_163",
+    "region": "belize",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-885_163.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-885_163.json"
+  },
+  "-1609,242": {
+    "geojson_path": "res://data/osm/tiles/belize/-886_164.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/belize/-886_164.geojson"
+    ],
+    "source_regions": [
+      "belize"
+    ],
+    "center_lat": 16.450000000000003,
+    "center_lon": -88.55000000000001,
+    "origin_x": -17905822.0,
+    "origin_z": 2699510.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-886_164",
+    "region": "belize",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-886_164.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-886_164.json"
+  },
+  "-1610,241": {
+    "geojson_path": "res://data/osm/tiles/belize/-887_165.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/belize/-887_165.geojson"
+    ],
+    "source_regions": [
+      "belize"
+    ],
+    "center_lat": 16.55,
+    "center_lon": -88.65,
+    "origin_x": -17916954.0,
+    "origin_z": 2688378.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-887_165",
+    "region": "belize",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-887_165.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-887_165.json"
+  },
+  "-1615,236": {
+    "geojson_path": "res://data/osm/tiles/belize/-892_170.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/belize/-892_170.geojson"
+    ],
+    "source_regions": [
+      "belize"
+    ],
+    "center_lat": 17.05,
+    "center_lon": -89.15,
+    "origin_x": -17972614.0,
+    "origin_z": 2632718.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-892_170",
+    "region": "belize",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-892_170.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-892_170.json"
+  },
+  "-1610,242": {
+    "geojson_path": "res://data/osm/tiles/belize/-887_164.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/belize/-887_164.geojson"
+    ],
+    "source_regions": [
+      "belize"
+    ],
+    "center_lat": 16.450000000000003,
+    "center_lon": -88.65,
+    "origin_x": -17916954.0,
+    "origin_z": 2699510.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-887_164",
+    "region": "belize",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-887_164.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-887_164.json"
+  },
+  "-1611,242": {
+    "geojson_path": "res://data/osm/tiles/belize/-888_164.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/belize/-888_164.geojson"
+    ],
+    "source_regions": [
+      "belize"
+    ],
+    "center_lat": 16.450000000000003,
+    "center_lon": -88.75,
+    "origin_x": -17928086.0,
+    "origin_z": 2699510.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-888_164",
+    "region": "belize",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-888_164.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-888_164.json"
+  },
+  "-1611,243": {
+    "geojson_path": "res://data/osm/tiles/belize/-888_163.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/belize/-888_163.geojson"
+    ],
+    "source_regions": [
+      "belize"
+    ],
+    "center_lat": 16.35,
+    "center_lon": -88.75,
+    "origin_x": -17928086.0,
+    "origin_z": 2710642.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-888_163",
+    "region": "belize",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-888_163.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-888_163.json"
+  },
+  "-1612,243": {
+    "geojson_path": "res://data/osm/tiles/belize/-889_163.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/belize/-889_163.geojson"
+    ],
+    "source_regions": [
+      "belize"
+    ],
+    "center_lat": 16.35,
+    "center_lon": -88.85000000000001,
+    "origin_x": -17939218.0,
+    "origin_z": 2710642.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-889_163",
+    "region": "belize",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-889_163.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-889_163.json"
+  },
+  "-1611,245": {
+    "geojson_path": "res://data/osm/tiles/belize/-888_161.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/belize/-888_161.geojson"
+    ],
+    "source_regions": [
+      "belize"
+    ],
+    "center_lat": 16.15,
+    "center_lon": -88.75,
+    "origin_x": -17928086.0,
+    "origin_z": 2732906.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-888_161",
+    "region": "belize",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-888_161.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-888_161.json"
+  },
+  "-1612,244": {
+    "geojson_path": "res://data/osm/tiles/belize/-889_162.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/belize/-889_162.geojson"
+    ],
+    "source_regions": [
+      "belize"
+    ],
+    "center_lat": 16.25,
+    "center_lon": -88.85000000000001,
+    "origin_x": -17939218.0,
+    "origin_z": 2721774.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-889_162",
+    "region": "belize",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-889_162.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-889_162.json"
+  },
+  "-1611,246": {
+    "geojson_path": "res://data/osm/tiles/belize/-888_160.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/belize/-888_160.geojson"
+    ],
+    "source_regions": [
+      "belize"
+    ],
+    "center_lat": 16.05,
+    "center_lon": -88.75,
+    "origin_x": -17928086.0,
+    "origin_z": 2744038.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-888_160",
+    "region": "belize",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-888_160.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-888_160.json"
+  },
+  "-1612,245": {
+    "geojson_path": "res://data/osm/tiles/belize/-889_161.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/belize/-889_161.geojson"
+    ],
+    "source_regions": [
+      "belize"
+    ],
+    "center_lat": 16.15,
+    "center_lon": -88.85000000000001,
+    "origin_x": -17939218.0,
+    "origin_z": 2732906.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-889_161",
+    "region": "belize",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-889_161.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-889_161.json"
+  },
+  "-1613,244": {
+    "geojson_path": "res://data/osm/tiles/belize/-890_162.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/belize/-890_162.geojson"
+    ],
+    "source_regions": [
+      "belize"
+    ],
+    "center_lat": 16.25,
+    "center_lon": -88.95,
+    "origin_x": -17950350.0,
+    "origin_z": 2721774.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-890_162",
+    "region": "belize",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-890_162.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-890_162.json"
+  },
+  "-1612,246": {
+    "geojson_path": "res://data/osm/tiles/belize/-889_160.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/belize/-889_160.geojson"
+    ],
+    "source_regions": [
+      "belize"
+    ],
+    "center_lat": 16.05,
+    "center_lon": -88.85000000000001,
+    "origin_x": -17939218.0,
+    "origin_z": 2744038.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-889_160",
+    "region": "belize",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-889_160.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-889_160.json"
+  },
+  "-1613,245": {
+    "geojson_path": "res://data/osm/tiles/belize/-890_161.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/belize/-890_161.geojson"
+    ],
+    "source_regions": [
+      "belize"
+    ],
+    "center_lat": 16.15,
+    "center_lon": -88.95,
+    "origin_x": -17950350.0,
+    "origin_z": 2732906.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-890_161",
+    "region": "belize",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-890_161.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-890_161.json"
+  },
+  "-1614,244": {
+    "geojson_path": "res://data/osm/tiles/belize/-891_162.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/belize/-891_162.geojson"
+    ],
+    "source_regions": [
+      "belize"
+    ],
+    "center_lat": 16.25,
+    "center_lon": -89.05000000000001,
+    "origin_x": -17961482.0,
+    "origin_z": 2721774.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-891_162",
+    "region": "belize",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-891_162.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-891_162.json"
+  },
+  "-1613,246": {
+    "geojson_path": "res://data/osm/tiles/belize/-890_160.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/belize/-890_160.geojson"
+    ],
+    "source_regions": [
+      "belize"
+    ],
+    "center_lat": 16.05,
+    "center_lon": -88.95,
+    "origin_x": -17950350.0,
+    "origin_z": 2744038.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-890_160",
+    "region": "belize",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-890_160.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-890_160.json"
+  },
+  "-1614,245": {
+    "geojson_path": "res://data/osm/tiles/belize/-891_161.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/belize/-891_161.geojson"
+    ],
+    "source_regions": [
+      "belize"
+    ],
+    "center_lat": 16.15,
+    "center_lon": -89.05000000000001,
+    "origin_x": -17961482.0,
+    "origin_z": 2732906.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-891_161",
+    "region": "belize",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-891_161.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-891_161.json"
+  },
+  "-1615,244": {
+    "geojson_path": "res://data/osm/tiles/belize/-892_162.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/belize/-892_162.geojson"
+    ],
+    "source_regions": [
+      "belize"
+    ],
+    "center_lat": 16.25,
+    "center_lon": -89.15,
+    "origin_x": -17972614.0,
+    "origin_z": 2721774.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-892_162",
+    "region": "belize",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-892_162.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-892_162.json"
+  },
+  "-1613,247": {
+    "geojson_path": "res://data/osm/tiles/belize/-890_159.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/belize/-890_159.geojson"
+    ],
+    "source_regions": [
+      "belize"
+    ],
+    "center_lat": 15.95,
+    "center_lon": -88.95,
+    "origin_x": -17950350.0,
+    "origin_z": 2755170.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-890_159",
+    "region": "belize",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-890_159.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-890_159.json"
+  },
+  "-1614,246": {
+    "geojson_path": "res://data/osm/tiles/belize/-891_160.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/belize/-891_160.geojson"
+    ],
+    "source_regions": [
+      "belize"
+    ],
+    "center_lat": 16.05,
+    "center_lon": -89.05000000000001,
+    "origin_x": -17961482.0,
+    "origin_z": 2744038.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-891_160",
+    "region": "belize",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-891_160.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-891_160.json"
+  },
+  "-1615,245": {
+    "geojson_path": "res://data/osm/tiles/belize/-892_161.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/belize/-892_161.geojson"
+    ],
+    "source_regions": [
+      "belize"
+    ],
+    "center_lat": 16.15,
+    "center_lon": -89.15,
+    "origin_x": -17972614.0,
+    "origin_z": 2732906.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-892_161",
+    "region": "belize",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-892_161.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-892_161.json"
+  },
+  "-1616,244": {
+    "geojson_path": "res://data/osm/tiles/belize/-893_162.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/belize/-893_162.geojson"
+    ],
+    "source_regions": [
+      "belize"
+    ],
+    "center_lat": 16.25,
+    "center_lon": -89.25,
+    "origin_x": -17983746.0,
+    "origin_z": 2721774.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-893_162",
+    "region": "belize",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-893_162.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-893_162.json"
+  },
+  "-1615,246": {
+    "geojson_path": "res://data/osm/tiles/belize/-892_160.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/belize/-892_160.geojson"
+    ],
+    "source_regions": [
+      "belize"
+    ],
+    "center_lat": 16.05,
+    "center_lon": -89.15,
+    "origin_x": -17972614.0,
+    "origin_z": 2744038.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-892_160",
+    "region": "belize",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-892_160.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-892_160.json"
+  },
+  "-1616,245": {
+    "geojson_path": "res://data/osm/tiles/belize/-893_161.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/belize/-893_161.geojson"
+    ],
+    "source_regions": [
+      "belize"
+    ],
+    "center_lat": 16.15,
+    "center_lon": -89.25,
+    "origin_x": -17983746.0,
+    "origin_z": 2732906.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-893_161",
+    "region": "belize",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-893_161.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-893_161.json"
+  },
+  "-1615,247": {
+    "geojson_path": "res://data/osm/tiles/belize/-892_159.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/belize/-892_159.geojson"
+    ],
+    "source_regions": [
+      "belize"
+    ],
+    "center_lat": 15.95,
+    "center_lon": -89.15,
+    "origin_x": -17972614.0,
+    "origin_z": 2755170.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-892_159",
+    "region": "belize",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-892_159.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-892_159.json"
+  },
+  "-1616,247": {
+    "geojson_path": "res://data/osm/tiles/belize/-893_159.geojson",
+    "geojson_paths": [
+      "res://data/osm/tiles/belize/-893_159.geojson"
+    ],
+    "source_regions": [
+      "belize"
+    ],
+    "center_lat": 15.95,
+    "center_lon": -89.25,
+    "origin_x": -17983746.0,
+    "origin_z": 2755170.0,
+    "region_size_m": 12022.56,
+    "tile_id": "-893_159",
+    "region": "belize",
+    "projection": "global_equirectangular",
+    "dem_height_path": "res://data/terrain/tiles/global/-893_159.f32",
+    "dem_metadata_path": "res://data/terrain/tiles/global/-893_159.json"
   }
 }

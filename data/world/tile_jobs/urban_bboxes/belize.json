@@ -1,0 +1,3537 @@
+{
+  "schema_version": 5,
+  "region_id": "belize",
+  "tile_deg": 0.1,
+  "priority_anchor": {
+    "lon": 72.3,
+    "lat": 40.7
+  },
+  "source_pbf": "belize.osm.pbf",
+  "place_feature_count": 281,
+  "road_feature_count": 19,
+  "selected_place_counts": {
+    "city": 6,
+    "village": 251,
+    "town": 23,
+    "hamlet": 1,
+    "road_features": 19
+  },
+  "tile_cell_count": 117,
+  "settlement_count": 281,
+  "bboxes": [
+    [
+      -88.2,
+      18.3,
+      -88.10000000000001,
+      18.400000000000002
+    ],
+    [
+      -88.30000000000001,
+      18.400000000000002,
+      -88.2,
+      18.5
+    ],
+    [
+      -88.4,
+      18.400000000000002,
+      -88.30000000000001,
+      18.5
+    ],
+    [
+      -88.4,
+      18.3,
+      -88.30000000000001,
+      18.400000000000002
+    ],
+    [
+      -88.5,
+      18.400000000000002,
+      -88.4,
+      18.5
+    ],
+    [
+      -88.4,
+      18.2,
+      -88.30000000000001,
+      18.3
+    ],
+    [
+      -88.5,
+      18.3,
+      -88.4,
+      18.400000000000002
+    ],
+    [
+      -88.60000000000001,
+      18.400000000000002,
+      -88.5,
+      18.5
+    ],
+    [
+      -88.30000000000001,
+      18.0,
+      -88.2,
+      18.1
+    ],
+    [
+      -88.4,
+      18.1,
+      -88.30000000000001,
+      18.2
+    ],
+    [
+      -88.5,
+      18.2,
+      -88.4,
+      18.3
+    ],
+    [
+      -88.60000000000001,
+      18.3,
+      -88.5,
+      18.400000000000002
+    ],
+    [
+      -88.60000000000001,
+      18.2,
+      -88.5,
+      18.3
+    ],
+    [
+      -88.4,
+      17.900000000000002,
+      -88.30000000000001,
+      18.0
+    ],
+    [
+      -88.60000000000001,
+      18.1,
+      -88.5,
+      18.2
+    ],
+    [
+      -88.7,
+      18.2,
+      -88.60000000000001,
+      18.3
+    ],
+    [
+      -88.4,
+      17.8,
+      -88.30000000000001,
+      17.900000000000002
+    ],
+    [
+      -88.60000000000001,
+      18.0,
+      -88.5,
+      18.1
+    ],
+    [
+      -88.7,
+      18.1,
+      -88.60000000000001,
+      18.2
+    ],
+    [
+      -88.2,
+      17.5,
+      -88.10000000000001,
+      17.6
+    ],
+    [
+      -88.5,
+      17.8,
+      -88.4,
+      17.900000000000002
+    ],
+    [
+      -88.60000000000001,
+      17.900000000000002,
+      -88.5,
+      18.0
+    ],
+    [
+      -88.7,
+      18.0,
+      -88.60000000000001,
+      18.1
+    ],
+    [
+      -88.80000000000001,
+      18.1,
+      -88.7,
+      18.2
+    ],
+    [
+      -88.2,
+      17.400000000000002,
+      -88.10000000000001,
+      17.5
+    ],
+    [
+      -88.30000000000001,
+      17.5,
+      -88.2,
+      17.6
+    ],
+    [
+      -88.4,
+      17.6,
+      -88.30000000000001,
+      17.7
+    ],
+    [
+      -88.5,
+      17.7,
+      -88.4,
+      17.8
+    ],
+    [
+      -88.7,
+      17.900000000000002,
+      -88.60000000000001,
+      18.0
+    ],
+    [
+      -88.30000000000001,
+      17.400000000000002,
+      -88.2,
+      17.5
+    ],
+    [
+      -88.4,
+      17.5,
+      -88.30000000000001,
+      17.6
+    ],
+    [
+      -88.5,
+      17.6,
+      -88.4,
+      17.7
+    ],
+    [
+      -88.60000000000001,
+      17.7,
+      -88.5,
+      17.8
+    ],
+    [
+      -88.7,
+      17.8,
+      -88.60000000000001,
+      17.900000000000002
+    ],
+    [
+      -88.80000000000001,
+      17.900000000000002,
+      -88.7,
+      18.0
+    ],
+    [
+      -88.4,
+      17.400000000000002,
+      -88.30000000000001,
+      17.5
+    ],
+    [
+      -88.5,
+      17.5,
+      -88.4,
+      17.6
+    ],
+    [
+      -88.60000000000001,
+      17.6,
+      -88.5,
+      17.7
+    ],
+    [
+      -88.7,
+      17.7,
+      -88.60000000000001,
+      17.8
+    ],
+    [
+      -88.80000000000001,
+      17.8,
+      -88.7,
+      17.900000000000002
+    ],
+    [
+      -88.9,
+      17.900000000000002,
+      -88.80000000000001,
+      18.0
+    ],
+    [
+      -88.5,
+      17.400000000000002,
+      -88.4,
+      17.5
+    ],
+    [
+      -88.60000000000001,
+      17.5,
+      -88.5,
+      17.6
+    ],
+    [
+      -88.7,
+      17.6,
+      -88.60000000000001,
+      17.7
+    ],
+    [
+      -88.80000000000001,
+      17.7,
+      -88.7,
+      17.8
+    ],
+    [
+      -88.9,
+      17.8,
+      -88.80000000000001,
+      17.900000000000002
+    ],
+    [
+      -89.0,
+      17.900000000000002,
+      -88.9,
+      18.0
+    ],
+    [
+      -88.60000000000001,
+      17.400000000000002,
+      -88.5,
+      17.5
+    ],
+    [
+      -88.7,
+      17.5,
+      -88.60000000000001,
+      17.6
+    ],
+    [
+      -89.0,
+      17.8,
+      -88.9,
+      17.900000000000002
+    ],
+    [
+      -88.2,
+      16.900000000000002,
+      -88.10000000000001,
+      17.0
+    ],
+    [
+      -88.4,
+      17.1,
+      -88.30000000000001,
+      17.2
+    ],
+    [
+      -88.60000000000001,
+      17.3,
+      -88.5,
+      17.400000000000002
+    ],
+    [
+      -88.30000000000001,
+      16.900000000000002,
+      -88.2,
+      17.0
+    ],
+    [
+      -88.4,
+      17.0,
+      -88.30000000000001,
+      17.1
+    ],
+    [
+      -88.7,
+      17.3,
+      -88.60000000000001,
+      17.400000000000002
+    ],
+    [
+      -88.30000000000001,
+      16.8,
+      -88.2,
+      16.900000000000002
+    ],
+    [
+      -88.4,
+      16.900000000000002,
+      -88.30000000000001,
+      17.0
+    ],
+    [
+      -88.5,
+      17.0,
+      -88.4,
+      17.1
+    ],
+    [
+      -88.60000000000001,
+      17.1,
+      -88.5,
+      17.2
+    ],
+    [
+      -88.7,
+      17.2,
+      -88.60000000000001,
+      17.3
+    ],
+    [
+      -88.80000000000001,
+      17.3,
+      -88.7,
+      17.400000000000002
+    ],
+    [
+      -88.4,
+      16.8,
+      -88.30000000000001,
+      16.900000000000002
+    ],
+    [
+      -88.5,
+      16.900000000000002,
+      -88.4,
+      17.0
+    ],
+    [
+      -88.60000000000001,
+      17.0,
+      -88.5,
+      17.1
+    ],
+    [
+      -88.7,
+      17.1,
+      -88.60000000000001,
+      17.2
+    ],
+    [
+      -88.80000000000001,
+      17.2,
+      -88.7,
+      17.3
+    ],
+    [
+      -88.9,
+      17.3,
+      -88.80000000000001,
+      17.400000000000002
+    ],
+    [
+      -88.4,
+      16.7,
+      -88.30000000000001,
+      16.8
+    ],
+    [
+      -88.7,
+      17.0,
+      -88.60000000000001,
+      17.1
+    ],
+    [
+      -88.80000000000001,
+      17.1,
+      -88.7,
+      17.2
+    ],
+    [
+      -88.9,
+      17.2,
+      -88.80000000000001,
+      17.3
+    ],
+    [
+      -89.0,
+      17.3,
+      -88.9,
+      17.400000000000002
+    ],
+    [
+      -88.4,
+      16.6,
+      -88.30000000000001,
+      16.7
+    ],
+    [
+      -88.5,
+      16.7,
+      -88.4,
+      16.8
+    ],
+    [
+      -88.9,
+      17.1,
+      -88.80000000000001,
+      17.2
+    ],
+    [
+      -89.0,
+      17.2,
+      -88.9,
+      17.3
+    ],
+    [
+      -89.10000000000001,
+      17.3,
+      -89.0,
+      17.400000000000002
+    ],
+    [
+      -88.4,
+      16.5,
+      -88.30000000000001,
+      16.6
+    ],
+    [
+      -88.5,
+      16.6,
+      -88.4,
+      16.7
+    ],
+    [
+      -89.0,
+      17.1,
+      -88.9,
+      17.2
+    ],
+    [
+      -89.10000000000001,
+      17.2,
+      -89.0,
+      17.3
+    ],
+    [
+      -88.5,
+      16.5,
+      -88.4,
+      16.6
+    ],
+    [
+      -88.60000000000001,
+      16.6,
+      -88.5,
+      16.7
+    ],
+    [
+      -89.0,
+      17.0,
+      -88.9,
+      17.1
+    ],
+    [
+      -89.10000000000001,
+      17.1,
+      -89.0,
+      17.2
+    ],
+    [
+      -89.2,
+      17.2,
+      -89.10000000000001,
+      17.3
+    ],
+    [
+      -88.60000000000001,
+      16.5,
+      -88.5,
+      16.6
+    ],
+    [
+      -89.10000000000001,
+      17.0,
+      -89.0,
+      17.1
+    ],
+    [
+      -89.2,
+      17.1,
+      -89.10000000000001,
+      17.2
+    ],
+    [
+      -88.5,
+      16.3,
+      -88.4,
+      16.400000000000002
+    ],
+    [
+      -88.60000000000001,
+      16.400000000000002,
+      -88.5,
+      16.5
+    ],
+    [
+      -88.7,
+      16.5,
+      -88.60000000000001,
+      16.6
+    ],
+    [
+      -89.2,
+      17.0,
+      -89.10000000000001,
+      17.1
+    ],
+    [
+      -88.7,
+      16.400000000000002,
+      -88.60000000000001,
+      16.5
+    ],
+    [
+      -88.80000000000001,
+      16.400000000000002,
+      -88.7,
+      16.5
+    ],
+    [
+      -88.80000000000001,
+      16.3,
+      -88.7,
+      16.400000000000002
+    ],
+    [
+      -88.9,
+      16.3,
+      -88.80000000000001,
+      16.400000000000002
+    ],
+    [
+      -88.80000000000001,
+      16.1,
+      -88.7,
+      16.2
+    ],
+    [
+      -88.9,
+      16.2,
+      -88.80000000000001,
+      16.3
+    ],
+    [
+      -88.80000000000001,
+      16.0,
+      -88.7,
+      16.1
+    ],
+    [
+      -88.9,
+      16.1,
+      -88.80000000000001,
+      16.2
+    ],
+    [
+      -89.0,
+      16.2,
+      -88.9,
+      16.3
+    ],
+    [
+      -88.9,
+      16.0,
+      -88.80000000000001,
+      16.1
+    ],
+    [
+      -89.0,
+      16.1,
+      -88.9,
+      16.2
+    ],
+    [
+      -89.10000000000001,
+      16.2,
+      -89.0,
+      16.3
+    ],
+    [
+      -89.0,
+      16.0,
+      -88.9,
+      16.1
+    ],
+    [
+      -89.10000000000001,
+      16.1,
+      -89.0,
+      16.2
+    ],
+    [
+      -89.2,
+      16.2,
+      -89.10000000000001,
+      16.3
+    ],
+    [
+      -89.0,
+      15.9,
+      -88.9,
+      16.0
+    ],
+    [
+      -89.10000000000001,
+      16.0,
+      -89.0,
+      16.1
+    ],
+    [
+      -89.2,
+      16.1,
+      -89.10000000000001,
+      16.2
+    ],
+    [
+      -89.30000000000001,
+      16.2,
+      -89.2,
+      16.3
+    ],
+    [
+      -89.2,
+      16.0,
+      -89.10000000000001,
+      16.1
+    ],
+    [
+      -89.30000000000001,
+      16.1,
+      -89.2,
+      16.2
+    ],
+    [
+      -89.2,
+      15.9,
+      -89.10000000000001,
+      16.0
+    ],
+    [
+      -89.30000000000001,
+      15.9,
+      -89.2,
+      16.0
+    ]
+  ],
+  "settlements": [
+    {
+      "id": "city:17.50028:-88.19887",
+      "name": "Belize City",
+      "place": "city",
+      "population": 63999,
+      "lon": -88.1988737,
+      "lat": 17.5002768,
+      "home_tile_id": "-882_175",
+      "region_id": "belize"
+    },
+    {
+      "id": "city:17.2551:-88.78593",
+      "name": "Belmopan",
+      "place": "city",
+      "population": 22387,
+      "lon": -88.78593440094937,
+      "lat": 17.255098570569622,
+      "home_tile_id": "-888_172",
+      "region_id": "belize"
+    },
+    {
+      "id": "city:17.15828:-89.06817",
+      "name": "San Ignacio & Santa Elena",
+      "place": "city",
+      "population": 21111,
+      "lon": -89.0681672,
+      "lat": 17.1582776,
+      "home_tile_id": "-891_171",
+      "region_id": "belize"
+    },
+    {
+      "id": "city:17.2502:-88.77002",
+      "name": "Belmopan",
+      "place": "city",
+      "population": 20754,
+      "lon": -88.770018,
+      "lat": 17.250199,
+      "home_tile_id": "-888_172",
+      "region_id": "belize"
+    },
+    {
+      "id": "city:17.1559:-89.06552",
+      "name": "San Ignacio & Santa Elena",
+      "place": "city",
+      "population": 17878,
+      "lon": -89.06552366084337,
+      "lat": 17.155895242168675,
+      "home_tile_id": "-891_171",
+      "region_id": "belize"
+    },
+    {
+      "id": "city:17.51218:-88.22746",
+      "name": "Belize City",
+      "place": "city",
+      "population": 0,
+      "lon": -88.22746458732612,
+      "lat": 17.51217906197836,
+      "home_tile_id": "-883_175",
+      "region_id": "belize"
+    },
+    {
+      "id": "town:17.15185:-89.06881",
+      "name": "San Ignacio",
+      "place": "town",
+      "population": 17878,
+      "lon": -89.06880928038585,
+      "lat": 17.151852703215436,
+      "home_tile_id": "-891_171",
+      "region_id": "belize"
+    },
+    {
+      "id": "town:17.15276:-89.07617",
+      "name": "San Ignacio",
+      "place": "town",
+      "population": 17878,
+      "lon": -89.0761718,
+      "lat": 17.1527588,
+      "home_tile_id": "-891_171",
+      "region_id": "belize"
+    },
+    {
+      "id": "town:18.08045:-88.56136",
+      "name": "Orange Walk",
+      "place": "town",
+      "population": 14553,
+      "lon": -88.5613615,
+      "lat": 18.0804488,
+      "home_tile_id": "-886_180",
+      "region_id": "belize"
+    },
+    {
+      "id": "town:18.08534:-88.56421",
+      "name": "Orange Walk Town",
+      "place": "town",
+      "population": 14500,
+      "lon": -88.56421235,
+      "lat": 18.08534453478261,
+      "home_tile_id": "-886_180",
+      "region_id": "belize"
+    },
+    {
+      "id": "town:18.39433:-88.38869",
+      "name": "Corozal",
+      "place": "town",
+      "population": 9811,
+      "lon": -88.3886854,
+      "lat": 18.394332,
+      "home_tile_id": "-884_183",
+      "region_id": "belize"
+    },
+    {
+      "id": "town:16.96666:-88.22474",
+      "name": "Dangriga",
+      "place": "town",
+      "population": 9640,
+      "lon": -88.2247368,
+      "lat": 16.9666599,
+      "home_tile_id": "-883_169",
+      "region_id": "belize"
+    },
+    {
+      "id": "town:17.16508:-89.05754",
+      "name": "Santa Elena",
+      "place": "town",
+      "population": 8000,
+      "lon": -89.0575424,
+      "lat": 17.1650772,
+      "home_tile_id": "-891_171",
+      "region_id": "belize"
+    },
+    {
+      "id": "town:17.16993:-89.06431",
+      "name": "Santa Elena",
+      "place": "town",
+      "population": 8000,
+      "lon": -89.0643133535,
+      "lat": 17.1699342095,
+      "home_tile_id": "-891_171",
+      "region_id": "belize"
+    },
+    {
+      "id": "town:17.07042:-89.13695",
+      "name": "Benque Viejo del Carmen",
+      "place": "town",
+      "population": 7005,
+      "lon": -89.1369452,
+      "lat": 17.0704214,
+      "home_tile_id": "-892_170",
+      "region_id": "belize"
+    },
+    {
+      "id": "town:17.07084:-89.14061",
+      "name": "Benque Viejo del Carmen",
+      "place": "town",
+      "population": 6818,
+      "lon": -89.14061169113924,
+      "lat": 17.07084040379747,
+      "home_tile_id": "-892_170",
+      "region_id": "belize"
+    },
+    {
+      "id": "town:17.55316:-88.28872",
+      "name": "Ladyville",
+      "place": "town",
+      "population": 5458,
+      "lon": -88.288724,
+      "lat": 17.5531626,
+      "home_tile_id": "-883_175",
+      "region_id": "belize"
+    },
+    {
+      "id": "town:17.55554:-88.29875",
+      "name": "Ladyville",
+      "place": "town",
+      "population": 5458,
+      "lon": -88.29874662909484,
+      "lat": 17.555543924568966,
+      "home_tile_id": "-883_175",
+      "region_id": "belize"
+    },
+    {
+      "id": "town:16.09909:-88.80789",
+      "name": "Punta Gorda",
+      "place": "town",
+      "population": 5438,
+      "lon": -88.8078855,
+      "lat": 16.0990897,
+      "home_tile_id": "-889_160",
+      "region_id": "belize"
+    },
+    {
+      "id": "town:16.53461:-88.41583",
+      "name": "Independence",
+      "place": "town",
+      "population": 4100,
+      "lon": -88.4158279,
+      "lat": 16.5346106,
+      "home_tile_id": "-885_165",
+      "region_id": "belize"
+    },
+    {
+      "id": "town:17.92157:-88.66357",
+      "name": "Shipyard",
+      "place": "town",
+      "population": 4000,
+      "lon": -88.6635682,
+      "lat": 17.9215711,
+      "home_tile_id": "-887_179",
+      "region_id": "belize"
+    },
+    {
+      "id": "town:16.50948:-88.53169",
+      "name": "Bella Vista",
+      "place": "town",
+      "population": 3508,
+      "lon": -88.5316934,
+      "lat": 16.5094824,
+      "home_tile_id": "-886_165",
+      "region_id": "belize"
+    },
+    {
+      "id": "town:17.24387:-89.0044",
+      "name": "Spanish Lookout",
+      "place": "town",
+      "population": 2668,
+      "lon": -89.0043957,
+      "lat": 17.2438674,
+      "home_tile_id": "-891_172",
+      "region_id": "belize"
+    },
+    {
+      "id": "town:17.29426:-88.98274",
+      "name": "Spanish Lookout",
+      "place": "town",
+      "population": 2668,
+      "lon": -88.98274436886793,
+      "lat": 17.294264624150944,
+      "home_tile_id": "-890_172",
+      "region_id": "belize"
+    },
+    {
+      "id": "town:18.20107:-88.3593",
+      "name": "Little Belize",
+      "place": "town",
+      "population": 2650,
+      "lon": -88.3592958,
+      "lat": 18.2010663,
+      "home_tile_id": "-884_182",
+      "region_id": "belize"
+    },
+    {
+      "id": "town:17.75224:-88.71922",
+      "name": "Indian Creek",
+      "place": "town",
+      "population": 906,
+      "lon": -88.7192163,
+      "lat": 17.7522423,
+      "home_tile_id": "-888_177",
+      "region_id": "belize"
+    },
+    {
+      "id": "town:16.94998:-88.2305",
+      "name": "Dangriga Town",
+      "place": "town",
+      "population": 0,
+      "lon": -88.23050416626106,
+      "lat": 16.949983124446902,
+      "home_tile_id": "-883_169",
+      "region_id": "belize"
+    },
+    {
+      "id": "town:18.05083:-88.24181",
+      "name": "Neuland",
+      "place": "town",
+      "population": 0,
+      "lon": -88.2418096,
+      "lat": 18.0508328,
+      "home_tile_id": "-883_180",
+      "region_id": "belize"
+    },
+    {
+      "id": "town:16.09383:-88.8074",
+      "name": "Punta Gorda Town",
+      "place": "town",
+      "population": 0,
+      "lon": -88.8073976051282,
+      "lat": 16.09382644729345,
+      "home_tile_id": "-889_160",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:18.10254:-88.56026",
+      "name": "Trial Farm",
+      "place": "village",
+      "population": 3440,
+      "lon": -88.56026300571428,
+      "lat": 18.102538214285712,
+      "home_tile_id": "-886_181",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:17.55161:-88.32291",
+      "name": "Lord's Bank",
+      "place": "village",
+      "population": 3140,
+      "lon": -88.32291,
+      "lat": 17.5516127,
+      "home_tile_id": "-884_175",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:17.5546:-88.32747",
+      "name": "Lord's Bank",
+      "place": "village",
+      "population": 3140,
+      "lon": -88.32747281065573,
+      "lat": 17.554602018032785,
+      "home_tile_id": "-884_175",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:18.30389:-88.51968",
+      "name": "San Narciso",
+      "place": "village",
+      "population": 2971,
+      "lon": -88.519679,
+      "lat": 18.3038921,
+      "home_tile_id": "-886_183",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:18.1927:-88.57431",
+      "name": "San Jose",
+      "place": "village",
+      "population": 2862,
+      "lon": -88.5743117,
+      "lat": 18.1927003,
+      "home_tile_id": "-886_181",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:17.08527:-89.12901",
+      "name": "San Jose Succotz",
+      "place": "village",
+      "population": 2701,
+      "lon": -89.12900501621621,
+      "lat": 17.085270802702702,
+      "home_tile_id": "-892_170",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:17.08393:-89.12916",
+      "name": "San José Succotz",
+      "place": "village",
+      "population": 2701,
+      "lon": -89.1291617,
+      "lat": 17.0839348,
+      "home_tile_id": "-892_170",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:17.33166:-88.83757",
+      "name": "Valley of Peace",
+      "place": "village",
+      "population": 2605,
+      "lon": -88.8375663,
+      "lat": 17.3316557,
+      "home_tile_id": "-889_173",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:17.24761:-88.82053",
+      "name": "Camalote",
+      "place": "village",
+      "population": 2562,
+      "lon": -88.820526,
+      "lat": 17.2476095,
+      "home_tile_id": "-889_172",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:17.44932:-88.39334",
+      "name": "Hattieville",
+      "place": "village",
+      "population": 2344,
+      "lon": -88.3933402,
+      "lat": 17.4493159,
+      "home_tile_id": "-884_174",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:17.2601:-88.79681",
+      "name": "Roaring Creek",
+      "place": "village",
+      "population": 2297,
+      "lon": -88.7968098,
+      "lat": 17.260102,
+      "home_tile_id": "-888_172",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:17.97471:-88.72765",
+      "name": "August Pine Ridge",
+      "place": "village",
+      "population": 2197,
+      "lon": -88.7276547,
+      "lat": 17.9747117,
+      "home_tile_id": "-888_179",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:17.22479:-88.85314",
+      "name": "Teakettle",
+      "place": "village",
+      "population": 2191,
+      "lon": -88.8531386,
+      "lat": 17.224794,
+      "home_tile_id": "-889_172",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:17.16927:-89.11237",
+      "name": "Bullet Tree Falls",
+      "place": "village",
+      "population": 2124,
+      "lon": -89.1123654,
+      "lat": 17.1692732,
+      "home_tile_id": "-892_171",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:17.17007:-89.10966",
+      "name": "Bullet Tree Falls",
+      "place": "village",
+      "population": 2124,
+      "lon": -89.10965878596492,
+      "lat": 17.17006600877193,
+      "home_tile_id": "-892_171",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:17.07902:-89.02364",
+      "name": "San Antonio",
+      "place": "village",
+      "population": 1848,
+      "lon": -89.0236432,
+      "lat": 17.0790214,
+      "home_tile_id": "-891_170",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:17.64458:-88.37161",
+      "name": "Sand Hill",
+      "place": "village",
+      "population": 1842,
+      "lon": -88.3716124,
+      "lat": 17.6445813,
+      "home_tile_id": "-884_176",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:17.27571:-88.71343",
+      "name": "Cotton Tree",
+      "place": "village",
+      "population": 1829,
+      "lon": -88.7134258,
+      "lat": 17.2757091,
+      "home_tile_id": "-888_172",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:18.35334:-88.14517",
+      "name": "Sarteneja",
+      "place": "village",
+      "population": 1824,
+      "lon": -88.1451666,
+      "lat": 18.3533388,
+      "home_tile_id": "-882_183",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:18.22903:-88.47565",
+      "name": "Caledonia",
+      "place": "village",
+      "population": 1788,
+      "lon": -88.4756487,
+      "lat": 18.2290318,
+      "home_tile_id": "-885_182",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:18.34828:-88.44191",
+      "name": "San Joaquin",
+      "place": "village",
+      "population": 1763,
+      "lon": -88.4419052,
+      "lat": 18.3482799,
+      "home_tile_id": "-885_183",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:18.40146:-88.47349",
+      "name": "Patchakan",
+      "place": "village",
+      "population": 1689,
+      "lon": -88.4734865,
+      "lat": 18.4014562,
+      "home_tile_id": "-885_184",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:17.18112:-89.07841",
+      "name": "Santa Familia",
+      "place": "village",
+      "population": 1598,
+      "lon": -89.07841339892474,
+      "lat": 17.181119878494624,
+      "home_tile_id": "-891_171",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:16.69738:-88.42497",
+      "name": "Santa Cruz",
+      "place": "village",
+      "population": 1588,
+      "lon": -88.4249678,
+      "lat": 16.697378,
+      "home_tile_id": "-885_166",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:18.38303:-88.4335",
+      "name": "Xaibe",
+      "place": "village",
+      "population": 1575,
+      "lon": -88.4335,
+      "lat": 18.383028,
+      "home_tile_id": "-885_183",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:18.3239:-88.46593",
+      "name": "Concepcion",
+      "place": "village",
+      "population": 1545,
+      "lon": -88.4659285,
+      "lat": 18.3239029,
+      "home_tile_id": "-885_183",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:17.56717:-88.40657",
+      "name": "Burrell Boom",
+      "place": "village",
+      "population": 1475,
+      "lon": -88.4065719,
+      "lat": 17.5671733,
+      "home_tile_id": "-885_175",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:18.06428:-88.56022",
+      "name": "San Jose Palmar",
+      "place": "village",
+      "population": 1388,
+      "lon": -88.5602219,
+      "lat": 18.0642786,
+      "home_tile_id": "-886_180",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:18.3776:-88.41227",
+      "name": "Ranchito",
+      "place": "village",
+      "population": 1344,
+      "lon": -88.4122725,
+      "lat": 18.3776015,
+      "home_tile_id": "-885_183",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:17.27431:-88.64432",
+      "name": "St. Matthew's",
+      "place": "village",
+      "population": 1341,
+      "lon": -88.6443151,
+      "lat": 17.2743088,
+      "home_tile_id": "-887_172",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:17.33853:-88.56723",
+      "name": "Mahogany Heights",
+      "place": "village",
+      "population": 1293,
+      "lon": -88.5672284,
+      "lat": 17.3385312,
+      "home_tile_id": "-886_173",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:17.17827:-89.03989",
+      "name": "Esperanza",
+      "place": "village",
+      "population": 1262,
+      "lon": -89.039887,
+      "lat": 17.1782741,
+      "home_tile_id": "-891_171",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:17.47088:-88.29546",
+      "name": "Western Paradise",
+      "place": "village",
+      "population": 1258,
+      "lon": -88.2954587,
+      "lat": 17.4708758,
+      "home_tile_id": "-883_174",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:16.24537:-89.02376",
+      "name": "San Antonio",
+      "place": "village",
+      "population": 1204,
+      "lon": -89.0237565,
+      "lat": 16.2453734,
+      "home_tile_id": "-891_162",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:18.25941:-88.57701",
+      "name": "San Victor",
+      "place": "village",
+      "population": 1188,
+      "lon": -88.5770056,
+      "lat": 18.2594074,
+      "home_tile_id": "-886_182",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:18.20941:-88.56559",
+      "name": "San Pablo",
+      "place": "village",
+      "population": 1129,
+      "lon": -88.5655933,
+      "lat": 18.2094114,
+      "home_tile_id": "-886_182",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:17.89839:-88.88055",
+      "name": "La Unión",
+      "place": "village",
+      "population": 1104,
+      "lon": -88.8805495,
+      "lat": 17.8983876,
+      "home_tile_id": "-889_178",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:18.3006:-88.51003",
+      "name": "San Roman",
+      "place": "village",
+      "population": 1103,
+      "lon": -88.5100305,
+      "lat": 18.3006014,
+      "home_tile_id": "-886_183",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:16.65845:-88.46842",
+      "name": "San Roman",
+      "place": "village",
+      "population": 1085,
+      "lon": -88.4684177,
+      "lat": 16.6584494,
+      "home_tile_id": "-885_166",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:18.32039:-88.51173",
+      "name": "Louisville",
+      "place": "village",
+      "population": 1082,
+      "lon": -88.5117255,
+      "lat": 18.3203898,
+      "home_tile_id": "-886_183",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:18.34906:-88.49702",
+      "name": "Cristo Rey",
+      "place": "village",
+      "population": 1065,
+      "lon": -88.4970163,
+      "lat": 18.349058,
+      "home_tile_id": "-885_183",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:18.29023:-88.51012",
+      "name": "Santa Clara",
+      "place": "village",
+      "population": 1059,
+      "lon": -88.5101176,
+      "lat": 18.2902287,
+      "home_tile_id": "-886_182",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:16.56779:-88.5284",
+      "name": "Cowpen",
+      "place": "village",
+      "population": 1042,
+      "lon": -88.5284029,
+      "lat": 16.5677853,
+      "home_tile_id": "-886_165",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:18.16407:-88.69074",
+      "name": "Cocoyol",
+      "place": "village",
+      "population": 1019,
+      "lon": -88.6907421,
+      "lat": 18.1640658,
+      "home_tile_id": "-887_181",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:18.36187:-88.43855",
+      "name": "Calcutta",
+      "place": "village",
+      "population": 1014,
+      "lon": -88.4385545,
+      "lat": 18.3618701,
+      "home_tile_id": "-885_183",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:17.21234:-88.93636",
+      "name": "Unitedville",
+      "place": "village",
+      "population": 971,
+      "lon": -88.9363647,
+      "lat": 17.2123415,
+      "home_tile_id": "-890_172",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:17.22396:-88.88852",
+      "name": "Ontario",
+      "place": "village",
+      "population": 968,
+      "lon": -88.8885171,
+      "lat": 17.2239629,
+      "home_tile_id": "-889_172",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:18.43661:-88.42749",
+      "name": "Chan Chen",
+      "place": "village",
+      "population": 905,
+      "lon": -88.4274942,
+      "lat": 18.4366095,
+      "home_tile_id": "-885_184",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:18.41943:-88.53341",
+      "name": "Ramonal",
+      "place": "village",
+      "population": 901,
+      "lon": -88.5334066,
+      "lat": 18.4194325,
+      "home_tile_id": "-886_184",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:17.13172:-89.05303",
+      "name": "Cristo Rey",
+      "place": "village",
+      "population": 873,
+      "lon": -89.05302861265824,
+      "lat": 17.13172110379747,
+      "home_tile_id": "-891_171",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:16.26608:-89.09448",
+      "name": "San Jose",
+      "place": "village",
+      "population": 849,
+      "lon": -89.0944767,
+      "lat": 16.2660845,
+      "home_tile_id": "-891_162",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:17.21853:-89.01636",
+      "name": "Duck Run I",
+      "place": "village",
+      "population": 817,
+      "lon": -89.0163553,
+      "lat": 17.2185349,
+      "home_tile_id": "-891_172",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:17.19326:-88.9799",
+      "name": "Georgeville",
+      "place": "village",
+      "population": 787,
+      "lon": -88.9799039,
+      "lat": 17.193261,
+      "home_tile_id": "-890_171",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:16.20444:-89.20082",
+      "name": "Jalacte",
+      "place": "village",
+      "population": 768,
+      "lon": -89.2008202,
+      "lat": 16.2044435,
+      "home_tile_id": "-893_162",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:17.0022:-88.44941",
+      "name": "Valley Community",
+      "place": "village",
+      "population": 762,
+      "lon": -88.4494124,
+      "lat": 17.0022031,
+      "home_tile_id": "-885_170",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:17.8866:-88.94179",
+      "name": "Blue Creek",
+      "place": "village",
+      "population": 719,
+      "lon": -88.9417916,
+      "lat": 17.8865974,
+      "home_tile_id": "-890_178",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:17.92754:-88.97554",
+      "name": "Blue Creek",
+      "place": "village",
+      "population": 719,
+      "lon": -88.97554013244627,
+      "lat": 17.927535023541452,
+      "home_tile_id": "-890_179",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:17.21463:-88.85116",
+      "name": "Arizona",
+      "place": "village",
+      "population": 715,
+      "lon": -88.8511645,
+      "lat": 17.214628,
+      "home_tile_id": "-889_172",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:17.22553:-88.9204",
+      "name": "Blackman Eddy",
+      "place": "village",
+      "population": 656,
+      "lon": -88.9204036,
+      "lat": 17.2255339,
+      "home_tile_id": "-890_172",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:17.22665:-88.9226",
+      "name": "Blackman Eddy",
+      "place": "village",
+      "population": 656,
+      "lon": -88.92259991369863,
+      "lat": 17.22665020410959,
+      "home_tile_id": "-890_172",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:18.33855:-88.49525",
+      "name": "San Pedro",
+      "place": "village",
+      "population": 634,
+      "lon": -88.4952528,
+      "lat": 18.3385539,
+      "home_tile_id": "-885_183",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:18.23823:-88.52472",
+      "name": "Buena Vista",
+      "place": "village",
+      "population": 628,
+      "lon": -88.5247234,
+      "lat": 18.2382268,
+      "home_tile_id": "-886_182",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:17.27792:-88.66189",
+      "name": "Beaver Dam",
+      "place": "village",
+      "population": 618,
+      "lon": -88.6618857,
+      "lat": 17.2779231,
+      "home_tile_id": "-887_172",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:16.99913:-88.42445",
+      "name": "Steadfast Community",
+      "place": "village",
+      "population": 591,
+      "lon": -88.4244522,
+      "lat": 16.9991339,
+      "home_tile_id": "-885_169",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:17.04299:-88.52961",
+      "name": "Hummingbird Community",
+      "place": "village",
+      "population": 571,
+      "lon": -88.5296089,
+      "lat": 17.0429913,
+      "home_tile_id": "-886_170",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:16.11314:-89.18971",
+      "name": "San Benito Poite",
+      "place": "village",
+      "population": 543,
+      "lon": -89.1897115,
+      "lat": 16.1131369,
+      "home_tile_id": "-892_161",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:17.73562:-88.46485",
+      "name": "Biscayne",
+      "place": "village",
+      "population": 517,
+      "lon": -88.464846,
+      "lat": 17.7356223,
+      "home_tile_id": "-885_177",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:17.25936:-89.04043",
+      "name": "Duck Run III",
+      "place": "village",
+      "population": 489,
+      "lon": -89.0404333,
+      "lat": 17.2593634,
+      "home_tile_id": "-891_172",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:15.99:-89.20811",
+      "name": "Dolores",
+      "place": "village",
+      "population": 460,
+      "lon": -89.2081072,
+      "lat": 15.9899963,
+      "home_tile_id": "-893_159",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:17.24201:-89.02704",
+      "name": "Duck Run II",
+      "place": "village",
+      "population": 455,
+      "lon": -89.0270429,
+      "lat": 17.2420054,
+      "home_tile_id": "-891_172",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:16.23886:-89.19912",
+      "name": "San Vicente",
+      "place": "village",
+      "population": 441,
+      "lon": -89.1991166,
+      "lat": 16.2388598,
+      "home_tile_id": "-892_162",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:17.25463:-88.63414",
+      "name": "Frank's Eddy",
+      "place": "village",
+      "population": 440,
+      "lon": -88.6341371,
+      "lat": 17.2546293,
+      "home_tile_id": "-887_172",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:16.99796:-88.4076",
+      "name": "Alta Vista",
+      "place": "village",
+      "population": 438,
+      "lon": -88.4076015,
+      "lat": 16.9979595,
+      "home_tile_id": "-885_169",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:17.25052:-88.94079",
+      "name": "Buena Vista",
+      "place": "village",
+      "population": 437,
+      "lon": -88.9407901,
+      "lat": 17.2505241,
+      "home_tile_id": "-890_172",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:16.56232:-88.51528",
+      "name": "San Juan",
+      "place": "village",
+      "population": 437,
+      "lon": -88.5152799,
+      "lat": 16.5623157,
+      "home_tile_id": "-886_165",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:16.20643:-89.14056",
+      "name": "Pueblo Viejo",
+      "place": "village",
+      "population": 433,
+      "lon": -89.1405614,
+      "lat": 16.2064266,
+      "home_tile_id": "-892_162",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:16.15288:-88.87707",
+      "name": "Jacintoville",
+      "place": "village",
+      "population": 427,
+      "lon": -88.8770693,
+      "lat": 16.1528827,
+      "home_tile_id": "-889_161",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:16.15723:-88.88187",
+      "name": "Jacintoville",
+      "place": "village",
+      "population": 427,
+      "lon": -88.88187471279069,
+      "lat": 16.157227484883723,
+      "home_tile_id": "-889_161",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:17.55406:-88.39877",
+      "name": "Fresh Pond Community",
+      "place": "village",
+      "population": 388,
+      "lon": -88.3987693,
+      "lat": 17.5540574,
+      "home_tile_id": "-884_175",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:16.23496:-89.07555",
+      "name": "Santa Cruz",
+      "place": "village",
+      "population": 386,
+      "lon": -89.0755546,
+      "lat": 16.2349617,
+      "home_tile_id": "-891_162",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:17.12725:-88.9422",
+      "name": "Upper Barton Creek",
+      "place": "village",
+      "population": 380,
+      "lon": -88.9422038,
+      "lat": 17.127251,
+      "home_tile_id": "-890_171",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:18.45769:-88.29839",
+      "name": "Consejo",
+      "place": "village",
+      "population": 350,
+      "lon": -88.2983933,
+      "lat": 18.4576861,
+      "home_tile_id": "-883_184",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:17.12256:-89.13433",
+      "name": "Calla Creek",
+      "place": "village",
+      "population": 333,
+      "lon": -89.1343277,
+      "lat": 17.1225629,
+      "home_tile_id": "-892_171",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:15.98398:-89.10536",
+      "name": "Crique Sarco",
+      "place": "village",
+      "population": 328,
+      "lon": -89.1053635,
+      "lat": 15.9839769,
+      "home_tile_id": "-892_159",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:16.61417:-88.35397",
+      "name": "Maya Beach",
+      "place": "village",
+      "population": 275,
+      "lon": -88.3539724,
+      "lat": 16.6141675,
+      "home_tile_id": "-884_166",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:17.14555:-88.80529",
+      "name": "Springfield",
+      "place": "village",
+      "population": 270,
+      "lon": -88.8052912,
+      "lat": 17.1455508,
+      "home_tile_id": "-889_171",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:16.02501:-89.17694",
+      "name": "Otoxha",
+      "place": "village",
+      "population": 262,
+      "lon": -89.176937,
+      "lat": 16.0250054,
+      "home_tile_id": "-892_160",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:17.56621:-88.502",
+      "name": "Scotland Halfmoon",
+      "place": "village",
+      "population": 259,
+      "lon": -88.502,
+      "lat": 17.5662091,
+      "home_tile_id": "-886_175",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:16.5064:-88.57403",
+      "name": "Swasey",
+      "place": "village",
+      "population": 257,
+      "lon": -88.5740283,
+      "lat": 16.5064048,
+      "home_tile_id": "-886_165",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:16.0532:-89.12272",
+      "name": "Corazon",
+      "place": "village",
+      "population": 231,
+      "lon": -89.1227159,
+      "lat": 16.0532036,
+      "home_tile_id": "-892_160",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:16.12325:-88.79989",
+      "name": "Cattle Landing",
+      "place": "village",
+      "population": 226,
+      "lon": -88.7998934,
+      "lat": 16.1232461,
+      "home_tile_id": "-888_161",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:16.27489:-89.017",
+      "name": "Crique Jute",
+      "place": "village",
+      "population": 223,
+      "lon": -89.0170028,
+      "lat": 16.2748913,
+      "home_tile_id": "-891_162",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:17.46724:-88.38488",
+      "name": "Tropical Park",
+      "place": "village",
+      "population": 209,
+      "lon": -88.3848817,
+      "lat": 17.467238,
+      "home_tile_id": "-884_174",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:18.36866:-88.42832",
+      "name": "Carolina",
+      "place": "village",
+      "population": 207,
+      "lon": -88.4283211,
+      "lat": 18.3686606,
+      "home_tile_id": "-885_183",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:15.98101:-88.93359",
+      "name": "lidawagu",
+      "place": "village",
+      "population": 205,
+      "lon": -88.93359154210526,
+      "lat": 15.981009136842104,
+      "home_tile_id": "-890_159",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:16.22939:-89.10722",
+      "name": "Santa Elena",
+      "place": "village",
+      "population": 200,
+      "lon": -89.1072177,
+      "lat": 16.2293927,
+      "home_tile_id": "-892_162",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:16.22793:-88.93772",
+      "name": "Dump",
+      "place": "village",
+      "population": 198,
+      "lon": -88.9377174,
+      "lat": 16.2279312,
+      "home_tile_id": "-890_162",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:17.35349:-88.93322",
+      "name": "La Gracia",
+      "place": "village",
+      "population": 194,
+      "lon": -88.9332211,
+      "lat": 17.3534877,
+      "home_tile_id": "-890_173",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:17.52926:-88.57415",
+      "name": "Willows Bank",
+      "place": "village",
+      "population": 185,
+      "lon": -88.5741517,
+      "lat": 17.5292644,
+      "home_tile_id": "-886_175",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:16.00091:-88.91845",
+      "name": "Barranco",
+      "place": "village",
+      "population": 155,
+      "lon": -88.9184514,
+      "lat": 16.000909,
+      "home_tile_id": "-890_160",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:16.24418:-88.99267",
+      "name": "Mafredi",
+      "place": "village",
+      "population": 149,
+      "lon": -88.9926743,
+      "lat": 16.2441799,
+      "home_tile_id": "-890_162",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:17.71849:-88.65379",
+      "name": "San Carlos",
+      "place": "village",
+      "population": 138,
+      "lon": -88.6537886,
+      "lat": 17.7184884,
+      "home_tile_id": "-887_177",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:17.28848:-88.98953",
+      "name": "Selena",
+      "place": "village",
+      "population": 108,
+      "lon": -88.989527,
+      "lat": 17.2884821,
+      "home_tile_id": "-890_172",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:17.17063:-88.52909",
+      "name": "Green Hill Manatee",
+      "place": "village",
+      "population": 78,
+      "lon": -88.5290851,
+      "lat": 17.1706313,
+      "home_tile_id": "-886_171",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:17.23594:-88.93663",
+      "name": "Iguana Creek",
+      "place": "village",
+      "population": 14,
+      "lon": -88.9366256,
+      "lat": 17.2359393,
+      "home_tile_id": "-890_172",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:17.16874:-88.78709",
+      "name": "Agua Viva",
+      "place": "village",
+      "population": 0,
+      "lon": -88.787093,
+      "lat": 17.1687414,
+      "home_tile_id": "-888_171",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:16.16132:-89.09184",
+      "name": "Aguacate",
+      "place": "village",
+      "population": 0,
+      "lon": -89.0918417,
+      "lat": 16.1613243,
+      "home_tile_id": "-891_161",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:17.2162:-88.85149",
+      "name": "Arizona",
+      "place": "village",
+      "population": 0,
+      "lon": -88.8514856611111,
+      "lat": 17.216204677777778,
+      "home_tile_id": "-889_172",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:17.15559:-88.74589",
+      "name": "Armenia",
+      "place": "village",
+      "population": 0,
+      "lon": -88.7458949,
+      "lat": 17.1555891,
+      "home_tile_id": "-888_171",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:17.97438:-88.72679",
+      "name": "August Pine Ridge",
+      "place": "village",
+      "population": 0,
+      "lon": -88.7267919875,
+      "lat": 17.97437954375,
+      "home_tile_id": "-888_179",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:17.55623:-88.53468",
+      "name": "Bermudian Landing",
+      "place": "village",
+      "population": 0,
+      "lon": -88.5346789,
+      "lat": 17.556227,
+      "home_tile_id": "-886_175",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:16.2579:-88.8847",
+      "name": "Big Falls",
+      "place": "village",
+      "population": 0,
+      "lon": -88.8847031,
+      "lat": 16.2578973,
+      "home_tile_id": "-889_162",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:17.21124:-89.0503",
+      "name": "Billy White",
+      "place": "village",
+      "population": 0,
+      "lon": -89.050299,
+      "lat": 17.2112449,
+      "home_tile_id": "-891_172",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:17.12257:-88.55473",
+      "name": "Bird Walk",
+      "place": "village",
+      "population": 0,
+      "lon": -88.5547282,
+      "lat": 17.1225712,
+      "home_tile_id": "-886_171",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:17.73348:-88.45936",
+      "name": "Biscayne",
+      "place": "village",
+      "population": 0,
+      "lon": -88.45936434285714,
+      "lat": 17.733483442857143,
+      "home_tile_id": "-885_177",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:17.55196:-88.42505",
+      "name": "Blackberry Ridge Estates",
+      "place": "village",
+      "population": 0,
+      "lon": -88.4250525,
+      "lat": 17.551958,
+      "home_tile_id": "-885_175",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:16.47194:-88.62452",
+      "name": "Bladen",
+      "place": "village",
+      "population": 0,
+      "lon": -88.6245206,
+      "lat": 16.4719371,
+      "home_tile_id": "-887_164",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:16.19952:-89.0454",
+      "name": "Blue Creek",
+      "place": "village",
+      "population": 0,
+      "lon": -89.045402,
+      "lat": 16.1995207,
+      "home_tile_id": "-891_161",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:16.07482:-88.9117",
+      "name": "Boom Creek",
+      "place": "village",
+      "population": 0,
+      "lon": -88.911702,
+      "lat": 16.0748192,
+      "home_tile_id": "-890_160",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:18.23744:-88.52441",
+      "name": "Buena Vista",
+      "place": "village",
+      "population": 0,
+      "lon": -88.52441254499999,
+      "lat": 18.237444125,
+      "home_tile_id": "-886_182",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:17.263:-88.82405",
+      "name": "Camalote",
+      "place": "village",
+      "population": 0,
+      "lon": -88.82405116065574,
+      "lat": 17.263001896721313,
+      "home_tile_id": "-889_172",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:16.65906:-88.31347",
+      "name": "Caribbean Way",
+      "place": "village",
+      "population": 0,
+      "lon": -88.31347136049384,
+      "lat": 16.65906020802469,
+      "home_tile_id": "-884_166",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:16.663:-88.31169",
+      "name": "Caribbean Way",
+      "place": "village",
+      "population": 0,
+      "lon": -88.3116945,
+      "lat": 16.6630015,
+      "home_tile_id": "-884_166",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:18.01052:-88.54291",
+      "name": "Carmelita",
+      "place": "village",
+      "population": 0,
+      "lon": -88.5429114,
+      "lat": 18.0105153,
+      "home_tile_id": "-886_180",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:17.18716:-89.00122",
+      "name": "Central Farm",
+      "place": "village",
+      "population": 0,
+      "lon": -89.0012233,
+      "lat": 17.187157,
+      "home_tile_id": "-891_171",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:18.03702:-88.582",
+      "name": "Chan Pine Ridge",
+      "place": "village",
+      "population": 0,
+      "lon": -88.5819967,
+      "lat": 18.0370222,
+      "home_tile_id": "-886_180",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:18.2948:-88.35705",
+      "name": "Chunox",
+      "place": "village",
+      "population": 0,
+      "lon": -88.357051,
+      "lat": 18.294795,
+      "home_tile_id": "-884_182",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:16.04861:-89.00072",
+      "name": "Conejo",
+      "place": "village",
+      "population": 0,
+      "lon": -89.0007204,
+      "lat": 16.0486142,
+      "home_tile_id": "-891_160",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:17.15777:-88.96335",
+      "name": "Cool Shade",
+      "place": "village",
+      "population": 0,
+      "lon": -88.9633488,
+      "lat": 17.1577692,
+      "home_tile_id": "-890_171",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:18.3223:-88.3554",
+      "name": "Copper Bank",
+      "place": "village",
+      "population": 0,
+      "lon": -88.3554035,
+      "lat": 18.3223004,
+      "home_tile_id": "-884_183",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:18.48298:-88.39395",
+      "name": "Corozal Free Zone",
+      "place": "village",
+      "population": 0,
+      "lon": -88.3939481,
+      "lat": 18.4829839,
+      "home_tile_id": "-884_184",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:17.12846:-89.05535",
+      "name": "Cristo Rey",
+      "place": "village",
+      "population": 0,
+      "lon": -89.0553542,
+      "lat": 17.1284558,
+      "home_tile_id": "-891_171",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:17.77911:-88.53832",
+      "name": "Crooked Tree",
+      "place": "village",
+      "population": 0,
+      "lon": -88.5383171,
+      "lat": 17.7791087,
+      "home_tile_id": "-886_177",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:17.54742:-88.55422",
+      "name": "Double Head Cabbage",
+      "place": "village",
+      "population": 0,
+      "lon": -88.5542162,
+      "lat": 17.5474205,
+      "home_tile_id": "-886_175",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:18.23711:-88.60124",
+      "name": "Douglas",
+      "place": "village",
+      "population": 0,
+      "lon": -88.6012379,
+      "lat": 18.2371143,
+      "home_tile_id": "-887_182",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:17.21075:-89.01088",
+      "name": "Duck Run I",
+      "place": "village",
+      "population": 0,
+      "lon": -89.01087761860465,
+      "lat": 17.210747181395348,
+      "home_tile_id": "-891_172",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:17.24264:-89.02988",
+      "name": "Duck Run II",
+      "place": "village",
+      "population": 0,
+      "lon": -89.02987946666667,
+      "lat": 17.2426383,
+      "home_tile_id": "-891_172",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:17.25956:-89.04124",
+      "name": "Duck Run III",
+      "place": "village",
+      "population": 0,
+      "lon": -89.04124475,
+      "lat": 17.259556850000003,
+      "home_tile_id": "-891_172",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:17.02266:-89.15204",
+      "name": "El Arenal",
+      "place": "village",
+      "population": 0,
+      "lon": -89.1520425,
+      "lat": 17.0226618,
+      "home_tile_id": "-892_170",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:17.10088:-88.95424",
+      "name": "El Progresso",
+      "place": "village",
+      "population": 0,
+      "lon": -88.9542372,
+      "lat": 17.1008777,
+      "home_tile_id": "-890_171",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:16.13818:-88.84069",
+      "name": "Eldridgeville",
+      "place": "village",
+      "population": 0,
+      "lon": -88.8406858,
+      "lat": 16.1381786,
+      "home_tile_id": "-889_161",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:18.39956:-88.37404",
+      "name": "Finca Solana",
+      "place": "village",
+      "population": 0,
+      "lon": -88.3740398,
+      "lat": 18.3995556,
+      "home_tile_id": "-884_183",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:17.86774:-88.62771",
+      "name": "Fireburn",
+      "place": "village",
+      "population": 0,
+      "lon": -88.627714,
+      "lat": 17.8677419,
+      "home_tile_id": "-887_178",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:17.61304:-88.4975",
+      "name": "Flowers Bank",
+      "place": "village",
+      "population": 0,
+      "lon": -88.4974965,
+      "lat": 17.613039,
+      "home_tile_id": "-885_176",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:16.13582:-88.83023",
+      "name": "Forest Home",
+      "place": "village",
+      "population": 0,
+      "lon": -88.8302348,
+      "lat": 16.1358171,
+      "home_tile_id": "-889_161",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:17.18211:-88.33213",
+      "name": "Gales Point",
+      "place": "village",
+      "population": 0,
+      "lon": -88.3321343,
+      "lat": 17.1821128,
+      "home_tile_id": "-884_171",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:17.6662:-88.40514",
+      "name": "Gardenia",
+      "place": "village",
+      "population": 0,
+      "lon": -88.40513930095238,
+      "lat": 17.666199013333333,
+      "home_tile_id": "-885_176",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:17.67041:-88.4179",
+      "name": "Gardenia",
+      "place": "village",
+      "population": 0,
+      "lon": -88.4179016,
+      "lat": 17.6704149,
+      "home_tile_id": "-885_176",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:16.65288:-88.50697",
+      "name": "Georgetown",
+      "place": "village",
+      "population": 0,
+      "lon": -88.5069743,
+      "lat": 16.6528824,
+      "home_tile_id": "-886_166",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:16.36202:-88.80052",
+      "name": "Golden Stream",
+      "place": "village",
+      "population": 0,
+      "lon": -88.8005192,
+      "lat": 16.3620185,
+      "home_tile_id": "-889_163",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:15.93168:-89.12791",
+      "name": "Graham Creek",
+      "place": "village",
+      "population": 0,
+      "lon": -89.1279054,
+      "lat": 15.9316773,
+      "home_tile_id": "-892_159",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:17.96839:-88.59694",
+      "name": "Guinea Grass",
+      "place": "village",
+      "population": 0,
+      "lon": -88.5969449,
+      "lat": 17.9683882,
+      "home_tile_id": "-886_179",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:17.27583:-88.67347",
+      "name": "Harmonyville",
+      "place": "village",
+      "population": 0,
+      "lon": -88.6734668,
+      "lat": 17.2758325,
+      "home_tile_id": "-887_172",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:16.28294:-88.8766",
+      "name": "Hicattee",
+      "place": "village",
+      "population": 0,
+      "lon": -88.8765952,
+      "lat": 16.2829441,
+      "home_tile_id": "-889_162",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:17.00265:-88.31251",
+      "name": "Hope Creek",
+      "place": "village",
+      "population": 0,
+      "lon": -88.3125088,
+      "lat": 17.0026488,
+      "home_tile_id": "-884_170",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:16.11742:-88.80004",
+      "name": "Hopeville",
+      "place": "village",
+      "population": 0,
+      "lon": -88.8000428,
+      "lat": 16.1174232,
+      "home_tile_id": "-889_161",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:16.86042:-88.28453",
+      "name": "Hopkins",
+      "place": "village",
+      "population": 0,
+      "lon": -88.2845324,
+      "lat": 16.860416,
+      "home_tile_id": "-883_168",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:17.75284:-88.65783",
+      "name": "Indian Church",
+      "place": "village",
+      "population": 0,
+      "lon": -88.6578253,
+      "lat": 17.7528351,
+      "home_tile_id": "-887_177",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:17.75294:-88.65814",
+      "name": "Indian Church",
+      "place": "village",
+      "population": 0,
+      "lon": -88.658144425,
+      "lat": 17.75293681,
+      "home_tile_id": "-887_177",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:16.30996:-88.83666",
+      "name": "Indian Creek",
+      "place": "village",
+      "population": 0,
+      "lon": -88.8366622,
+      "lat": 16.3099648,
+      "home_tile_id": "-889_163",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:17.71816:-88.76103",
+      "name": "Indian Creek",
+      "place": "village",
+      "population": 0,
+      "lon": -88.76103032580646,
+      "lat": 17.71816265483871,
+      "home_tile_id": "-888_177",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:17.39548:-88.51279",
+      "name": "Jih Chan",
+      "place": "village",
+      "population": 0,
+      "lon": -88.5127904,
+      "lat": 17.3954821,
+      "home_tile_id": "-886_173",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:16.1601:-89.01918",
+      "name": "Jordan",
+      "place": "village",
+      "population": 0,
+      "lon": -89.0191795,
+      "lat": 16.1601028,
+      "home_tile_id": "-891_161",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:17.0333:-88.52",
+      "name": "Kingsville",
+      "place": "village",
+      "population": 0,
+      "lon": -88.520003,
+      "lat": 17.0333001,
+      "home_tile_id": "-886_170",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:17.34254:-88.55141",
+      "name": "La Democracia",
+      "place": "village",
+      "population": 0,
+      "lon": -88.5514146,
+      "lat": 17.3425426,
+      "home_tile_id": "-886_173",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:16.1692:-88.93965",
+      "name": "Laguna",
+      "place": "village",
+      "population": 0,
+      "lon": -88.9396469,
+      "lat": 16.1692034,
+      "home_tile_id": "-890_161",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:17.61114:-88.59744",
+      "name": "Lemonal",
+      "place": "village",
+      "population": 0,
+      "lon": -88.5974435,
+      "lat": 17.6111399,
+      "home_tile_id": "-886_176",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:18.30839:-88.4562",
+      "name": "Libertad",
+      "place": "village",
+      "population": 0,
+      "lon": -88.4561985,
+      "lat": 18.3083893,
+      "home_tile_id": "-885_183",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:17.32374:-89.01153",
+      "name": "Los Tambos",
+      "place": "village",
+      "population": 0,
+      "lon": -89.0115279,
+      "lat": 17.3237401,
+      "home_tile_id": "-891_173",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:17.15841:-88.91478",
+      "name": "Lower Barton Creek",
+      "place": "village",
+      "population": 0,
+      "lon": -88.9147775,
+      "lat": 17.1584085,
+      "home_tile_id": "-890_171",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:16.1006:-89.08706",
+      "name": "Mabil Ha",
+      "place": "village",
+      "population": 0,
+      "lon": -89.0870582,
+      "lat": 16.1006003,
+      "home_tile_id": "-891_161",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:15.94105:-89.19097",
+      "name": "Machakil Ha",
+      "place": "village",
+      "population": 0,
+      "lon": -89.190973,
+      "lat": 15.9410465,
+      "home_tile_id": "-892_159",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:17.87513:-88.31076",
+      "name": "Maskall",
+      "place": "village",
+      "population": 0,
+      "lon": -88.3107592,
+      "lat": 17.8751287,
+      "home_tile_id": "-884_178",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:17.61077:-88.36174",
+      "name": "Maxboro Community",
+      "place": "village",
+      "population": 0,
+      "lon": -88.3617426,
+      "lat": 17.6107746,
+      "home_tile_id": "-884_176",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:16.61465:-88.35364",
+      "name": "Maya Beach",
+      "place": "village",
+      "population": 0,
+      "lon": -88.3536370537267,
+      "lat": 16.614650717080746,
+      "home_tile_id": "-884_166",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:16.7984:-88.38235",
+      "name": "Maya Centre",
+      "place": "village",
+      "population": 0,
+      "lon": -88.3823496,
+      "lat": 16.7984035,
+      "home_tile_id": "-884_167",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:16.6608:-88.52185",
+      "name": "Maya Mopan",
+      "place": "village",
+      "population": 0,
+      "lon": -88.5218474,
+      "lat": 16.6607956,
+      "home_tile_id": "-886_166",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:16.44064:-88.74449",
+      "name": "Medina Bank",
+      "place": "village",
+      "population": 0,
+      "lon": -88.7444904,
+      "lat": 16.4406369,
+      "home_tile_id": "-888_164",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:16.06201:-88.95518",
+      "name": "Midway",
+      "place": "village",
+      "population": 0,
+      "lon": -88.95518,
+      "lat": 16.0620105,
+      "home_tile_id": "-890_160",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:16.36336:-88.48533",
+      "name": "Monkey River",
+      "place": "village",
+      "population": 0,
+      "lon": -88.4853305,
+      "lat": 16.363362,
+      "home_tile_id": "-885_163",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:17.34782:-88.69496",
+      "name": "More Tomorrow",
+      "place": "village",
+      "population": 0,
+      "lon": -88.6949636,
+      "lat": 17.3478229,
+      "home_tile_id": "-887_173",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:17.10762:-88.30915",
+      "name": "Mullins River",
+      "place": "village",
+      "population": 0,
+      "lon": -88.3091473,
+      "lat": 17.1076179,
+      "home_tile_id": "-884_171",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:16.28505:-89.08069",
+      "name": "Na Luûm Caj",
+      "place": "village",
+      "population": 0,
+      "lon": -89.0806944,
+      "lat": 16.2850452,
+      "home_tile_id": "-891_162",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:17.17474:-88.88492",
+      "name": "New Holland",
+      "place": "village",
+      "population": 0,
+      "lon": -88.8849199,
+      "lat": 17.1747429,
+      "home_tile_id": "-889_171",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:16.65571:-88.59344",
+      "name": "Nieelaund",
+      "place": "village",
+      "population": 0,
+      "lon": -88.5934354,
+      "lat": 16.6557113,
+      "home_tile_id": "-886_166",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:18.2278:-88.57944",
+      "name": "Nuevo San Juan",
+      "place": "village",
+      "population": 0,
+      "lon": -88.5794369,
+      "lat": 18.2277953,
+      "home_tile_id": "-886_182",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:17.22572:-88.89827",
+      "name": "Ontario",
+      "place": "village",
+      "population": 0,
+      "lon": -88.8982748909091,
+      "lat": 17.225716488636365,
+      "home_tile_id": "-889_172",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:18.41003:-88.39295",
+      "name": "Paraiso",
+      "place": "village",
+      "population": 0,
+      "lon": -88.3929516,
+      "lat": 18.4100317,
+      "home_tile_id": "-884_184",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:16.24464:-88.82946",
+      "name": "Pine Hill",
+      "place": "village",
+      "population": 0,
+      "lon": -88.8294603,
+      "lat": 16.2446419,
+      "home_tile_id": "-889_162",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:16.51505:-88.37206",
+      "name": "Placencia",
+      "place": "village",
+      "population": 0,
+      "lon": -88.37205788855219,
+      "lat": 16.515046443097642,
+      "home_tile_id": "-884_165",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:16.51561:-88.36718",
+      "name": "Placencia",
+      "place": "village",
+      "population": 0,
+      "lon": -88.3671785,
+      "lat": 16.5156113,
+      "home_tile_id": "-884_165",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:16.99767:-88.34798",
+      "name": "Pomona",
+      "place": "village",
+      "population": 0,
+      "lon": -88.3479817,
+      "lat": 16.9976748,
+      "home_tile_id": "-884_169",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:18.23266:-88.40849",
+      "name": "Progresso",
+      "place": "village",
+      "population": 0,
+      "lon": -88.408487,
+      "lat": 18.232655,
+      "home_tile_id": "-885_182",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:17.53627:-88.62593",
+      "name": "Rancho Dolores",
+      "place": "village",
+      "population": 0,
+      "lon": -88.6259324,
+      "lat": 17.5362692,
+      "home_tile_id": "-887_175",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:17.53641:-88.62636",
+      "name": "Rancho Dolores",
+      "place": "village",
+      "population": 0,
+      "lon": -88.62636051111112,
+      "lat": 17.5364088,
+      "home_tile_id": "-887_175",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:16.61898:-88.55927",
+      "name": "Red Bank",
+      "place": "village",
+      "population": 0,
+      "lon": -88.5592656,
+      "lat": 16.6189761,
+      "home_tile_id": "-886_166",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:17.86325:-88.48914",
+      "name": "Rhaburn Ridge",
+      "place": "village",
+      "population": 0,
+      "lon": -88.4891414,
+      "lat": 17.8632495,
+      "home_tile_id": "-885_178",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:16.68944:-88.31105",
+      "name": "Riversdale",
+      "place": "village",
+      "population": 0,
+      "lon": -88.3110506,
+      "lat": 16.6894394,
+      "home_tile_id": "-884_166",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:17.25087:-88.79599",
+      "name": "Roaring Creek",
+      "place": "village",
+      "population": 0,
+      "lon": -88.7959898347619,
+      "lat": 17.250872285238096,
+      "home_tile_id": "-888_172",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:17.40636:-88.4581",
+      "name": "Rockville",
+      "place": "village",
+      "population": 0,
+      "lon": -88.4581004,
+      "lat": 17.4063628,
+      "home_tile_id": "-885_174",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:16.6387:-88.59201",
+      "name": "Roseville",
+      "place": "village",
+      "population": 0,
+      "lon": -88.5920066,
+      "lat": 16.6387026,
+      "home_tile_id": "-886_166",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:18.13143:-88.6761",
+      "name": "San Antonio",
+      "place": "village",
+      "population": 0,
+      "lon": -88.67610272758621,
+      "lat": 18.131429475862067,
+      "home_tile_id": "-887_181",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:18.1314:-88.67519",
+      "name": "San Antonio",
+      "place": "village",
+      "population": 0,
+      "lon": -88.6751861,
+      "lat": 18.1314002,
+      "home_tile_id": "-887_181",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:18.40223:-88.40185",
+      "name": "San Antonio",
+      "place": "village",
+      "population": 0,
+      "lon": -88.4018523,
+      "lat": 18.4022328,
+      "home_tile_id": "-885_184",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:18.14907:-88.51138",
+      "name": "San Estevan",
+      "place": "village",
+      "population": 0,
+      "lon": -88.51137892222222,
+      "lat": 18.149065677777777,
+      "home_tile_id": "-886_181",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:18.15183:-88.51208",
+      "name": "San Estevan",
+      "place": "village",
+      "population": 0,
+      "lon": -88.5120845,
+      "lat": 18.151826,
+      "home_tile_id": "-886_181",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:16.13295:-88.90707",
+      "name": "San Felipe",
+      "place": "village",
+      "population": 0,
+      "lon": -88.907073,
+      "lat": 16.1329523,
+      "home_tile_id": "-890_161",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:17.87157:-88.77461",
+      "name": "San Felipe",
+      "place": "village",
+      "population": 0,
+      "lon": -88.77460535384616,
+      "lat": 17.87156616153846,
+      "home_tile_id": "-888_178",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:17.87217:-88.77303",
+      "name": "San Felipe",
+      "place": "village",
+      "population": 0,
+      "lon": -88.7730259,
+      "lat": 17.8721697,
+      "home_tile_id": "-888_178",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:16.51162:-88.54564",
+      "name": "San Isidro",
+      "place": "village",
+      "population": 0,
+      "lon": -88.5456396,
+      "lat": 16.511616,
+      "home_tile_id": "-886_165",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:18.06135:-88.55361",
+      "name": "San Jose Palmar",
+      "place": "village",
+      "population": 0,
+      "lon": -88.55361185528456,
+      "lat": 18.061352786178862,
+      "home_tile_id": "-886_180",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:18.03875:-88.66229",
+      "name": "San Lazaro",
+      "place": "village",
+      "population": 0,
+      "lon": -88.6622852,
+      "lat": 18.0387533,
+      "home_tile_id": "-887_180",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:18.04011:-88.66269",
+      "name": "San Lazaro",
+      "place": "village",
+      "population": 0,
+      "lon": -88.6626936,
+      "lat": 18.040112677777778,
+      "home_tile_id": "-887_180",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:16.07892:-89.09973",
+      "name": "San Lucas",
+      "place": "village",
+      "population": 0,
+      "lon": -89.0997323,
+      "lat": 16.0789198,
+      "home_tile_id": "-891_160",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:18.19257:-88.60301",
+      "name": "San Luis",
+      "place": "village",
+      "population": 0,
+      "lon": -88.603013,
+      "lat": 18.1925699,
+      "home_tile_id": "-887_181",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:16.21579:-88.90523",
+      "name": "San Marcos",
+      "place": "village",
+      "population": 0,
+      "lon": -88.9052305,
+      "lat": 16.2157906,
+      "home_tile_id": "-890_162",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:16.29378:-88.93327",
+      "name": "San Miguel",
+      "place": "village",
+      "population": 0,
+      "lon": -88.9332735,
+      "lat": 16.293782,
+      "home_tile_id": "-890_162",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:16.61218:-88.58039",
+      "name": "San Pablo",
+      "place": "village",
+      "population": 0,
+      "lon": -88.5803919,
+      "lat": 16.6121767,
+      "home_tile_id": "-886_166",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:16.27024:-88.95432",
+      "name": "San Pedro Columbia",
+      "place": "village",
+      "population": 0,
+      "lon": -88.9543235,
+      "lat": 16.2702395,
+      "home_tile_id": "-890_162",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:18.19238:-88.64145",
+      "name": "San Roman",
+      "place": "village",
+      "population": 0,
+      "lon": -88.6414518,
+      "lat": 18.1923796,
+      "home_tile_id": "-887_181",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:18.19078:-88.64213",
+      "name": "San Román",
+      "place": "village",
+      "population": 0,
+      "lon": -88.6421295,
+      "lat": 18.190776533333334,
+      "home_tile_id": "-887_181",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:16.10639:-88.9563",
+      "name": "Santa Anna",
+      "place": "village",
+      "population": 0,
+      "lon": -88.9563024,
+      "lat": 16.1063874,
+      "home_tile_id": "-890_161",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:16.68952:-88.43495",
+      "name": "Santa Cruz",
+      "place": "village",
+      "population": 0,
+      "lon": -88.4349514326087,
+      "lat": 16.689518110869564,
+      "home_tile_id": "-885_166",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:18.11563:-88.70567",
+      "name": "Santa Cruz",
+      "place": "village",
+      "population": 0,
+      "lon": -88.7056668,
+      "lat": 18.1156332,
+      "home_tile_id": "-888_181",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:18.11538:-88.70671",
+      "name": "Santa Cruz Village",
+      "place": "village",
+      "population": 0,
+      "lon": -88.70670731666667,
+      "lat": 18.1153776,
+      "home_tile_id": "-888_181",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:17.18767:-89.07201",
+      "name": "Santa Familia",
+      "place": "village",
+      "population": 0,
+      "lon": -89.0720139,
+      "lat": 17.1876652,
+      "home_tile_id": "-891_171",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:17.09202:-88.6119",
+      "name": "Santa Marta",
+      "place": "village",
+      "population": 0,
+      "lon": -88.6118965,
+      "lat": 17.0920157,
+      "home_tile_id": "-887_170",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:17.97035:-88.38441",
+      "name": "Santa Martha",
+      "place": "village",
+      "population": 0,
+      "lon": -88.3844129,
+      "lat": 17.9703527,
+      "home_tile_id": "-884_179",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:16.66437:-88.45804",
+      "name": "Santa Rosa",
+      "place": "village",
+      "population": 0,
+      "lon": -88.4580377,
+      "lat": 16.664373,
+      "home_tile_id": "-885_166",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:16.1358:-89.05335",
+      "name": "Santa Teresa",
+      "place": "village",
+      "population": 0,
+      "lon": -89.0533549,
+      "lat": 16.1357952,
+      "home_tile_id": "-891_161",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:16.96911:-88.27025",
+      "name": "Sarawee",
+      "place": "village",
+      "population": 0,
+      "lon": -88.2702541,
+      "lat": 16.9691084,
+      "home_tile_id": "-883_169",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:16.56745:-88.36576",
+      "name": "Seine Bight",
+      "place": "village",
+      "population": 0,
+      "lon": -88.3657569,
+      "lat": 16.5674492,
+      "home_tile_id": "-884_165",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:16.57507:-88.36662",
+      "name": "Seine Bight",
+      "place": "village",
+      "population": 0,
+      "lon": -88.36661781220931,
+      "lat": 16.57506690901163,
+      "home_tile_id": "-884_165",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:17.9074:-88.66015",
+      "name": "Shipyard Colony",
+      "place": "village",
+      "population": 0,
+      "lon": -88.66015064062499,
+      "lat": 17.9073989,
+      "home_tile_id": "-887_179",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:16.88494:-88.33645",
+      "name": "Silk Grass",
+      "place": "village",
+      "population": 0,
+      "lon": -88.3364461,
+      "lat": 16.8849414,
+      "home_tile_id": "-884_168",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:16.27985:-88.89013",
+      "name": "Silver Creek",
+      "place": "village",
+      "population": 0,
+      "lon": -88.8901321,
+      "lat": 16.2798479,
+      "home_tile_id": "-889_162",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:16.82093:-88.32386",
+      "name": "Sittee River",
+      "place": "village",
+      "population": 0,
+      "lon": -88.3238578,
+      "lat": 16.8209295,
+      "home_tile_id": "-884_168",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:17.09202:-88.63654",
+      "name": "St. Margaret's",
+      "place": "village",
+      "population": 0,
+      "lon": -88.6365358,
+      "lat": 17.0920212,
+      "home_tile_id": "-887_170",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:17.51544:-88.58686",
+      "name": "St. Paul's Bank",
+      "place": "village",
+      "population": 0,
+      "lon": -88.5868587,
+      "lat": 17.5154395,
+      "home_tile_id": "-886_175",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:16.04019:-89.03079",
+      "name": "Sunday Wood",
+      "place": "village",
+      "population": 0,
+      "lon": -89.0307859,
+      "lat": 16.0401935,
+      "home_tile_id": "-891_160",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:17.22873:-88.86015",
+      "name": "Teakettle",
+      "place": "village",
+      "population": 0,
+      "lon": -88.86014632261904,
+      "lat": 17.228734517857145,
+      "home_tile_id": "-889_172",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:18.02783:-88.56143",
+      "name": "Tower Hill",
+      "place": "village",
+      "population": 0,
+      "lon": -88.5614335,
+      "lat": 18.027827,
+      "home_tile_id": "-886_180",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:18.02843:-88.56052",
+      "name": "Tower Hill",
+      "place": "village",
+      "population": 0,
+      "lon": -88.56051695666666,
+      "lat": 18.028430696666664,
+      "home_tile_id": "-886_180",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:18.09846:-88.56115",
+      "name": "Trial Farm",
+      "place": "village",
+      "population": 0,
+      "lon": -88.561146,
+      "lat": 18.098457,
+      "home_tile_id": "-886_180",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:18.02599:-88.68443",
+      "name": "Trinidad",
+      "place": "village",
+      "population": 0,
+      "lon": -88.684429,
+      "lat": 18.0259934,
+      "home_tile_id": "-887_180",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:18.02739:-88.68429",
+      "name": "Trinidad",
+      "place": "village",
+      "population": 0,
+      "lon": -88.68428842727272,
+      "lat": 18.0273899,
+      "home_tile_id": "-887_180",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:16.51529:-88.63577",
+      "name": "Trio",
+      "place": "village",
+      "population": 0,
+      "lon": -88.6357675,
+      "lat": 16.5152904,
+      "home_tile_id": "-887_165",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:17.21954:-88.94197",
+      "name": "Unitedville Village",
+      "place": "village",
+      "population": 0,
+      "lon": -88.94197350499999,
+      "lat": 17.2195351375,
+      "home_tile_id": "-890_172",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:16.17236:-88.89682",
+      "name": "Yemeri Grove",
+      "place": "village",
+      "population": 0,
+      "lon": -88.8968162,
+      "lat": 16.1723564,
+      "home_tile_id": "-889_161",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:18.09154:-88.63842",
+      "name": "Yo Creek",
+      "place": "village",
+      "population": 0,
+      "lon": -88.6384176,
+      "lat": 18.0915394,
+      "home_tile_id": "-887_180",
+      "region_id": "belize"
+    },
+    {
+      "id": "village:17.26975:-88.6208",
+      "name": "Émeri",
+      "place": "village",
+      "population": 0,
+      "lon": -88.62080443636364,
+      "lat": 17.26974959090909,
+      "home_tile_id": "-887_172",
+      "region_id": "belize"
+    },
+    {
+      "id": "hamlet:17.27042:-88.61922",
+      "name": "Émeri",
+      "place": "hamlet",
+      "population": 0,
+      "lon": -88.6192189,
+      "lat": 17.2704227,
+      "home_tile_id": "-887_172",
+      "region_id": "belize"
+    }
+  ]
+}
