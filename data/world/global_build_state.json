@@ -24,17 +24,18 @@
     "albania": 8,
     "algeria": 8,
     "angola": 64,
-    "argentina": 8
+    "argentina": 8,
+    "armenia": 8
   },
   "completed_regions": [
     "andorra",
     "antarctica"
   ],
-  "last_updated_utc": "2026-12-02T11:00:16.952620+00:00",
+  "last_updated_utc": "2026-12-03T12:58:12.015812+00:00",
   "last_batch": {
-    "region_id": "argentina",
+    "region_id": "armenia",
     "start": 0,
     "processed": 8,
-    "total_tiles": 4093
+    "total_tiles": 310
   }
 }
