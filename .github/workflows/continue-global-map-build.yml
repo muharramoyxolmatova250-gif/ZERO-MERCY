@@ -1,42 +1,6 @@
-name: Continue ZERO MERCY global map build
-
+# Legacy main-branch continuation disabled; world-build owns batch retries and dispatch.
 on:
-  workflow_run:
-    workflows: ["Build global ZERO MERCY country tiles"]
-    types: [completed]
+  workflow_dispatch:
 
 permissions:
-  actions: write
   contents: read
-
-jobs:
-  continue:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Continue from the actual world-build branch cursor
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GH_REPO: ${{ github.repository }}
-          BUILD_BRANCH: world-build
-          PREVIOUS_SHA: ${{ github.event.workflow_run.head_sha }}
-          RUN_ID: ${{ github.event.workflow_run.id }}
-          CONCLUSION: ${{ github.event.workflow_run.conclusion }}
-        run: |
-          set -euo pipefail
-          current_sha="$(git ls-remote "https://github.com/$GH_REPO.git" "refs/heads/$BUILD_BRANCH" | cut -f1)"
-          if [ "$CONCLUSION" = "success" ]; then
-            if [ -z "$current_sha" ] || [ "$current_sha" = "$PREVIOUS_SHA" ]; then
-              echo "No new world-build commit; no verified tile progress to continue."
-              exit 0
-            fi
-            echo "Verified world-build progress: $PREVIOUS_SHA -> $current_sha"
-            gh workflow run build-global-country-tiles.yml --repo "$GH_REPO" --ref "$BUILD_BRANCH" -f tile_count=64
-            exit 0
-          fi
-          jobs_json="$(gh api "repos/$GH_REPO/actions/runs/$RUN_ID/jobs")"
-          if echo "$jobs_json" | jq -e '.jobs[] | select(.conclusion == "timed_out" or any(.steps[]?; .conclusion == "cancelled"))' >/dev/null; then
-            echo "A batch was interrupted. Resume the saved cursor using the full 64-tile batch."
-            gh workflow run build-global-country-tiles.yml --repo "$GH_REPO" --ref "$BUILD_BRANCH" -f tile_count=64
-          else
-            echo "Run ended for another reason; not retrying automatically."
-          fi
