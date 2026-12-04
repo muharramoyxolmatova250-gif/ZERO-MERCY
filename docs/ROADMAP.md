@@ -58,3 +58,34 @@ The full vision is a long-term target. Each stage must become testable before th
 
 ## Definition of done
 A milestone is complete only when its feature exists in the repository, runs in the target engine, has been tested, and its limitations are documented.
+
+
+## Visual realism standard — ZERO MERCY
+
+The visual target is a high-end, grounded military-action presentation comparable in overall realism ambition to leading modern AAA shooters, while keeping ZERO MERCY's own cyberpunk identity and original assets. This is a target, not a claim that the current prototype already meets it.
+
+### Characters
+- Replace all capsule/blockout actors with original, production-quality human meshes and anatomically plausible proportions.
+- Use detailed facial materials, layered skin roughness, believable eyes, hair, clothing folds, stitching, wear and dirt.
+- Build a full-body animation set: locomotion, starts/stops, turns, crouch, prone, vaulting, weapon handling, hit reactions and contextual interactions.
+- Use IK for feet, hands and weapon contact; avoid sliding feet and floating props.
+- Add facial animation and dialogue lip-sync where story scenes require it.
+
+### Weapons and combat presentation
+- Create original, correctly proportioned weapon models with physically based metal, polymer, wood and glass materials.
+- Model moving mechanisms and animate reloads, charging, recoil, magazine handling and weapon transitions as coherent hand-authored sequences.
+- Ensure hands remain attached to grips and controls; use socket/IK alignment and contact checks.
+- Add restrained muzzle flash, smoke, casing ejection, impact response, sound and camera feedback; effects must remain readable and performant.
+
+### World, lighting and camera
+- Use physically based materials, high-quality baked/real-time lighting as appropriate, contact shadows, reflection probes or screen-space alternatives, volumetric atmosphere where affordable, and weather/time-of-day variation.
+- Use geometry and texture LODs, occlusion culling, impostors and region streaming so distant world detail does not consume near-field budgets.
+- Keep a cinematic high-end preset, but provide scalable presets and dynamic resolution for lower-end hardware. A 9K output target is optional and hardware-dependent, never a baseline requirement.
+- Validate visual quality with repeatable in-engine scenes, frame-time captures, memory budgets and screenshots on target hardware.
+
+### Acceptance gates
+- No placeholder capsule characters or primitive weapons in a milestone marked production-ready.
+- Character locomotion and weapon animations pass visual contact/foot-sliding checks.
+- Materials and lighting are reviewed in daylight, night, rain and interior test scenes.
+- Performance is measured at defined hardware tiers before raising default quality.
+- Use original or properly licensed models, textures, animations and audio; do not copy proprietary game assets.
