@@ -18,6 +18,8 @@ def main() -> int:
     p.add_argument("--start", type=int, default=0)
     p.add_argument("--count", type=int, default=32)
     p.add_argument("--force", action="store_true")
+    p.add_argument("--target-tiles-per-hour", type=float, default=270000.0,
+                   help="Print an explicit PASS/FAIL against the required end-to-end OSM tile rate.")
     p.add_argument("--workers", type=int, default=max(1, min(4, os.cpu_count() or 2)),
                    help="Concurrent GeoJSON exports; defaults to a CPU-aware limit.")
     p.add_argument("--strategy", choices=("simple", "smart", "complete_ways"), default="simple",
@@ -118,7 +120,11 @@ def main() -> int:
     effective_rate = completed / total_seconds * 3600.0 if total_seconds > 0 else 0.0
     print(f"GeoJSON export stage: {export_seconds:.1f}s; {rate:.1f} tiles/hour.")
     print(f"OSM end-to-end throughput: {effective_rate:.1f} newly built tiles/hour "
-          f"(extraction + export: {total_seconds:.1f}s).", flush=True)
+          f"(extraction + export: {total_seconds:.3f}s).", flush=True)
+    target_pass = effective_rate >= a.target_tiles_per_hour
+    print(f"REQUIRED_RATE: {a.target_tiles_per_hour:.0f} tiles/hour; "
+          f"MEASURED_RATE: {effective_rate:.1f}; "
+          f"TARGET_RESULT: {'PASS' if target_pass else 'FAIL'}", flush=True)
     print(f"Batch complete: {completed} new tiles; {len(selected) - len(pending)} already present.")
     return 0
 
