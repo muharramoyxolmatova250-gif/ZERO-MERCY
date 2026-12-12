@@ -94,7 +94,7 @@ jobs:
           python tools/geodata/select_global_country_batch.py \
             --region-id "$INPUT_REGION_ID" --tile-start "$INPUT_TILE_START" \
             --tile-count "$INPUT_TILE_COUNT" --output "$GITHUB_OUTPUT"
-          if grep -q '^has_work=true      - name: Restore cached country PBF
+          echo "ZERO_MERCY_BATCH_STARTED=$(date +%s)" >> "$GITHUB_ENV"      - name: Restore cached country PBF
         if: steps.select.outputs.has_work == 'true'
         uses: actions/cache/restore@v4
         with:
