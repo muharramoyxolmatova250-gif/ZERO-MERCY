@@ -112,7 +112,7 @@ jobs:
           elapsed=$((ended - started))
           echo "PBF_DOWNLOAD_SECONDS=$elapsed"
           if [ "$elapsed" -gt 0 ]; then
-            awk -v s="$elapsed" 'BEGIN { printf "PBF download stage: %.1f minutes; %.1f seconds per minute.\\n", s/60, s/60 }'
+            awk -v s="$elapsed" 'BEGIN { printf "PBF download stage: %.1f minutes; %.1f seconds per minute.\n", s/60, s/60 }'
           fi
       - name: Cache country PBF for following batches
         if: steps.select.outputs.has_work == 'true'
@@ -224,15 +224,18 @@ jobs:
         if: steps.select.outputs.has_work == 'true'
         env:
           TILE_COUNT: ${{ steps.select.outputs.tile_count }}
+          TILE_START: ${{ steps.select.outputs.tile_start }}
+          PLAN_PATH: data/world/tile_jobs/${{ steps.select.outputs.safe_region }}.json
           TARGET_TILES_PER_HOUR: '270000'
         run: |
           ended=$(date +%s)
           elapsed=$((ended - ZERO_MERCY_BATCH_STARTED))
           if [ "$elapsed" -le 0 ]; then elapsed=1; fi
-          awk -v n="$TILE_COUNT" -v s="$elapsed" -v target="$TARGET_TILES_PER_HOUR" 'BEGIN {
+          actual_tiles=$(python -c 'import json,os; p=json.load(open(os.environ["PLAN_PATH"])); print(max(0,min(int(os.environ["TILE_COUNT"]),len(p.get("tiles",[]))-int(os.environ["TILE_START"]))))')
+          awk -v n="$actual_tiles" -v s="$elapsed" -v target="$TARGET_TILES_PER_HOUR" 'BEGIN {
             rate=n*3600/s
-            printf "FULL_PIPELINE_SECONDS: %d\\nFULL_PIPELINE_TILES: %d\\nFULL_PIPELINE_RATE: %.1f tiles/hour\\nREQUIRED_RATE: %.0f tiles/hour\\n", s, n, rate, target
-            printf "FULL_PIPELINE_RESULT: %s\\n", (rate >= target ? "PASS" : "FAIL")
+            printf "FULL_PIPELINE_SECONDS: %d\nFULL_PIPELINE_TILES: %d\nFULL_PIPELINE_RATE: %.1f tiles/hour\nREQUIRED_RATE: %.0f tiles/hour\n", s, n, rate, target
+            printf "FULL_PIPELINE_RESULT: %s\n", (rate >= target ? "PASS" : "FAIL")
           }'
       - name: Commit verified country tiles and progress
         if: steps.select.outputs.has_work == 'true'
@@ -253,7 +256,7 @@ jobs:
           else
             git restore data/world/global_regions.json data/world/global_country_queue.json
             git clean -fd
-            printf "%s %s %s\\n" "$SAFE_REGION" "$TILE_START" "$TILE_COUNT" > data/world/build-continue.txt
+            printf "%s %s %s\n" "$SAFE_REGION" "$TILE_START" "$TILE_COUNT" > data/world/build-continue.txt
             git add data/world/build-continue.txt
             git commit -m "Build verified global OSM tiles for $SAFE_REGION"
             branch="$BUILD_BRANCH"
@@ -296,7 +299,7 @@ jobs:
           elapsed=$((ended - started))
           echo "PBF_DOWNLOAD_SECONDS=$elapsed"
           if [ "$elapsed" -gt 0 ]; then
-            awk -v s="$elapsed" 'BEGIN { printf "PBF download stage: %.1f minutes; %.1f seconds per minute.\\n", s/60, s/60 }'
+            awk -v s="$elapsed" 'BEGIN { printf "PBF download stage: %.1f minutes; %.1f seconds per minute.\n", s/60, s/60 }'
           fi
       - name: Cache country PBF for following batches
         if: steps.select.outputs.has_work == 'true'
@@ -423,7 +426,7 @@ jobs:
           else
             git restore data/world/global_regions.json data/world/global_country_queue.json
             git clean -fd
-            printf "%s %s %s\\n" "$SAFE_REGION" "$TILE_START" "$TILE_COUNT" > data/world/build-continue.txt
+            printf "%s %s %s\n" "$SAFE_REGION" "$TILE_START" "$TILE_COUNT" > data/world/build-continue.txt
             git add data/world/build-continue.txt
             git commit -m "Build verified global OSM tiles for $SAFE_REGION"
             branch="$BUILD_BRANCH"
