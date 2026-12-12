@@ -37,6 +37,7 @@ def main() -> int:
         return 0
 
     pending = []
+    extract_pending = []
     for tile in selected:
         pbf = ROOT / tile["pbf_output"]
         geo = ROOT / tile["geojson_output"]
@@ -47,18 +48,28 @@ def main() -> int:
             continue
         west, south, east, north = tile["bbox"]
         temp_pbf = pbf.with_name(pbf.stem + ".part.osm.pbf")
-        pending.append({"tile": tile, "pbf": pbf, "geo": geo, "temp_pbf": temp_pbf,
-                        "extract": {"output": temp_pbf.name,
-                                    "bbox": [west, south, east, north],
-                                    "description": str(tile["id"])}})
+        item = {"tile": tile, "pbf": pbf, "geo": geo, "temp_pbf": temp_pbf}
+        # A completed .osm.pbf is an expensive checkpoint. If a previous run
+        # was stopped during GeoJSON export, reuse it instead of rescanning the
+        # entire country PBF for this tile batch.
+        if pbf.is_file() and pbf.stat().st_size > 0 and not a.force:
+            item["reused_pbf"] = True
+            print(f"Reuse completed OSM extract {pbf}")
+        else:
+            item["reused_pbf"] = False
+            item["extract"] = {"output": temp_pbf.name,
+                               "bbox": [west, south, east, north],
+                               "description": str(tile["id"])}
+            extract_pending.append(item)
+        pending.append(item)
 
     batch_started = time.perf_counter()
     extract_started = time.perf_counter()
-    if pending:
-        output_dir = pending[0]["pbf"].parent
+    if extract_pending:
+        output_dir = extract_pending[0]["pbf"].parent
         config_path = output_dir / f"{plan.get('region', 'region')}.extracts.json"
         config = {"directory": str(output_dir.resolve()),
-                  "extracts": [item["extract"] for item in pending]}
+                  "extracts": [item["extract"] for item in extract_pending]}
         config_path.write_text(json.dumps(config, indent=2), encoding="utf-8")
         try:
             # Osmium reads the source once per strategy pass, not once per tile.
@@ -67,14 +78,17 @@ def main() -> int:
             config_path.unlink(missing_ok=True)
 
     extract_seconds = time.perf_counter() - extract_started
-    print(f"OSM extraction stage: {extract_seconds:.1f}s for {len(pending)} pending tiles.",
+    print(f"OSM extraction stage: {extract_seconds:.1f}s for {len(extract_pending)} newly extracted tiles; "
+          f"{len(pending) - len(extract_pending)} completed extracts reused.",
           flush=True)
 
     def export_one(item: dict) -> tuple[str, Path, int]:
         tile, pbf, geo, temp_pbf = item["tile"], item["pbf"], item["geo"], item["temp_pbf"]
-        if not temp_pbf.is_file() or temp_pbf.stat().st_size < 2:
-            raise RuntimeError(f"Osmium did not create tile extract: {temp_pbf}")
-        temp_pbf.replace(pbf)
+        source_pbf = pbf if item.get("reused_pbf") else temp_pbf
+        if not source_pbf.is_file() or source_pbf.stat().st_size < 2:
+            raise RuntimeError(f"Osmium did not create tile extract: {source_pbf}")
+        if source_pbf != pbf:
+            source_pbf.replace(pbf)
         geo_tmp = geo.with_name(geo.stem + ".part.geojson")
         subprocess.run(["osmium", "export", str(pbf), "-o", str(geo_tmp), "--overwrite"], check=True)
         if not geo_tmp.is_file() or geo_tmp.stat().st_size < 2:
