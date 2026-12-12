@@ -19,7 +19,7 @@ def main() -> int:
     p.add_argument("--count", type=int, default=32)
     p.add_argument("--force", action="store_true")
     p.add_argument("--target-tiles-per-hour", type=float, default=270000.0,
-                   help="Print an explicit PASS/FAIL against the required end-to-end OSM tile rate.")
+                   help="Print PASS/FAIL for OSM extraction plus GeoJSON export only; excludes PBF download, planning, DEM and validation.")
     p.add_argument("--workers", type=int, default=max(1, min(4, os.cpu_count() or 2)),
                    help="Concurrent GeoJSON exports; defaults to a CPU-aware limit.")
     p.add_argument("--strategy", choices=("simple", "smart", "complete_ways"), default="simple",
