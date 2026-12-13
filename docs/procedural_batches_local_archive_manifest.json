@@ -9,12 +9,8 @@
     "total_tiles": 6480000
   },
   "batch_size": 256,
-  "generated_batches": 343,
-  "generated_tiles": 87808,
-  "tile_id_range_inclusive": [
-    0,
-    87807
-  ],
+  "generated_batches": 0,
+  "generated_tiles": 0,
   "data_provenance": "FICTIONAL_PROCEDURAL_GAME_DATA_NOT_REAL_OSM_OR_MEASURED_DEM",
   "world_style": {
     "setting": "cyberpunk",
@@ -29,17 +25,7 @@
     "street props including terminals, drone docks, billboards, cameras and lighting",
     "synthetic gameplay terrain descriptors"
   ],
-  "archives_in_chat_library": [
-    "/ZERO-MERCY/procedural-batches-00000.zip",
-    "/ZERO-MERCY/procedural-batches-00001.zip",
-    "/ZERO-MERCY/procedural-batches-00002.zip",
-    "/ZERO-MERCY/procedural-batches-00003-to-00022.zip",
-    "/ZERO-MERCY/procedural-batches-00023-to-00042.zip",
-    "/ZERO-MERCY/procedural-batches-00043-to-00142.zip",
-    "/ZERO-MERCY/procedural-batches-00143-to-00242.zip",
-    "/ZERO-MERCY/procedural-batches-00243-to-00342.zip"
-  ],
-  "note": "The 87,808 earlier CSV index shards were deleted. This commit adds a detailed fictional cyberpunk tile generator that can generate gameplay data in 256-tile batches on demand. It is not real OSM or measured DEM. The 9K profile specifies intended rendering/material quality; it does not itself create 8192px texture assets. Batch export, runtime rendering integration, performance benchmarking and validation remain pending.",
+  "note": "The former 87,808 CSV index rows were deleted. A detailed fictional cyberpunk tile generator is committed and can produce 256-tile JSON batches on demand, but no new batch has yet been generated, exported, validated or integrated into Godot. The generator creates dense futuristic roads and buildings, sparse trees and street props. This is fictional gameplay data, not real OSM or measured DEM. The 9K profile is a rendering target, not a set of completed 8192px textures.",
   "github_files": {
     "tile_provider": "scripts/world/procedural_tile_provider.gd",
     "batch_exporter": "tools/world/export_procedural_batches.gd",
