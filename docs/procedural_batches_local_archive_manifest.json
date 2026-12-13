@@ -1,7 +1,7 @@
 {
   "project": "ZERO MERCY",
   "dataset": "procedural-cyberpunk-world-placeholder-batches",
-  "status": "generated-locally-and-archived-in-chat-library; tile payload ZIPs are not committed to GitHub",
+  "status": "generator-and-batch-exporter-committed; 87,808-tile payloads are not yet committed",
   "grid": {
     "columns": 3600,
     "rows": 1800,
@@ -11,7 +11,10 @@
   "batch_size": 256,
   "generated_batches": 343,
   "generated_tiles": 87808,
-  "tile_id_range_inclusive": [0, 87807],
+  "tile_id_range_inclusive": [
+    0,
+    87807
+  ],
   "data_provenance": "SYNTHETIC_PROCEDURAL_GAME_DATA_NOT_REAL_OSM_OR_DEM",
   "world_style": {
     "setting": "cyberpunk",
@@ -33,5 +36,10 @@
     "/ZERO-MERCY/procedural-batches-00143-to-00242.zip",
     "/ZERO-MERCY/procedural-batches-00243-to-00342.zip"
   ],
-  "note": "GitHub stores this manifest and the procedural generator source. ZIP tile payloads are backed up in ChatGPT Library, not uploaded to GitHub. The generated terrain, roads and buildings are synthetic placeholders, not actual OSM extracts or measured DEM."
+  "note": "The repository contains deterministic Godot code to generate and export the 87,808-tile range as JSON batches. The pre-generated ZIP payloads remain in ChatGPT Library and are not themselves committed to GitHub. Generated terrain, roads and buildings are synthetic placeholders, not actual OSM extracts or measured DEM.",
+  "github_files": {
+    "tile_provider": "scripts/world/procedural_tile_provider.gd",
+    "batch_exporter": "tools/world/export_procedural_batches.gd",
+    "exporter_commit": "cf08667116918d68ea4c0fa7e6f0fa64cf76e722"
+  }
 }
