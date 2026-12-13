@@ -18,6 +18,8 @@ def main() -> int:
     p.add_argument("--start", type=int, default=0)
     p.add_argument("--count", type=int, default=32)
     p.add_argument("--force", action="store_true")
+    p.add_argument("--phase", choices=("all", "extract", "export"), default="all",
+                   help="Separate durable PBF extraction from GeoJSON export for restartable batches.")
     p.add_argument("--target-tiles-per-hour", type=float, default=270000.0,
                    help="Print PASS/FAIL for OSM extraction plus GeoJSON export only; excludes PBF download, planning, DEM and validation.")
     p.add_argument("--workers", type=int, default=max(1, min(4, os.cpu_count() or 2)),
@@ -54,7 +56,12 @@ def main() -> int:
         # A completed .osm.pbf is an expensive checkpoint. If a previous run
         # was stopped during GeoJSON export, reuse it instead of rescanning the
         # entire country PBF for this tile batch.
-        if pbf.is_file() and pbf.stat().st_size > 0 and not a.force:
+        if a.phase == "export":
+            if not pbf.is_file() or pbf.stat().st_size < 2:
+                raise RuntimeError(f"Missing prepared PBF for export phase: {pbf}")
+            item["reused_pbf"] = True
+            print(f"Export prepared OSM extract {pbf}")
+        elif pbf.is_file() and pbf.stat().st_size > 0 and not a.force:
             item["reused_pbf"] = True
             print(f"Reuse completed OSM extract {pbf}")
         else:
@@ -83,6 +90,13 @@ def main() -> int:
     print(f"OSM extraction stage: {extract_seconds:.1f}s for {len(extract_pending)} newly extracted tiles; "
           f"{len(pending) - len(extract_pending)} completed extracts reused.",
           flush=True)
+    if a.phase == "extract":
+        missing = [str(item["pbf"]) for item in pending
+                   if not item["pbf"].is_file() or item["pbf"].stat().st_size < 2]
+        if missing:
+            raise RuntimeError(f"Extraction phase did not produce {len(missing)} PBF files.")
+        print(f"EXTRACTION_CHECKPOINT_READY: {len(pending)} tile PBF files are complete.", flush=True)
+        return 0
 
     def export_one(item: dict) -> tuple[str, Path, int]:
         tile, pbf, geo, temp_pbf = item["tile"], item["pbf"], item["geo"], item["temp_pbf"]
