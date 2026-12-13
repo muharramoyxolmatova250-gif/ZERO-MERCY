@@ -1,7 +1,7 @@
 {
   "project": "ZERO MERCY",
   "dataset": "fictional-cyberpunk-gameplay-world",
-  "status": "generator committed; tile batches are generated on demand and not yet exported or validated",
+  "status": "2,560 fictional cyberpunk gameplay tiles generated locally and validated; Godot runtime integration pending",
   "grid": {
     "columns": 3600,
     "rows": 1800,
@@ -9,8 +9,8 @@
     "total_tiles": 6480000
   },
   "batch_size": 256,
-  "generated_batches": 0,
-  "generated_tiles": 0,
+  "generated_batches": 10,
+  "generated_tiles": 2560,
   "data_provenance": "FICTIONAL_PROCEDURAL_GAME_DATA_NOT_REAL_OSM_OR_MEASURED_DEM",
   "world_style": {
     "setting": "cyberpunk",
@@ -25,7 +25,7 @@
     "street props including terminals, drone docks, billboards, cameras and lighting",
     "synthetic gameplay terrain descriptors"
   ],
-  "note": "The former 87,808 CSV index rows were deleted. A detailed fictional cyberpunk tile generator is committed and can produce 256-tile JSON batches on demand, but no new batch has yet been generated, exported, validated or integrated into Godot. The generator creates dense futuristic roads and buildings, sparse trees and street props. This is fictional gameplay data, not real OSM or measured DEM. The 9K profile is a rendering target, not a set of completed 8192px textures.",
+  "note": "The first 10 batches (2,560 tiles, IDs 0–2559) have been generated locally as gzip-compressed JSON and validated. The dataset is fictional procedural gameplay content, not real OSM or measured DEM. The 9K profile is a visual target only; final high-resolution texture assets and Godot rendering integration remain pending. The archive is local and has not been uploaded to GitHub.",
   "github_files": {
     "tile_provider": "scripts/world/procedural_tile_provider.gd",
     "batch_exporter": "tools/world/export_procedural_batches.gd",
@@ -33,5 +33,21 @@
     "cyberpunk_tile_generator": "tools/geodata/build_cyberpunk_game_tiles.py",
     "cyberpunk_generator_commit": "1ee6ff9c528e1b6ae8697948e7ab9b798dbaf059"
   },
-  "github_tile_index": null
+  "github_tile_index": null,
+  "tile_id_range_inclusive": [
+    0,
+    2559
+  ],
+  "local_generated_archive": {
+    "filename": "ZERO_MERCY_cyberpunk_batches_00000-00009.zip",
+    "tiles": 2560,
+    "batches": 10,
+    "tile_id_range": [
+      0,
+      2559
+    ],
+    "sha256": "d4a448afe40f36449109051f3108fe085b7af2ad267f20ccdcd670db1a9ef0ba",
+    "validation": "PASS — 10 gzip JSON batches decompressed; tile counts and sequential IDs checked",
+    "storage": "created in the assistant working environment; not uploaded to GitHub"
+  }
 }
