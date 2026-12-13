@@ -1,7 +1,7 @@
 {
   "project": "ZERO MERCY",
-  "dataset": "procedural-world-placeholder-batches",
-  "status": "generated-locally-and-archived-in-chat-library; not committed as tile payloads to this repository",
+  "dataset": "procedural-cyberpunk-world-placeholder-batches",
+  "status": "generated-locally-and-archived-in-chat-library; tile payload ZIPs are not committed to GitHub",
   "grid": {
     "columns": 3600,
     "rows": 1800,
@@ -9,13 +9,15 @@
     "total_tiles": 6480000
   },
   "batch_size": 256,
-  "generated_batches": 143,
-  "generated_tiles": 36608,
-  "tile_id_range_inclusive": [
-    0,
-    36607
-  ],
+  "generated_batches": 343,
+  "generated_tiles": 87808,
+  "tile_id_range_inclusive": [0, 87807],
   "data_provenance": "SYNTHETIC_PROCEDURAL_GAME_DATA_NOT_REAL_OSM_OR_DEM",
+  "world_style": {
+    "setting": "cyberpunk",
+    "priority": "dense futuristic urban environments, megacities, elevated roads, tunnels, towers, neon infrastructure and industrial complexes",
+    "nature": "sparse and secondary"
+  },
   "contents": [
     "synthetic 5x5 height samples per tile",
     "procedural road seeds",
@@ -27,7 +29,9 @@
     "/ZERO-MERCY/procedural-batches-00002.zip",
     "/ZERO-MERCY/procedural-batches-00003-to-00022.zip",
     "/ZERO-MERCY/procedural-batches-00023-to-00042.zip",
-    "/ZERO-MERCY/procedural-batches-00043-to-00142.zip"
+    "/ZERO-MERCY/procedural-batches-00043-to-00142.zip",
+    "/ZERO-MERCY/procedural-batches-00143-to-00242.zip",
+    "/ZERO-MERCY/procedural-batches-00243-to-00342.zip"
   ],
-  "note": "These archives are saved in the user's ChatGPT Library. The GitHub commit stores this manifest only; the binary ZIP archives themselves have not been uploaded to GitHub."
+  "note": "GitHub stores this manifest and the procedural generator source. ZIP tile payloads are backed up in ChatGPT Library, not uploaded to GitHub. The generated terrain, roads and buildings are synthetic placeholders, not actual OSM extracts or measured DEM."
 }
