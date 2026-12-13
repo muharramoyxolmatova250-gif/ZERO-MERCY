@@ -162,6 +162,12 @@ jobs:
           elapsed=$((ended - started))
           echo "PLAN_AND_INDEX_SECONDS=$elapsed"
           echo "Plan/index stage: $((elapsed / 60)) min $((elapsed % 60)) sec."
+      - name: Restore completed tile outputs for this batch
+        if: steps.select.outputs.has_work == 'true'
+        uses: actions/cache/restore@v4
+        with:
+          path: data/osm/tiles/${{ steps.select.outputs.safe_region }}/
+          key: zero-mercy-tile-outputs-v1-${{ steps.select.outputs.safe_region }}-${{ steps.select.outputs.tile_start }}-${{ steps.select.outputs.tile_count }}
       - name: Process bounded tile batch
         if: steps.select.outputs.has_work == 'true'
         env:
@@ -171,6 +177,13 @@ jobs:
         run: |
           python tools/geodata/process_region_tiles.py "data/osm/pbf/$SAFE_REGION.osm.pbf" \
             "data/world/tile_jobs/$SAFE_REGION.json" --start "$TILE_START" --count "$TILE_COUNT"
+      - name: Cache completed tile outputs before terrain work
+        if: steps.select.outputs.has_work == 'true'
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          path: data/osm/tiles/${{ steps.select.outputs.safe_region }}/
+          key: zero-mercy-tile-outputs-v1-${{ steps.select.outputs.safe_region }}-${{ steps.select.outputs.tile_start }}-${{ steps.select.outputs.tile_count }}
       - name: Build cropped global terrain batch
         if: steps.select.outputs.has_work == 'true'
         env:
