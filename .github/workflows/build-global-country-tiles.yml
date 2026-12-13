@@ -168,7 +168,34 @@ jobs:
         with:
           path: data/osm/tiles/${{ steps.select.outputs.safe_region }}/
           key: zero-mercy-tile-outputs-v2-${{ steps.select.outputs.safe_region }}-${{ steps.select.outputs.tile_start }}-${{ steps.select.outputs.tile_count }}-${{ hashFiles('tools/geodata/process_region_tiles.py', 'tools/geodata/plan_region_tiles.py') }}
-      - name: Process bounded tile batch
+      - name: Restore prepared PBF tile extracts for this batch
+        if: steps.select.outputs.has_work == 'true'
+        uses: actions/cache/restore@v4
+        with:
+          path: data/osm/tmp/${{ steps.select.outputs.safe_region }}/
+          key: zero-mercy-tile-pbf-v1-${{ steps.select.outputs.safe_region }}-${{ steps.select.outputs.tile_start }}-${{ steps.select.outputs.tile_count }}-${{ hashFiles('tools/geodata/process_region_tiles.py', 'tools/geodata/plan_region_tiles.py') }}
+      - name: Extract and checkpoint tile PBF files
+        id: extract
+        if: steps.select.outputs.has_work == 'true'
+        env:
+          SAFE_REGION: ${{ steps.select.outputs.safe_region }}
+          TILE_START: ${{ steps.select.outputs.tile_start }}
+          TILE_COUNT: ${{ steps.select.outputs.tile_count }}
+        run: |
+          started=$(date +%s)
+          python tools/geodata/process_region_tiles.py "data/osm/pbf/$SAFE_REGION.osm.pbf" \
+            "data/world/tile_jobs/$SAFE_REGION.json" --start "$TILE_START" --count "$TILE_COUNT" --phase extract
+          ended=$(date +%s)
+          echo "elapsed_seconds=$((ended-started))" >> "$GITHUB_OUTPUT"
+          echo "PBF extraction checkpoint completed in $((ended-started)) seconds."
+      - name: Cache prepared tile PBF files
+        if: steps.select.outputs.has_work == 'true'
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          path: data/osm/tmp/${{ steps.select.outputs.safe_region }}/
+          key: zero-mercy-tile-pbf-v1-${{ steps.select.outputs.safe_region }}-${{ steps.select.outputs.tile_start }}-${{ steps.select.outputs.tile_count }}-${{ hashFiles('tools/geodata/process_region_tiles.py', 'tools/geodata/plan_region_tiles.py') }}
+      - name: Export checkpointed PBF files to GeoJSON
         if: steps.select.outputs.has_work == 'true'
         env:
           SAFE_REGION: ${{ steps.select.outputs.safe_region }}
@@ -176,7 +203,7 @@ jobs:
           TILE_COUNT: ${{ steps.select.outputs.tile_count }}
         run: |
           python tools/geodata/process_region_tiles.py "data/osm/pbf/$SAFE_REGION.osm.pbf" \
-            "data/world/tile_jobs/$SAFE_REGION.json" --start "$TILE_START" --count "$TILE_COUNT"
+            "data/world/tile_jobs/$SAFE_REGION.json" --start "$TILE_START" --count "$TILE_COUNT" --phase export
       - name: Cache completed tile outputs before terrain work
         if: steps.select.outputs.has_work == 'true'
         continue-on-error: true
