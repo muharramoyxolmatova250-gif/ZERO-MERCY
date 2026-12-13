@@ -167,7 +167,7 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: data/osm/tiles/${{ steps.select.outputs.safe_region }}/
-          key: zero-mercy-tile-outputs-v1-${{ steps.select.outputs.safe_region }}-${{ steps.select.outputs.tile_start }}-${{ steps.select.outputs.tile_count }}
+          key: zero-mercy-tile-outputs-v2-${{ steps.select.outputs.safe_region }}-${{ steps.select.outputs.tile_start }}-${{ steps.select.outputs.tile_count }}-${{ hashFiles('tools/geodata/process_region_tiles.py', 'tools/geodata/plan_region_tiles.py') }}
       - name: Process bounded tile batch
         if: steps.select.outputs.has_work == 'true'
         env:
@@ -183,7 +183,7 @@ jobs:
         uses: actions/cache/save@v4
         with:
           path: data/osm/tiles/${{ steps.select.outputs.safe_region }}/
-          key: zero-mercy-tile-outputs-v1-${{ steps.select.outputs.safe_region }}-${{ steps.select.outputs.tile_start }}-${{ steps.select.outputs.tile_count }}
+          key: zero-mercy-tile-outputs-v2-${{ steps.select.outputs.safe_region }}-${{ steps.select.outputs.tile_start }}-${{ steps.select.outputs.tile_count }}-${{ hashFiles('tools/geodata/process_region_tiles.py', 'tools/geodata/plan_region_tiles.py') }}
       - name: Build cropped global terrain batch
         if: steps.select.outputs.has_work == 'true'
         env:
