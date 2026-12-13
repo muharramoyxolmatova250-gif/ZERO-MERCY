@@ -1,7 +1,7 @@
 {
   "project": "ZERO MERCY",
-  "dataset": "procedural-cyberpunk-world-placeholder-batches",
-  "status": "planning-only; real OSM and DEM tile payload generation not yet completed",
+  "dataset": "fictional-cyberpunk-gameplay-world",
+  "status": "generator committed; tile batches are generated on demand and not yet exported or validated",
   "grid": {
     "columns": 3600,
     "rows": 1800,
@@ -15,16 +15,19 @@
     0,
     87807
   ],
-  "data_provenance": "SYNTHETIC_PROCEDURAL_GAME_DATA_NOT_REAL_OSM_OR_DEM",
+  "data_provenance": "FICTIONAL_PROCEDURAL_GAME_DATA_NOT_REAL_OSM_OR_MEASURED_DEM",
   "world_style": {
     "setting": "cyberpunk",
     "priority": "dense futuristic urban environments, megacities, elevated roads, tunnels, towers, neon infrastructure and industrial complexes",
     "nature": "sparse and secondary"
   },
   "contents": [
-    "synthetic 5x5 height samples per tile",
-    "procedural road seeds",
-    "procedural building seeds"
+    "deterministic fictional district classification",
+    "multi-lane roads, elevated motorways, tunnels and skybridges",
+    "detailed futuristic buildings with footprints, floors, facades, neon, holographic signs and rooftop structures",
+    "sparse ornamental cyberpunk trees",
+    "street props including terminals, drone docks, billboards, cameras and lighting",
+    "synthetic gameplay terrain descriptors"
   ],
   "archives_in_chat_library": [
     "/ZERO-MERCY/procedural-batches-00000.zip",
@@ -36,11 +39,13 @@
     "/ZERO-MERCY/procedural-batches-00143-to-00242.zip",
     "/ZERO-MERCY/procedural-batches-00243-to-00342.zip"
   ],
-  "note": "The earlier synthetic CSV tile-index shards were removed because they are not real OSM/DEM data and do not satisfy the ZERO MERCY world-map goal. The global 3600x1800 grid planner remains a coordinate/batch scheduler only. Real OSM roads/buildings and Copernicus DEM elevations must be acquired, clipped, validated and committed in 256-tile batches. No claim of completed real-data tiles.",
+  "note": "The 87,808 earlier CSV index shards were deleted. This commit adds a detailed fictional cyberpunk tile generator that can generate gameplay data in 256-tile batches on demand. It is not real OSM or measured DEM. The 9K profile specifies intended rendering/material quality; it does not itself create 8192px texture assets. Batch export, runtime rendering integration, performance benchmarking and validation remain pending.",
   "github_files": {
     "tile_provider": "scripts/world/procedural_tile_provider.gd",
     "batch_exporter": "tools/world/export_procedural_batches.gd",
-    "exporter_commit": "cf08667116918d68ea4c0fa7e6f0fa64cf76e722"
+    "exporter_commit": "cf08667116918d68ea4c0fa7e6f0fa64cf76e722",
+    "cyberpunk_tile_generator": "tools/geodata/build_cyberpunk_game_tiles.py",
+    "cyberpunk_generator_commit": "1ee6ff9c528e1b6ae8697948e7ab9b798dbaf059"
   },
   "github_tile_index": null
 }
