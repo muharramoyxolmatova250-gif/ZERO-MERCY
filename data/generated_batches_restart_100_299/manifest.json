@@ -1,0 +1,14 @@
+{
+  "project": "ZERO MERCY",
+  "batch_start": 100,
+  "batch_end": 299,
+  "batch_count": 200,
+  "tiles_per_batch": 256,
+  "tile_count": 51200,
+  "tile_id_start": 25600,
+  "tile_id_end": 76799,
+  "grid": "3600x1800 = 6,480,000 tiles",
+  "format": "10 JSONL shards, one deterministic tile descriptor per line",
+  "data_type": "fictional procedural cyberpunk gameplay descriptors; not real OSM or measured DEM",
+  "github_branch": "global-all-earth-batches"
+}
