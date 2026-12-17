@@ -8,7 +8,39 @@
   "tile_id_start": 76800,
   "tile_id_end": 102399,
   "grid": "3600x1800 = 6,480,000 tiles",
-  "format": "10 JSONL shards, one deterministic tile descriptor per line",
+  "format": "5 JSONL shards, one deterministic fictional cyberpunk tile descriptor per line",
   "data_type": "fictional procedural cyberpunk gameplay descriptors; not real OSM or measured DEM",
-  "github_branch": "global-all-earth-batches"
+  "github_branch": "global-all-earth-batches",
+  "shards": [
+    {
+      "path": "data/generated_batches_300_399/tiles_076800_081919.jsonl",
+      "tile_id_start": 76800,
+      "tile_id_end": 81919,
+      "tile_count": 5120
+    },
+    {
+      "path": "data/generated_batches_300_399/tiles_081920_087039.jsonl",
+      "tile_id_start": 81920,
+      "tile_id_end": 87039,
+      "tile_count": 5120
+    },
+    {
+      "path": "data/generated_batches_300_399/tiles_087040_092159.jsonl",
+      "tile_id_start": 87040,
+      "tile_id_end": 92159,
+      "tile_count": 5120
+    },
+    {
+      "path": "data/generated_batches_300_399/tiles_092160_097279.jsonl",
+      "tile_id_start": 92160,
+      "tile_id_end": 97279,
+      "tile_count": 5120
+    },
+    {
+      "path": "data/generated_batches_300_399/tiles_097280_102399.jsonl",
+      "tile_id_start": 97280,
+      "tile_id_end": 102399,
+      "tile_count": 5120
+    }
+  ]
 }
