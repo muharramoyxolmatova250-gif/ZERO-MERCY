@@ -1,0 +1,46 @@
+{
+  "project": "ZERO MERCY",
+  "batch_start": 400,
+  "batch_end": 499,
+  "batch_count": 100,
+  "tiles_per_batch": 256,
+  "tile_count": 25600,
+  "tile_id_start": 102400,
+  "tile_id_end": 127999,
+  "grid": "3600x1800 = 6,480,000 tiles",
+  "format": "5 JSONL shards, one deterministic fictional cyberpunk tile descriptor per line",
+  "data_type": "fictional procedural cyberpunk gameplay descriptors; not real OSM or measured DEM",
+  "github_branch": "global-all-earth-batches",
+  "shards": [
+    {
+      "path": "data/generated_batches_400_499/tiles_102400_107519.jsonl",
+      "tile_id_start": 102400,
+      "tile_id_end": 107519,
+      "tile_count": 5120
+    },
+    {
+      "path": "data/generated_batches_400_499/tiles_107520_112639.jsonl",
+      "tile_id_start": 107520,
+      "tile_id_end": 112639,
+      "tile_count": 5120
+    },
+    {
+      "path": "data/generated_batches_400_499/tiles_112640_117759.jsonl",
+      "tile_id_start": 112640,
+      "tile_id_end": 117759,
+      "tile_count": 5120
+    },
+    {
+      "path": "data/generated_batches_400_499/tiles_117760_122879.jsonl",
+      "tile_id_start": 117760,
+      "tile_id_end": 122879,
+      "tile_count": 5120
+    },
+    {
+      "path": "data/generated_batches_400_499/tiles_122880_127999.jsonl",
+      "tile_id_start": 122880,
+      "tile_id_end": 127999,
+      "tile_count": 5120
+    }
+  ]
+}
