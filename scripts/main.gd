@@ -127,7 +127,7 @@ func _start_region_streaming() -> void:
 	# Playable procedural global tile fallback; real OSM/DEM regions remain supported
 	# by RegionStreamer when a verified region index and source data are installed.
 	var streamer := Node3D.new()
-	streamer.name = "ProceduralEarthTileStreamer"
+	streamer.name = "EarthRegionStreamer"
 	streamer.set_script(load("res://scripts/world/procedural_earth_streamer.gd"))
 	add_child(streamer)
 
