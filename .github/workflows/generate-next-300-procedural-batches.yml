@@ -1,0 +1,35 @@
+name: Generate next 300 ZERO MERCY cyberpunk batches
+
+on:
+  push:
+    branches: [global-all-earth-batches]
+    paths:
+      - ".github/workflows/generate-next-300-procedural-batches.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: global-all-earth-batches
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Generate 300 deterministic 256-tile batches
+        run: |
+          python tools/geodata/build_zero_mercy_full_world.py \
+            --start-batch 143 --count 300 \
+            --out data/procedural_tiles/packed_batches_00143_00442
+          test "$(find data/procedural_tiles/packed_batches_00143_00442 -name 'batch_*.json.gz' | wc -l)" -eq 300
+      - name: Commit generated game data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/procedural_tiles/packed_batches_00143_00442
+          git commit -m "Generate 300 cyberpunk world batches (36,608-113,407)"
+          git push origin global-all-earth-batches
