@@ -1,0 +1,28 @@
+{
+  "batch_start": 1000,
+  "batch_end": 1199,
+  "batch_count": 200,
+  "tiles_per_batch": 256,
+  "tile_count": 51200,
+  "tile_id_start": 256000,
+  "tile_id_end": 307199,
+  "data_type": "fictional procedural cyberpunk gameplay descriptors; not real OSM or measured DEM",
+  "world_style": "predominantly dense futuristic megacities; multilayer roads, maglev, skybridges, neon infrastructure and sparse secondary greenbelts",
+  "coordinate_grid": {
+    "width": 3600,
+    "height": 1800,
+    "tile_degrees": 0.1
+  },
+  "shards": [
+    "data/generated_batches_1000_1199/tiles_256000_261119.jsonl",
+    "data/generated_batches_1000_1199/tiles_261120_266239.jsonl",
+    "data/generated_batches_1000_1199/tiles_266240_271359.jsonl",
+    "data/generated_batches_1000_1199/tiles_271360_276479.jsonl",
+    "data/generated_batches_1000_1199/tiles_276480_281599.jsonl",
+    "data/generated_batches_1000_1199/tiles_281600_286719.jsonl",
+    "data/generated_batches_1000_1199/tiles_286720_291839.jsonl",
+    "data/generated_batches_1000_1199/tiles_291840_296959.jsonl",
+    "data/generated_batches_1000_1199/tiles_296960_302079.jsonl",
+    "data/generated_batches_1000_1199/tiles_302080_307199.jsonl"
+  ]
+}
