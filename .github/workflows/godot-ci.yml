@@ -2,7 +2,7 @@ name: ZERO MERCY Godot CI
 
 on:
   push:
-    branches: [main, world-build]
+    branches: [main, world-build, global-all-earth-batches]
   pull_request:
     branches: [main]
   workflow_dispatch:
