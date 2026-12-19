@@ -124,16 +124,11 @@ func _start_citizen_spatial_index() -> void:
 	add_child(spatial_index)
 
 func _start_region_streaming() -> void:
+	# Playable procedural global tile fallback; real OSM/DEM regions remain supported
+	# by RegionStreamer when a verified region index and source data are installed.
 	var streamer := Node3D.new()
-	streamer.name = "EarthRegionStreamer"
-	streamer.set_script(STREAMER_SCRIPT)
-	streamer.set("target_path", NodePath("../Dara"))
-	streamer.set("tile_index_path", "res://data/world/region_tiles.json")
-	streamer.set("region_scene", REGION_SCENE)
-	streamer.set("tile_size_m", 4000.0)
-	streamer.set("load_radius", 1)
-	streamer.set("unload_radius", 2)
-	streamer.set("max_operations_per_frame", 1)
+	streamer.name = "ProceduralEarthTileStreamer"
+	streamer.set_script(load("res://scripts/world/procedural_earth_streamer.gd"))
 	add_child(streamer)
 
 func _start_graphics_profile() -> void:
