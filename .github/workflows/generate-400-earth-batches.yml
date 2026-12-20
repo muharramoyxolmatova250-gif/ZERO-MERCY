@@ -1,0 +1,70 @@
+name: Generate 400 ZERO MERCY Earth batches
+
+on:
+  push:
+    branches:
+      - global-all-earth-batches
+    paths:
+      - .github/workflows/generate-400-earth-batches.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout generation branch
+        uses: actions/checkout@v4
+        with:
+          ref: global-all-earth-batches
+          fetch-depth: 0
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Generate 400 compressed batches (256 tiles each)
+        run: |
+          python tools/geodata/build_zero_mercy_full_world.py \
+            --start-batch 1600 --count 400 \
+            --out data/generated_batches_1600_1999
+      - name: Validate generated batch coverage
+        run: |
+          python - <<'PY'
+          import gzip, json
+          from pathlib import Path
+          root = Path("data/generated_batches_1600_1999")
+          files = sorted(root.glob("batch_*.json.gz"))
+          assert len(files) == 400, f"expected 400 batches, got {len(files)}"
+          count = 0
+          first = last = None
+          for expected, path in zip(range(1600, 2000), files):
+              with gzip.open(path, "rt", encoding="utf-8") as f:
+                  batch = json.load(f)
+              assert batch["batch_index"] == expected, path
+              assert len(batch["tiles"]) == 256, path
+              ids = [t["tile_id"] for t in batch["tiles"]]
+              assert ids == list(range(expected * 256, (expected + 1) * 256)), path
+              first = ids[0] if first is None else first
+              last = ids[-1]
+              count += len(ids)
+          assert count == 102400, count
+          (root / "README.md").write_text(
+              "# ZERO MERCY generated Earth batches 1600–1999\n\n"
+              "- Batches: 400\n- Tiles: 102,400\n"
+              "- Batch size: 256\n- Tile IDs: 409,600–511,999\n"
+              "- Format: gzip-compressed JSON\n"
+              "- Data type: deterministic fictional cyberpunk game descriptors; "
+              "not real OSM vectors or measured DEM elevations.\n",
+              encoding="utf-8")
+          print(f"validated_batches=400 validated_tiles={count} tile_ids={first}-{last}")
+          PY
+      - name: Commit generated batches
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/generated_batches_1600_1999
+          git commit -m "Generate 400 ZERO MERCY Earth batches (409600-511999)"
+          git push origin HEAD:global-all-earth-batches
