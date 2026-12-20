@@ -1,14 +1,14 @@
 extends Node3D
 ## Seeded cyberpunk district with instanced facade lights to reduce draw calls.
-@export_range(2, 16, 1) var blocks_per_side := 9
+@export_range(2, 20, 1) var blocks_per_side := 11
 @export_range(0.05, 1.0, 0.05) var population_density := 0.42
 @export_range(0.05, 1.0, 0.05) var traffic_density := 0.32
-@export var block_spacing := 72.0
-@export var road_width := 20.0
+@export var block_spacing := 88.0
+@export var road_width := 22.0
 @export var seed_value := 20261122
-@export_range(1, 100000000, 1) var settlement_population := 2500000
+@export_range(1, 100000000, 1) var settlement_population := 3500000
 @export var min_building_height := 24.0
-@export var max_building_height := 360.0
+@export var max_building_height := 420.0
 @export var generate_collision := true
 @export var window_step := 3.2
 @export var distance_lod_enabled := true
@@ -33,6 +33,8 @@ func _ready() -> void:
 	_materials()
 	_register_settlement_hub()
 	_roads_and_blocks()
+	_spawn_elevated_arterials()
+	_spawn_outer_skyline()
 	_spawn_street_furniture()
 	_build_pedestrian_route_network()
 	_build_road_traffic_manager()
@@ -118,6 +120,54 @@ func _roads_and_blocks() -> void:
 		for z in range(blocks_per_side):
 			var center := Vector3((float(x) - float(blocks_per_side - 1) * 0.5) * block_spacing, 0, (float(z) - float(blocks_per_side - 1) * 0.5) * block_spacing)
 			_block(center)
+
+
+func _spawn_elevated_arterials() -> void:
+	# Two stacked elevated expressways cross the central district. They are
+	# separate physical road decks with support pylons and illuminated barriers.
+	var span := blocks_per_side * block_spacing + road_width
+	var half_span := span * 0.5
+	var lower_y := 13.0
+	var upper_y := 19.0
+	var deck_width := 13.0
+	_wet_road_box(Vector3(0.0, lower_y, 0.0), Vector3(span, 0.65, deck_width))
+	_wet_road_box(Vector3(0.0, upper_y, 0.0), Vector3(deck_width, 0.65, span))
+	for side in [-1.0, 1.0]:
+		_box(Vector3(0.0, lower_y + 0.42, side * deck_width * 0.5), Vector3(span, 0.34, 0.22), Color(0.0, 0.72, 1.0), true, false)
+		_box(Vector3(side * deck_width * 0.5, upper_y + 0.42, 0.0), Vector3(0.22, 0.34, span), Color(1.0, 0.08, 0.42), true, false)
+	var support_count := int(ceil(span / block_spacing))
+	for index in range(support_count + 1):
+		var offset := -half_span + float(index) * span / float(maxi(1, support_count))
+		_box(Vector3(offset, lower_y * 0.5, 0.0), Vector3(1.5, lower_y, 1.5), Color(0.035, 0.055, 0.075), false, true)
+		_box(Vector3(0.0, upper_y * 0.5, offset), Vector3(1.5, upper_y, 1.5), Color(0.035, 0.055, 0.075), false, true)
+	# Repeated emissive lane guides make the elevated routes legible at night.
+	for lane_index in range(1, int(span / 18.0)):
+		var lane_x := -half_span + float(lane_index) * 18.0
+		_box(Vector3(lane_x, lower_y + 0.34, 0.0), Vector3(5.0, 0.035, 0.12), Color(0.0, 0.42, 0.62), true, false)
+		var lane_z := -half_span + float(lane_index) * 18.0
+		_box(Vector3(0.0, upper_y + 0.34, lane_z), Vector3(0.12, 0.035, 5.0), Color(0.62, 0.035, 0.22), true, false)
+
+
+func _spawn_outer_skyline() -> void:
+	# Distant authored tower silhouettes extend the visible city beyond the
+	# fully detailed, walkable core without creating hundreds of heavy interiors.
+	var radius := float(blocks_per_side) * block_spacing * 0.62
+	for ring in range(3):
+		var count := 28 + ring * 12
+		var ring_radius := radius + 150.0 + float(ring) * 180.0
+		for index in range(count):
+			var angle := TAU * float(index) / float(count) + float(ring) * 0.19
+			var jitter := rng.randf_range(-28.0, 28.0)
+			var position := Vector3(cos(angle) * (ring_radius + jitter), 0.0, sin(angle) * (ring_radius + jitter))
+			var width := rng.randf_range(18.0, 34.0)
+			var depth := rng.randf_range(18.0, 34.0)
+			var height := rng.randf_range(90.0, 300.0 if ring == 0 else 220.0)
+			var body_color := mats[rng.randi_range(0, mats.size() - 1)].albedo_color
+			_box(position + Vector3(0.0, height * 0.5, 0.0), Vector3(width, height, depth), body_color, false, false)
+			var accent := _window_materials[rng.randi_range(0, 1)].albedo_color
+			_box(position + Vector3(0.0, height + 0.18, 0.0), Vector3(width * 0.72, 0.36, depth * 0.72), accent, true, false)
+			if index % 3 == 0:
+				_box(position + Vector3(0.0, height + 4.0, 0.0), Vector3(0.32, 8.0, 0.32), accent, true, false)
 
 func _block(center: Vector3) -> void:
 	# The central business core rises into a dense skyline; outer districts
