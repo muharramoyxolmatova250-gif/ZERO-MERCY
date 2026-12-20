@@ -41,6 +41,7 @@ func _ready() -> void:
 	_build_emergency_dispatch()
 	_spawn_city_life()
 	_spawn_interactive_props()
+	_spawn_future_society_infrastructure()
 
 
 func _resolved_settlement_id() -> String:
@@ -790,3 +791,17 @@ func _build_taxi_dispatch() -> void:
 		taxi.set("dispatch_service", dispatch)
 		taxi.position = taxi_positions[index]
 		add_child(taxi)
+
+
+func _spawn_future_society_infrastructure() -> void:
+	var society_script := load("res://scripts/world/future_city_infrastructure.gd")
+	if society_script == null:
+		push_warning("Future city infrastructure script missing.")
+		return
+	var infrastructure := Node3D.new()
+	infrastructure.name = "FutureSocietyInfrastructure"
+	infrastructure.set_script(society_script)
+	infrastructure.set("district_extent", blocks_per_side * block_spacing)
+	infrastructure.set("district_id", _resolved_settlement_id())
+	infrastructure.set("district_seed", seed_value)
+	add_child(infrastructure)
