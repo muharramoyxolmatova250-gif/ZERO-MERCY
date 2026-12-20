@@ -42,6 +42,7 @@ static func get_tile(tile_id: int, height_samples: int = 5) -> Dictionary:
 	var south: float = -90.0 + float(y) * TILE_DEGREES
 	var rng := RandomNumberGenerator.new()
 	rng.seed = _tile_seed(tile_id)
+	var is_land := _is_land(tile_id)
 
 	var heights: Array = []
 	for row in range(height_samples):
@@ -49,11 +50,14 @@ static func get_tile(tile_id: int, height_samples: int = 5) -> Dictionary:
 		var line: Array = []
 		for col in range(height_samples):
 			var lon: float = west + (float(col) + 0.5) * TILE_DEGREES / float(height_samples)
-			line.append(_synthetic_height(lat, lon))
+			var elevation := _synthetic_height(lat, lon)
+			if not is_land:
+				elevation = -int(900.0 + absf(sin(deg_to_rad(lon * 2.1 + lat * 1.3))) * 3600.0)
+			line.append(elevation)
 		heights.append(line)
 
 	var roads: Array = []
-	var road_count: int = rng.randi_range(0, 5)
+	var road_count: int = rng.randi_range(2, 7) if is_land else 0
 	var road_types: Array[String] = ["avenue", "street", "service"]
 	var axes: Array[String] = ["north_south", "east_west", "diagonal"]
 	for _i in range(road_count):
@@ -64,7 +68,7 @@ static func get_tile(tile_id: int, height_samples: int = 5) -> Dictionary:
 		})
 
 	var buildings: Array = []
-	var building_count: int = rng.randi_range(0, 18)
+	var building_count: int = rng.randi_range(14, 32) if is_land else 0
 	var styles: Array[String] = ["industrial", "residential", "neon_tower", "market", "arcology"]
 	var floor_choices: Array[int] = [1, 2, 4, 8, 16, 30, 55]
 	var floor_weights: Array[int] = [8, 12, 20, 24, 20, 12, 4]
@@ -82,10 +86,13 @@ static func get_tile(tile_id: int, height_samples: int = 5) -> Dictionary:
 		"grid_x": x,
 		"grid_y": y,
 		"bounds_wsen": [west, south, west + TILE_DEGREES, south + TILE_DEGREES],
-		"source": "ZERO_MERCY_PROCEDURAL_PLACEHOLDER",
+		"source": "ZERO_MERCY_PROCEDURAL_CYBERPUNK_RUNTIME",
 		"is_real_osm": false,
 		"is_measured_dem": false,
-		"terrain": {"units": "metres_synthetic", "samples": heights},
+		"is_land": is_land,
+		"biome": "cyberpunk_urban" if is_land else "ocean",
+		"density": rng.randf_range(0.62, 0.98) if is_land else 0.0,
+		"terrain": {"units": "synthetic_gameplay_metres", "samples": heights},
 		"roads": roads,
 		"building_seeds": buildings
 	}
