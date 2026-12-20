@@ -13,6 +13,9 @@ const GRID_ROWS: int = 1800
 const TILE_COUNT: int = GRID_COLUMNS * GRID_ROWS
 const TILE_DEGREES: float = 0.1
 const BATCH_SIZE: int = 256
+const ARCHIVE_OUTPUT_LIMIT := 67108864
+static var _cached_batch_index: int = -1
+static var _cached_batch_tiles: Dictionary = {}
 
 
 static func get_tile(tile_id: int, height_samples: int = 5) -> Dictionary:
@@ -22,6 +25,10 @@ static func get_tile(tile_id: int, height_samples: int = 5) -> Dictionary:
 	if height_samples < 2 or height_samples > 17:
 		push_error("height_samples must be between 2 and 17")
 		return {}
+
+	var archived: Dictionary = _load_archived_tile(tile_id)
+	if not archived.is_empty():
+		return _normalise_archived_tile(archived, height_samples)
 
 	var x: int = tile_id % GRID_COLUMNS
 	var y: int = int(tile_id / GRID_COLUMNS)
@@ -75,6 +82,97 @@ static func get_tile(tile_id: int, height_samples: int = 5) -> Dictionary:
 		"terrain": {"units": "metres_synthetic", "samples": heights},
 		"roads": roads,
 		"building_seeds": buildings
+	}
+
+
+static func _load_archived_tile(tile_id: int) -> Dictionary:
+	var batch_index := int(tile_id / BATCH_SIZE)
+	# The currently committed compressed descriptor archives cover batch 1600–2399.
+	if batch_index < 1600 or batch_index > 2399:
+		return {}
+	if batch_index != _cached_batch_index:
+		_cached_batch_tiles.clear()
+		var folder := "generated_batches_1600_1999" if batch_index < 2000 else "generated_batches_2000_2399"
+		var path := "res://data/%s/batch_%05d.json.gz" % [folder, batch_index]
+		if not FileAccess.file_exists(path):
+			_cached_batch_index = -1
+			return {}
+		var file := FileAccess.open(path, FileAccess.READ)
+		if file == null:
+			_cached_batch_index = -1
+			return {}
+		var compressed := file.get_buffer(file.get_length())
+		var decoded := compressed.decompress_dynamic(ARCHIVE_OUTPUT_LIMIT, FileAccess.COMPRESSION_GZIP)
+		if decoded.is_empty():
+			push_warning("ZERO MERCY: unable to decompress tile archive " + path)
+			_cached_batch_index = -1
+			return {}
+		var payload: Variant = JSON.parse_string(decoded.get_string_from_utf8())
+		if typeof(payload) != TYPE_DICTIONARY or not payload.has("tiles"):
+			push_warning("ZERO MERCY: invalid tile archive " + path)
+			_cached_batch_index = -1
+			return {}
+		for item in payload["tiles"]:
+			if typeof(item) == TYPE_DICTIONARY:
+				_cached_batch_tiles[int(item.get("tile_id", -1))] = item
+		_cached_batch_index = batch_index
+	return _cached_batch_tiles.get(tile_id, {})
+
+
+static func _normalise_archived_tile(source: Dictionary, height_samples: int) -> Dictionary:
+	var tile_id := int(source.get("tile_id", -1))
+	var x := int(source.get("grid_x", tile_id % GRID_COLUMNS))
+	var y := int(source.get("grid_y", int(tile_id / GRID_COLUMNS)))
+	var bounds: Array = source.get("bounds_wsen", [])
+	if bounds.size() != 4:
+		return {}
+	var rng := RandomNumberGenerator.new()
+	rng.seed = _tile_seed(tile_id)
+	var heights: Array = []
+	for row in range(height_samples):
+		var line: Array = []
+		var lat := float(bounds[1]) + (float(row) + 0.5) * TILE_DEGREES / float(height_samples)
+		for col in range(height_samples):
+			var lon := float(bounds[0]) + (float(col) + 0.5) * TILE_DEGREES / float(height_samples)
+			line.append(_synthetic_height(lat, lon))
+		heights.append(line)
+	var roads: Array = []
+	for road in source.get("roads", []):
+		roads.append({
+			"seed": int(source.get("seed", tile_id)) + int(road.get("id", roads.size())),
+			"type": str(road.get("kind", "street")),
+			"axis": str(road.get("axis", "north_south")),
+			"lanes": int(road.get("lanes", 2)),
+			"elevated": bool(road.get("elevated", false))
+		})
+	var buildings: Array = []
+	for building in source.get("buildings", []):
+		var footprint: Array = building.get("footprint_m", [36.0, 36.0])
+		buildings.append({
+			"seed": int(source.get("seed", tile_id)) + int(building.get("id", buildings.size())) * 7919,
+			"u": float(building.get("u", 0.5)),
+			"v": float(building.get("v", 0.5)),
+			"floors": int(building.get("floors", 8)),
+			"height_m": float(building.get("height_m", 28.8)),
+			"width_m": float(footprint[0]) if footprint.size() > 0 else 36.0,
+			"depth_m": float(footprint[1]) if footprint.size() > 1 else 36.0,
+			"style": str(building.get("style", "arcology"))
+		})
+	return {
+		"tile_id": tile_id,
+		"grid_x": x,
+		"grid_y": y,
+		"bounds_wsen": bounds,
+		"source": str(source.get("source", "ZERO_MERCY_FICTIONAL_GAME_DATA")),
+		"is_real_osm": false,
+		"is_measured_dem": false,
+		"district": str(source.get("district", "high_density")),
+		"density": float(source.get("density", 0.7)),
+		"terrain": {"units": "synthetic_gameplay_heightfield", "samples": heights},
+		"roads": roads,
+		"building_seeds": buildings,
+		"trees": source.get("trees", []),
+		"street_props": source.get("street_props", [])
 	}
 
 
