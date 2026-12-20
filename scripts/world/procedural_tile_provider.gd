@@ -16,7 +16,7 @@ const ARCHIVE_OUTPUT_LIMIT := 67108864
 const JSONL_SOURCE_DIRS := ["res://data/procedural_tiles", "res://data/generated_batches_restart_000_099", "res://data/generated_batches_restart_100_299", "res://data/generated_batches_100_299", "res://data/generated_batches_300_399", "res://data/generated_batches_400_499", "res://data/generated_batches_500_599", "res://data/generated_batches_600_699", "res://data/generated_batches_700_799", "res://data/generated_batches_800_999", "res://data/generated_batches_1000_1199"]
 static var _cached_batch_index: int = -1
 static var _cached_batch_tiles: Dictionary = {}
-static var _cached_jsonl_start: int = -1
+static var _cached_jsonl_path := ""
 static var _cached_jsonl_tiles: Dictionary = {}
 static var _jsonl_shards: Array[Dictionary] = []
 static var _jsonl_catalog_built := false
@@ -140,9 +140,10 @@ static func _load_jsonl_tile(tile_id: int) -> Dictionary:
 		if tile_id < int(shard["start"]) or tile_id > int(shard["end"]):
 			continue
 		var start_id := int(shard["start"])
-		if _cached_jsonl_start != start_id:
+		var shard_path := str(shard["path"])
+		if _cached_jsonl_path != shard_path:
 			_cached_jsonl_tiles.clear()
-			var file := FileAccess.open(str(shard["path"]), FileAccess.READ)
+			var file := FileAccess.open(shard_path, FileAccess.READ)
 			if file == null:
 				continue
 			while not file.eof_reached():
@@ -154,7 +155,7 @@ static func _load_jsonl_tile(tile_id: int) -> Dictionary:
 					var parsed_id := int(parsed.get("tile_id", -1))
 					if parsed_id >= start_id and parsed_id <= int(shard["end"]):
 						_cached_jsonl_tiles[parsed_id] = parsed
-			_cached_jsonl_start = start_id
+			_cached_jsonl_path = shard_path
 		if _cached_jsonl_tiles.has(tile_id):
 			return _cached_jsonl_tiles[tile_id]
 	return {}
