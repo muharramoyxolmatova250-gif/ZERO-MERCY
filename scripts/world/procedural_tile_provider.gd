@@ -103,11 +103,11 @@ static func _load_archived_tile(tile_id: int) -> Dictionary:
 	if not jsonl_tile.is_empty():
 		return jsonl_tile
 	var batch_index := int(tile_id / BATCH_SIZE)
-	if batch_index < 1600 or batch_index > 2399:
+	if batch_index < 1200 or batch_index > 2399:
 		return {}
 	if batch_index != _cached_batch_index:
 		_cached_batch_tiles.clear()
-		var folder := "generated_batches_1600_1999" if batch_index < 2000 else "generated_batches_2000_2399"
+		var folder := "generated_batches_1200_1599" if batch_index < 1600 else ("generated_batches_1600_1999" if batch_index < 2000 else "generated_batches_2000_2399")
 		var path := "res://data/%s/batch_%05d.json.gz" % [folder, batch_index]
 		if not FileAccess.file_exists(path):
 			_cached_batch_index = -1
