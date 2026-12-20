@@ -51,7 +51,7 @@ func _run() -> void:
 		"GlobalPopulationSimulation",
 		"GlobalAirTraffic",
 		"WorldSocietySimulation",
-		"EarthRegionStreamer"
+		"EarthWorldRuntime"
 	]:
 		if main.get_node_or_null(node_name) == null:
 			_fail("Expected world/gameplay service is missing: " + node_name)
