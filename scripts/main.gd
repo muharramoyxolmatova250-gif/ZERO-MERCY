@@ -36,6 +36,7 @@ func _ready() -> void:
 	player.position = Vector3(0, 1.2, 12)
 	_player = player
 	add_child(player)
+	_start_cinematic_weather(player)
 	_start_gameplay_system_bridge(player)
 	SaveManager.restore_player_state(player)
 	_start_region_streaming()
@@ -91,6 +92,15 @@ func _ready() -> void:
 
 
 
+
+
+
+func _start_cinematic_weather(player: Node3D) -> void:
+	var weather := Node3D.new()
+	weather.name = "CinematicWeatherController"
+	weather.set_script(load("res://scripts/world/cinematic_weather_controller.gd"))
+	weather.set("target_path", NodePath("../Dara"))
+	add_child(weather)
 
 
 func _start_dialogue_ui() -> void:
