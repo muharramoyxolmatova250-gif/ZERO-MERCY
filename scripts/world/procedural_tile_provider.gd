@@ -197,39 +197,43 @@ static func _is_land(tile_id: int) -> bool:
 
 static func _normalise_archived_tile(source: Dictionary, height_samples: int) -> Dictionary:
 	var tile_id := int(source.get("tile_id", -1))
-	var x := int(source.get("grid_x", tile_id % GRID_COLUMNS))
-	var y := int(source.get("grid_y", int(tile_id / GRID_COLUMNS)))
-	var bounds: Array = source.get("bounds_wsen", [])
-	if bounds.size() != 4:
-		return {}
-	var rng := RandomNumberGenerator.new()
-	rng.seed = _tile_seed(tile_id)
+	var x := tile_id % GRID_COLUMNS
+	var y := int(tile_id / GRID_COLUMNS)
+	var west := -180.0 + float(x) * TILE_DEGREES
+	var south := -90.0 + float(y) * TILE_DEGREES
+	var bounds: Array = [west, south, west + TILE_DEGREES, south + TILE_DEGREES]
+	var is_land := _is_land(tile_id)
 	var heights: Array = []
 	for row in range(height_samples):
 		var line: Array = []
-		var lat := float(bounds[1]) + (float(row) + 0.5) * TILE_DEGREES / float(height_samples)
+		var lat := south + (float(row) + 0.5) * TILE_DEGREES / float(height_samples)
 		for col in range(height_samples):
-			var lon := float(bounds[0]) + (float(col) + 0.5) * TILE_DEGREES / float(height_samples)
-			line.append(_synthetic_height(lat, lon))
+			var lon := west + (float(col) + 0.5) * TILE_DEGREES / float(height_samples)
+			var elevation := _synthetic_height(lat, lon)
+			if not is_land:
+				elevation = -int(900.0 + absf(sin(deg_to_rad(lon * 2.1 + lat * 1.3))) * 3600.0)
+			line.append(elevation)
 		heights.append(line)
 	var roads: Array = []
-	for road in source.get("roads", []):
+	var source_roads: Array = source.get("roads", [])
+	for road in source_roads:
 		roads.append({
 			"seed": int(source.get("seed", tile_id)) + int(road.get("id", roads.size())),
-			"type": str(road.get("kind", "street")),
+			"type": str(road.get("kind", road.get("type", "street"))),
 			"axis": str(road.get("axis", "north_south")),
 			"lanes": int(road.get("lanes", 2)),
 			"elevated": bool(road.get("elevated", false))
 		})
 	var buildings: Array = []
-	for building in source.get("buildings", []):
-		var footprint: Array = building.get("footprint_m", [36.0, 36.0])
+	var source_buildings: Array = source.get("buildings", source.get("building_seeds", []))
+	for building in source_buildings:
+		var footprint: Array = building.get("footprint_m", [building.get("width_m", 36.0), building.get("depth_m", 36.0)])
 		buildings.append({
-			"seed": int(source.get("seed", tile_id)) + int(building.get("id", buildings.size())) * 7919,
+			"seed": int(building.get("seed", int(source.get("seed", tile_id)) + buildings.size() * 7919)),
 			"u": float(building.get("u", 0.5)),
 			"v": float(building.get("v", 0.5)),
 			"floors": int(building.get("floors", 8)),
-			"height_m": float(building.get("height_m", 28.8)),
+			"height_m": float(building.get("height_m", float(building.get("floors", 8)) * 3.6)),
 			"width_m": float(footprint[0]) if footprint.size() > 0 else 36.0,
 			"depth_m": float(footprint[1]) if footprint.size() > 1 else 36.0,
 			"style": str(building.get("style", "arcology"))
@@ -242,15 +246,16 @@ static func _normalise_archived_tile(source: Dictionary, height_samples: int) ->
 		"source": str(source.get("source", "ZERO_MERCY_FICTIONAL_GAME_DATA")),
 		"is_real_osm": false,
 		"is_measured_dem": false,
-		"district": str(source.get("district", "high_density")),
-		"density": float(source.get("density", 0.7)),
+		"is_land": is_land,
+		"biome": str(source.get("biome", "cyberpunk_urban" if is_land else "ocean")),
+		"district": str(source.get("district", "high_density" if is_land else "open_water")),
+		"density": float(source.get("density", 0.78 if is_land else 0.0)),
 		"terrain": {"units": "synthetic_gameplay_heightfield", "samples": heights},
-		"roads": roads,
-		"building_seeds": buildings,
+		"roads": roads if is_land else [],
+		"building_seeds": buildings if is_land else [],
 		"trees": source.get("trees", []),
 		"street_props": source.get("street_props", [])
 	}
-
 
 static func get_batch(batch_index: int, height_samples: int = 5) -> Array[Dictionary]:
 	if batch_index < 0 or batch_index >= ceili(float(TILE_COUNT) / float(BATCH_SIZE)):
