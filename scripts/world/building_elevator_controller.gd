@@ -18,8 +18,11 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_E:
 		var next_floor := (_nearby_floor + 1) % maxi(1, floor_count)
-		var x := building_size.x * 0.31
-		var z := minf(building_size.z * 0.5 - 1.2, 3.0)
+		var room_width := minf(building_size.x * 0.72, 9.0)
+		var room_depth := minf(building_size.z * 0.72, 8.0)
+		var lobby_center_z := -building_size.z * 0.5 + room_depth * 0.5 + 0.55
+		var x := room_width * 0.31
+		var z := lobby_center_z + room_depth * 0.5 - 1.5
 		_nearby_body.global_position = to_global(Vector3(x, float(next_floor) * floor_height + 1.0, z))
 		_nearby_floor = next_floor
 		_update_prompt()
@@ -31,7 +34,11 @@ func _create_floor_sensors() -> void:
 	for floor_index in range(floor_count):
 		var area := Area3D.new()
 		area.name = "ElevatorSensor_%02d" % floor_index
-		area.position = Vector3(building_size.x * 0.31, float(floor_index) * floor_height + 1.1, minf(building_size.z * 0.5 - 1.2, 3.0))
+		var room_width := minf(building_size.x * 0.72, 9.0)
+		var room_depth := minf(building_size.z * 0.72, 8.0)
+		var lobby_center_z := -building_size.z * 0.5 + room_depth * 0.5 + 0.55
+		var elevator_z := lobby_center_z + room_depth * 0.5 - 1.5
+		area.position = Vector3(room_width * 0.31, float(floor_index) * floor_height + 1.1, elevator_z)
 		var collision := CollisionShape3D.new()
 		var shape := BoxShape3D.new()
 		shape.size = Vector3(2.4, 2.4, 2.8)
@@ -48,7 +55,10 @@ func _create_floor_sensors() -> void:
 	_prompt.pixel_size = 0.006
 	_prompt.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	_prompt.modulate = Color(0.0, 0.9, 1.0)
-	_prompt.position = Vector3(building_size.x * 0.31, 2.8, minf(building_size.z * 0.5 - 1.2, 3.0))
+	var room_width := minf(building_size.x * 0.72, 9.0)
+	var room_depth := minf(building_size.z * 0.72, 8.0)
+	var lobby_center_z := -building_size.z * 0.5 + room_depth * 0.5 + 0.55
+	_prompt.position = Vector3(room_width * 0.31, 2.8, lobby_center_z + room_depth * 0.5 - 1.5)
 	_prompt.visible = false
 	add_child(_prompt)
 
