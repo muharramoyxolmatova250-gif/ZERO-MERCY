@@ -124,12 +124,11 @@ func _start_citizen_spatial_index() -> void:
 	add_child(spatial_index)
 
 func _start_region_streaming() -> void:
-	# Playable procedural global tile fallback; real OSM/DEM regions remain supported
-	# by RegionStreamer when a verified region index and source data are installed.
-	var streamer := Node3D.new()
-	streamer.name = "EarthRegionStreamer"
-	streamer.set_script(load("res://scripts/world/procedural_earth_streamer.gd"))
-	add_child(streamer)
+	# One world runtime owns the procedural fallback and verified OSM/DEM overlays.
+	var world_runtime := Node3D.new()
+	world_runtime.name = "EarthWorldRuntime"
+	world_runtime.set_script(load("res://scripts/world/hybrid_earth_runtime.gd"))
+	add_child(world_runtime)
 
 func _start_graphics_profile() -> void:
 	_graphics_profile = Node.new()
