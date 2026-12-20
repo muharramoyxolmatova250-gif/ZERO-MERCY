@@ -188,8 +188,8 @@ func _spawn_outer_megacity_grid() -> void:
 	var index := -6
 	while index <= 6:
 		var offset := float(index) * spacing
-		_wet_road_box(Vector3(offset, -0.18, 0.0), Vector3(road_width_far, 0.28, half_extent * 2.0),)
-		_wet_road_box(Vector3(0.0, -0.18, offset), Vector3(half_extent * 2.0, 0.28, road_width_far),)
+		_wet_road_box(Vector3(offset, -0.18, 0.0), Vector3(road_width_far, 0.28, half_extent * 2.0))
+		_wet_road_box(Vector3(0.0, -0.18, offset), Vector3(half_extent * 2.0, 0.28, road_width_far))
 		_box(Vector3(offset, 0.0, 0.0), Vector3(0.22, 0.035, half_extent * 2.0), Color(0.0, 0.42, 0.68), true, false)
 		_box(Vector3(0.0, 0.0, offset), Vector3(half_extent * 2.0, 0.035, 0.22), Color(0.72, 0.04, 0.3), true, false)
 		index += 1
