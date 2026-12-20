@@ -1,4 +1,4 @@
-name: Generate 400 ZERO MERCY Earth batches
+name: Generate missing ZERO MERCY Earth batches 1200–1599
 
 on:
   push:
@@ -28,19 +28,19 @@ jobs:
       - name: Generate next 400 compressed batches (256 tiles each)
         run: |
           python tools/geodata/build_zero_mercy_full_world.py \
-            --start-batch 2000 --count 400 \
-            --out data/generated_batches_2000_2399
+            --start-batch 1200 --count 400 \
+            --out data/generated_batches_1200_1599
       - name: Validate generated batch coverage
         run: |
           python - <<'PY'
           import gzip, json
           from pathlib import Path
-          root = Path("data/generated_batches_2000_2399")
+          root = Path("data/generated_batches_1200_1599")
           files = sorted(root.glob("batch_*.json.gz"))
           assert len(files) == 400, f"expected 400 batches, got {len(files)}"
           count = 0
           first = last = None
-          for expected, path in zip(range(2000, 2400), files):
+          for expected, path in zip(range(1200, 1600), files):
               with gzip.open(path, "rt", encoding="utf-8") as f:
                   batch = json.load(f)
               assert batch["batch_index"] == expected, path
@@ -52,9 +52,9 @@ jobs:
               count += len(ids)
           assert count == 102400, count
           (root / "README.md").write_text(
-              "# ZERO MERCY generated Earth batches 2000–2399\n\n"
+              "# ZERO MERCY generated Earth batches 1200–1599\n\n"
               "- Batches: 400\n- Tiles: 102,400\n"
-              "- Batch size: 256\n- Tile IDs: 512,000–614,399\n"
+              "- Batch size: 256\n- Tile IDs: 307,200–409,599\n"
               "- Format: gzip-compressed JSON\n"
               "- Data type: deterministic fictional cyberpunk game descriptors; "
               "not real OSM vectors or measured DEM elevations.\n",
@@ -65,6 +65,6 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/generated_batches_2000_2399
-          git commit -m "Generate 400 ZERO MERCY Earth batches (512000-614399)"
+          git add data/generated_batches_1200_1599
+          git commit -m "Generate missing ZERO MERCY Earth batches 1200–1599 (307200-409599)"
           git push origin HEAD:global-all-earth-batches
