@@ -84,3 +84,4 @@ func _update_prompt() -> void:
 	_prompt.visible = _nearby_body != null
 	if _nearby_floor >= 0:
 		_prompt.text = "E  |  FLOOR %d → %d" % [_nearby_floor + 1, (_nearby_floor + 1) % floor_count + 1]
+		_prompt.position.y = float(_nearby_floor) * floor_height + 2.8
