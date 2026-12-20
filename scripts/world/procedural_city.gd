@@ -12,7 +12,7 @@ extends Node3D
 @export var generate_collision := true
 @export var window_step := 3.2
 @export var distance_lod_enabled := true
-@export_range(100.0, 6000.0, 50.0) var building_visibility_range := 3200.0
+@export_range(100.0, 10000.0, 50.0) var building_visibility_range := 6500.0
 @export_range(50.0, 2500.0, 25.0) var detail_visibility_range := 560.0
 @export_range(25.0, 1500.0, 25.0) var neon_visibility_range := 420.0
 
@@ -35,6 +35,7 @@ func _ready() -> void:
 	_roads_and_blocks()
 	_spawn_elevated_arterials()
 	_spawn_outer_skyline()
+	_spawn_outer_megacity_grid()
 	_spawn_street_furniture()
 	_build_pedestrian_route_network()
 	_build_road_traffic_manager()
@@ -149,25 +150,58 @@ func _spawn_elevated_arterials() -> void:
 
 
 func _spawn_outer_skyline() -> void:
-	# Distant authored tower silhouettes extend the visible city beyond the
-	# fully detailed, walkable core without creating hundreds of heavy interiors.
+	# Six rings of individually seeded megatowers create a continuous skyline
+	# beyond the walkable core. Distant towers stay lightweight: no interiors,
+	# doors or physics bodies are spawned for these horizon structures.
 	var radius := float(blocks_per_side) * block_spacing * 0.62
-	for ring in range(3):
-		var count := 28 + ring * 12
-		var ring_radius := radius + 150.0 + float(ring) * 180.0
+	for ring in range(6):
+		var count := 48 + ring * 16
+		var ring_radius := radius + 220.0 + float(ring) * 360.0
 		for index in range(count):
-			var angle := TAU * float(index) / float(count) + float(ring) * 0.19
-			var jitter := rng.randf_range(-28.0, 28.0)
+			var angle := TAU * float(index) / float(count) + float(ring) * 0.137
+			var jitter := rng.randf_range(-52.0, 52.0)
 			var position := Vector3(cos(angle) * (ring_radius + jitter), 0.0, sin(angle) * (ring_radius + jitter))
-			var width := rng.randf_range(18.0, 34.0)
-			var depth := rng.randf_range(18.0, 34.0)
-			var height := rng.randf_range(90.0, 300.0 if ring == 0 else 220.0)
+			var width := rng.randf_range(22.0, 58.0)
+			var depth := rng.randf_range(20.0, 54.0)
+			var height := rng.randf_range(110.0, 360.0 if ring < 2 else 280.0)
 			var body_color := mats[rng.randi_range(0, mats.size() - 1)].albedo_color
+			var taper := rng.randf_range(0.68, 0.94)
 			_box(position + Vector3(0.0, height * 0.5, 0.0), Vector3(width, height, depth), body_color, false, false)
 			var accent := _window_materials[rng.randi_range(0, 1)].albedo_color
-			_box(position + Vector3(0.0, height + 0.18, 0.0), Vector3(width * 0.72, 0.36, depth * 0.72), accent, true, false)
+			_box(position + Vector3(0.0, height + 0.18, 0.0), Vector3(width * taper, 0.36, depth * taper), accent, true, false)
+			if index % 2 == 0:
+				var fin_height := height * rng.randf_range(0.12, 0.3)
+				var fin_side := -1.0 if index % 4 == 0 else 1.0
+				_box(position + Vector3(fin_side * width * 0.42, height - fin_height * 0.5, 0.0), Vector3(0.42, fin_height, depth * 0.78), accent, true, false)
 			if index % 3 == 0:
-				_box(position + Vector3(0.0, height + 4.0, 0.0), Vector3(0.32, 8.0, 0.32), accent, true, false)
+				var spire_height := rng.randf_range(12.0, 38.0)
+				_box(position + Vector3(0.0, height + spire_height * 0.5, 0.0), Vector3(0.32, spire_height, 0.32), accent, true, false)
+
+
+func _spawn_outer_megacity_grid() -> void:
+	# A 5.5 km distant urban road lattice visually connects the central district
+	# to satellite districts. These are horizon roads, not fake walkable lanes:
+	# the detailed, collidable street network remains in the city core.
+	var half_extent := 2750.0
+	var spacing := 440.0
+	var road_width_far := 18.0
+	var index := -6
+	while index <= 6:
+		var offset := float(index) * spacing
+		_wet_road_box(Vector3(offset, -0.18, 0.0), Vector3(road_width_far, 0.28, half_extent * 2.0),)
+		_wet_road_box(Vector3(0.0, -0.18, offset), Vector3(half_extent * 2.0, 0.28, road_width_far),)
+		_box(Vector3(offset, 0.0, 0.0), Vector3(0.22, 0.035, half_extent * 2.0), Color(0.0, 0.42, 0.68), true, false)
+		_box(Vector3(0.0, 0.0, offset), Vector3(half_extent * 2.0, 0.035, 0.22), Color(0.72, 0.04, 0.3), true, false)
+		index += 1
+	# Elevated ring expressway: four long decks and neon edge rails.
+	var ring_radius := 2250.0
+	var deck_y := 8.0
+	var deck_width := 20.0
+	for side in [-1.0, 1.0]:
+		_wet_road_box(Vector3(0.0, deck_y, side * ring_radius), Vector3(ring_radius * 2.0, 0.5, deck_width))
+		_wet_road_box(Vector3(side * ring_radius, deck_y, 0.0), Vector3(deck_width, 0.5, ring_radius * 2.0))
+		_box(Vector3(0.0, deck_y + 0.32, side * (ring_radius + deck_width * 0.5)), Vector3(ring_radius * 2.0, 0.28, 0.2), Color(0.0, 0.72, 1.0), true, false)
+		_box(Vector3(side * (ring_radius + deck_width * 0.5), deck_y + 0.32, 0.0), Vector3(0.2, 0.28, ring_radius * 2.0), Color(1.0, 0.08, 0.42), true, false)
 
 func _block(center: Vector3) -> void:
 	# The central business core rises into a dense skyline; outer districts
