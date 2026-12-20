@@ -40,6 +40,9 @@ jobs:
       - name: Run procedural Earth tile runtime tests
         run: bash tests/run_godot_test.sh res://tests/test_procedural_tile_runtime.gd
 
+      - name: Run playable global map streaming integration test
+        run: bash tests/run_godot_test.sh res://tests/test_playable_global_map.gd
+
       - name: Run carry hand IK geometry tests
         run: bash tests/run_godot_test.sh res://tests/test_carry_hand_ik.gd
 
