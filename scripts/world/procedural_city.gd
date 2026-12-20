@@ -1,20 +1,20 @@
 extends Node3D
 ## Seeded cyberpunk district with instanced facade lights to reduce draw calls.
-@export_range(2, 20, 1) var blocks_per_side := 11
+@export_range(2, 20, 1) var blocks_per_side := 13
 @export_range(0.05, 1.0, 0.05) var population_density := 0.42
 @export_range(0.05, 1.0, 0.05) var traffic_density := 0.32
-@export var block_spacing := 88.0
-@export var road_width := 22.0
+@export var block_spacing := 96.0
+@export var road_width := 24.0
 @export var seed_value := 20261122
-@export_range(1, 100000000, 1) var settlement_population := 3500000
+@export_range(1, 100000000, 1) var settlement_population := 6200000
 @export var min_building_height := 24.0
-@export var max_building_height := 420.0
+@export var max_building_height := 520.0
 @export var generate_collision := true
 @export var window_step := 3.2
 @export var distance_lod_enabled := true
-@export_range(100.0, 10000.0, 50.0) var building_visibility_range := 6500.0
-@export_range(50.0, 2500.0, 25.0) var detail_visibility_range := 560.0
-@export_range(25.0, 1500.0, 25.0) var neon_visibility_range := 420.0
+@export_range(100.0, 12000.0, 50.0) var building_visibility_range := 8500.0
+@export_range(50.0, 2500.0, 25.0) var detail_visibility_range := 900.0
+@export_range(25.0, 2000.0, 25.0) var neon_visibility_range := 650.0
 
 var rng := RandomNumberGenerator.new()
 var mats: Array[StandardMaterial3D] = []
@@ -276,47 +276,50 @@ func _building(base: Vector3, size: Vector3) -> void:
 	var body_color: Color = mats[rng.randi_range(0, mats.size() - 1)].albedo_color
 	var destination_categories := ["home", "work", "food", "school", "play", "leisure"]
 	var destination_category := str(destination_categories[rng.randi_range(0, destination_categories.size() - 1)])
+	var building_id := _building_destinations.size()
 	_building_destinations.append({"category": destination_category, "position": base + Vector3(0.0, 0.0, -size.z * 0.5 - road_width * 0.5 - 2.0), "interior": base + Vector3(0.0, 0.0, -size.z * 0.5 + 3.0), "height": size.y})
-	# Hollow visual shell: the front doorway remains physically and visually open.
+	var distance_from_core := Vector2(base.x, base.z).length()
+	var full_detail := distance_from_core <= 900.0
+	var street_detail := distance_from_core <= 2100.0
+	# Every address gets its own deterministic shell and facade; expensive
+	# walkable systems are reserved for the active central neighbourhood.
 	_building_visual_shell(base, size, body_color)
-	if generate_collision:
+	if generate_collision and street_detail:
 		_building_collision_shell(base, size)
-	_building_lobby(base, size, _window_materials[rng.randi_range(0, 1)].albedo_color)
-	# Every generated building receives a complete multi-floor interior stack.
-	var interior := Node3D.new()
-	interior.name = "WalkableInterior_" + str(_building_destinations.size() - 1)
-	interior.set_script(load("res://scripts/world/building_interior_generator.gd"))
-	interior.set("building_size", size)
-	interior.set("accent_color", _window_materials[rng.randi_range(0, 1)].albedo_color)
-	interior.set("building_kind", destination_category)
-	interior.position = base
-	add_child(interior)
-
-	# Each entrance opens automatically for nearby pedestrians and the player.
-	var entry_door := Node3D.new()
-	entry_door.name = "AutomaticEntryDoor_" + str(_building_destinations.size() - 1)
-	entry_door.set_script(load("res://scripts/world/building_entry_door.gd"))
-	entry_door.set("building_size", size)
-	entry_door.set("door_width", minf(2.2, size.x * 0.24))
-	entry_door.set("door_height", minf(3.0, size.y))
-	entry_door.position = base
-	add_child(entry_door)
-	# E moves Dara between every generated floor using the building's elevator.
-	var elevator := Node3D.new()
-	elevator.name = "ElevatorController_" + str(_building_destinations.size() - 1)
-	elevator.set_script(load("res://scripts/world/building_elevator_controller.gd"))
-	elevator.set("building_size", size)
-	elevator.set("floor_count", clampi(int(floor(size.y / 3.2)), 1, 32))
-	elevator.position = base
-	add_child(elevator)
-	var accent_index := rng.randi_range(0, 1)
+	var accent_index := rng.randi_range(0, 2)
 	var accent: Color = _window_materials[accent_index].albedo_color
+	if full_detail:
+		_building_lobby(base, size, accent)
+		var interior := Node3D.new()
+		interior.name = "WalkableInterior_" + str(building_id)
+		interior.set_script(load("res://scripts/world/building_interior_generator.gd"))
+		interior.set("building_size", size)
+		interior.set("accent_color", accent)
+		interior.set("building_kind", destination_category)
+		interior.position = base
+		add_child(interior)
+		var entry_door := Node3D.new()
+		entry_door.name = "AutomaticEntryDoor_" + str(building_id)
+		entry_door.set_script(load("res://scripts/world/building_entry_door.gd"))
+		entry_door.set("building_size", size)
+		entry_door.set("door_width", minf(2.2, size.x * 0.24))
+		entry_door.set("door_height", minf(3.0, size.y))
+		entry_door.position = base
+		add_child(entry_door)
+		var elevator := Node3D.new()
+		elevator.name = "ElevatorController_" + str(building_id)
+		elevator.set_script(load("res://scripts/world/building_elevator_controller.gd"))
+		elevator.set("building_size", size)
+		elevator.set("floor_count", clampi(int(floor(size.y / 3.2)), 1, 32))
+		elevator.position = base
+		add_child(elevator)
 	_box(base + Vector3(0, size.y + 0.12, 0), Vector3(size.x + 0.4, 0.24, size.z + 0.4), accent, true, false)
 	_facade_windows_instanced(base, size, accent_index)
-	_architectural_facade_details(base, size, accent)
-	_glass_facade_panels(base, size)
-	_ground_floor_frontage(base, size, accent)
-	_roof_detail(base, size, accent)
+	if street_detail:
+		_architectural_facade_details(base, size, accent)
+		_glass_facade_panels(base, size)
+		_ground_floor_frontage(base, size, accent)
+		_roof_detail(base, size, accent)
 	_architectural_signature(base, size, accent)
 
 
