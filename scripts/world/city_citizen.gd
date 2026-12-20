@@ -1140,6 +1140,30 @@ func _set_phone_visible(show_phone: bool) -> void:
 		_phone.visible = show_phone
 
  
+
+
+func receive_city_event(topic: String, severity: float = 0.5) -> void:
+	if _future_society == null:
+		return
+	_future_society.react_to_public_event(topic, severity)
+	remember_event("city_event:" + topic)
+	if topic in ["surveillance", "data_leak", "corporate_abuse"] and float(_personality_traits.get("privacy_sensitivity", 0.5)) > 0.65:
+		_stress = clampf(_stress + severity * 0.025, 0.0, 1.0)
+	elif topic in ["community_help", "public_service"]:
+		_stress = maxf(0.0, _stress - severity * 0.018)
+
+
+
+func receive_city_event(topic: String, severity: float = 0.5) -> void:
+	if _future_society == null:
+		return
+	_future_society.react_to_public_event(topic, severity)
+	remember_event("city_event:" + topic)
+	if topic in ["surveillance", "data_leak", "corporate_abuse"] and float(_personality_traits.get("privacy_sensitivity", 0.5)) > 0.65:
+		_stress = clampf(_stress + severity * 0.025, 0.0, 1.0)
+	elif topic in ["community_help", "public_service"]:
+		_stress = maxf(0.0, _stress - severity * 0.018)
+
 func get_ai_decision_snapshot() -> Dictionary:
 	return {
 		"citizen_id": citizen_id,
