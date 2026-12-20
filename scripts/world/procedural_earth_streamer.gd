@@ -21,12 +21,24 @@ var loaded: Dictionary = {}
 var last_center := Vector2i(999999, 999999)
 var road_material: StandardMaterial3D
 var ground_material: StandardMaterial3D
+var water_material: StandardMaterial3D
 var building_materials: Array[StandardMaterial3D] = []
 var _load_queue: Array[Vector2i] = []
 
 func _ready() -> void:
 	road_material = _mat(Color(0.018, 0.026, 0.045), Color(0.0, 0.20, 0.34), 0.7)
 	ground_material = _mat(Color(0.012, 0.018, 0.03), Color(0.0, 0.035, 0.07), 0.2)
+	water_material = _mat(Color(0.004, 0.035, 0.075), Color(0.0, 0.12, 0.28), 0.16)
+	var ground_noise := FastNoiseLite.new()
+	ground_noise.noise_type = FastNoiseLite.TYPE_SIMPLEX
+	ground_noise.frequency = 0.035
+	var ground_texture := NoiseTexture2D.new()
+	ground_texture.width = 256
+	ground_texture.height = 256
+	ground_texture.seamless = true
+	ground_texture.noise = ground_noise
+	ground_material.albedo_texture = ground_texture
+	ground_material.uv1_scale = Vector3(80.0, 80.0, 1.0)
 	for c in [Color(0.035, 0.055, 0.09), Color(0.07, 0.035, 0.095), Color(0.035, 0.075, 0.09)]:
 		building_materials.append(_mat(c, c * 0.35, 0.35))
 	target = get_node_or_null(target_path) as Node3D
@@ -35,7 +47,9 @@ func _process(_delta: float) -> void:
 	if not is_instance_valid(target):
 		target = get_node_or_null("../Dara") as Node3D
 		if target == null:
-			return
+			target = get_node_or_null(target_path) as Node3D
+			if target == null:
+				return
 	var center := Vector2i(floori(target.global_position.x / TILE_WIDTH), floori(target.global_position.z / TILE_DEPTH))
 	if center != last_center:
 		last_center = center
@@ -93,6 +107,9 @@ func _build_chunk(data: Dictionary, coord: Vector2i) -> Node3D:
 	var root := Node3D.new()
 	root.name = "EarthTile_%d" % int(data.get("tile_id", -1))
 	root.position = Vector3(coord.x * TILE_WIDTH, 0.0, coord.y * TILE_DEPTH)
+	if not bool(data.get("is_land", true)):
+		_add_water_surface(root)
+		return root
 	_add_terrain(root, data.get("terrain", {}).get("samples", []))
 
 	var roads: Array = data.get("roads", [])
@@ -151,6 +168,26 @@ func _add_archived_street_props(parent: Node3D, props: Array) -> void:
 		var kind := str(prop.get("kind", "street_light"))
 		var size := Vector3(3.0, 9.0, 3.0) if kind in ["street_light", "camera", "charging_pylon"] else Vector3(8.0, 4.0, 3.0)
 		_add_box(parent, "Prop_%02d_%s" % [i, kind], Vector3(px, size.y * 0.5, pz), size, _neon_material(i), false)
+
+func _add_water_surface(parent: Node3D) -> void:
+	var mesh := PlaneMesh.new()
+	mesh.size = Vector2(TILE_WIDTH, TILE_DEPTH)
+	var visual := MeshInstance3D.new()
+	visual.name = "CyberpunkOceanSurface"
+	visual.mesh = mesh
+	visual.material_override = water_material
+	visual.position.y = 0.0
+	parent.add_child(visual)
+	var body := StaticBody3D.new()
+	body.name = "OceanCollision"
+	var collision := CollisionShape3D.new()
+	var shape := BoxShape3D.new()
+	shape.size = Vector3(TILE_WIDTH, 1.0, TILE_DEPTH)
+	collision.shape = shape
+	body.position.y = -0.5
+	body.add_child(collision)
+	parent.add_child(body)
+
 
 func _add_terrain(parent: Node3D, samples: Array) -> void:
 	var rows := samples.size()
