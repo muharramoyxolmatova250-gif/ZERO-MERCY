@@ -116,16 +116,18 @@ func _build_chunk(data: Dictionary, coord: Vector2i) -> Node3D:
 func _add_terrain(parent: Node3D, samples: Array) -> void:
 	var rows := samples.size()
 	if rows < 2 or typeof(samples[0]) != TYPE_ARRAY or samples[0].size() < 2:
-		_add_box(parent, "GroundFallback", Vector3(0, -0.1, 0), Vector3(TILE_WIDTH, 1.0, TILE_DEPTH), ground_material, false)
+		_add_box(parent, "GroundFallback", Vector3(0, -0.1, 0), Vector3(TILE_WIDTH, 1.0, TILE_DEPTH), ground_material, true)
 		return
 	var cols: int = samples[0].size()
+	var center_height := float(samples[rows / 2][cols / 2])
 	var vertices := PackedVector3Array()
+	_add_ground_collision(parent)
 	var uvs := PackedVector2Array()
 	for z in range(rows):
 		if typeof(samples[z]) != TYPE_ARRAY or samples[z].size() != cols:
 			return
 		for x in range(cols):
-			var elevation := float(samples[z][x]) * TERRAIN_VERTICAL_SCALE
+			var elevation := clampf((float(samples[z][x]) - center_height) * TERRAIN_VERTICAL_SCALE, -35.0, 35.0)
 			vertices.append(Vector3((float(x) / float(cols - 1) - 0.5) * TILE_WIDTH, elevation, (float(z) / float(rows - 1) - 0.5) * TILE_DEPTH))
 			uvs.append(Vector2(float(x) / float(cols - 1), float(z) / float(rows - 1)))
 	var indices := PackedInt32Array()
@@ -151,6 +153,17 @@ func _add_terrain(parent: Node3D, samples: Array) -> void:
 	visual.mesh = surface.commit()
 	visual.material_override = ground_material
 	parent.add_child(visual)
+
+func _add_ground_collision(parent: Node3D) -> void:
+	var body := StaticBody3D.new()
+	body.name = "TerrainGroundCollision"
+	var shape := CollisionShape3D.new()
+	var box := BoxShape3D.new()
+	box.size = Vector3(TILE_WIDTH, 1.0, TILE_DEPTH)
+	shape.shape = box
+	body.position.y = -0.5
+	body.add_child(shape)
+	parent.add_child(body)
 
 func _add_box(parent: Node3D, label: String, pos: Vector3, size: Vector3, material: Material, collision: bool) -> void:
 	var mesh := BoxMesh.new()
