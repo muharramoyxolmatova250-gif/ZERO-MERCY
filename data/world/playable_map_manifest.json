@@ -16,6 +16,11 @@
   ],
   "prebuilt_descriptor_count": 614400,
   "runtime_fallback_for_all_other_global_cells": true,
+  "verified_osm_dem_overlay": {
+    "osm_cells_with_files": 818,
+    "dem_cells_with_files": 843,
+    "source_index": "data/world/global_tile_grid.json"
+  },
   "runtime_generation": {
     "all_global_cells_supported": true,
     "land_water_source": "data/world/fast_global_land_mask.bin",
