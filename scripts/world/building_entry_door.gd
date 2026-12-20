@@ -17,7 +17,25 @@ func _ready() -> void:
 	_create_sensor()
 
 
+var _scan_elapsed := 0.0
+
 func _process(delta: float) -> void:
+	_scan_elapsed += delta
+	if _scan_elapsed >= 0.2:
+		_scan_elapsed = 0.0
+		var doorway := to_global(Vector3(0.0, 1.4, -building_size.z * 0.5 - 1.1))
+		var actor_nearby := false
+		for group_name in ["city_citizen", "player"]:
+			for actor in get_tree().get_nodes_in_group(group_name):
+				if actor is Node3D and actor != self and actor.global_position.distance_to(doorway) < 2.8:
+					actor_nearby = true
+					break
+			if actor_nearby:
+				break
+		if actor_nearby or _occupants > 0:
+			_target_angle = open_angle_degrees
+		else:
+			_target_angle = 0.0
 	if _hinge == null:
 		return
 	var target := deg_to_rad(_target_angle)
