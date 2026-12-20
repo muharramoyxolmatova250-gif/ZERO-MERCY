@@ -1,20 +1,20 @@
 extends Node3D
 ## Seeded cyberpunk district with instanced facade lights to reduce draw calls.
-@export_range(2, 12, 1) var blocks_per_side := 5
-@export_range(0.05, 1.0, 0.05) var population_density := 0.25
-@export_range(0.05, 1.0, 0.05) var traffic_density := 0.15
-@export var block_spacing := 52.0
-@export var road_width := 14.0
+@export_range(2, 16, 1) var blocks_per_side := 9
+@export_range(0.05, 1.0, 0.05) var population_density := 0.42
+@export_range(0.05, 1.0, 0.05) var traffic_density := 0.32
+@export var block_spacing := 72.0
+@export var road_width := 20.0
 @export var seed_value := 20261122
-@export_range(1, 100000000, 1) var settlement_population := 100000
-@export var min_building_height := 16.0
-@export var max_building_height := 110.0
+@export_range(1, 100000000, 1) var settlement_population := 2500000
+@export var min_building_height := 24.0
+@export var max_building_height := 360.0
 @export var generate_collision := true
 @export var window_step := 3.2
 @export var distance_lod_enabled := true
-@export_range(100.0, 4000.0, 50.0) var building_visibility_range := 1400.0
-@export_range(50.0, 2000.0, 25.0) var detail_visibility_range := 420.0
-@export_range(25.0, 1000.0, 25.0) var neon_visibility_range := 220.0
+@export_range(100.0, 6000.0, 50.0) var building_visibility_range := 3200.0
+@export_range(50.0, 2500.0, 25.0) var detail_visibility_range := 560.0
+@export_range(25.0, 1500.0, 25.0) var neon_visibility_range := 420.0
 
 var rng := RandomNumberGenerator.new()
 var mats: Array[StandardMaterial3D] = []
@@ -120,9 +120,22 @@ func _roads_and_blocks() -> void:
 			_block(center)
 
 func _block(center: Vector3) -> void:
+	# The central business core rises into a dense skyline; outer districts
+	# transition into residential, industrial and lower mixed-use blocks.
+	var city_radius := maxf(1.0, float(blocks_per_side) * block_spacing * 0.72)
+	var core_factor := 1.0 - clampf(center.length() / city_radius, 0.0, 1.0)
 	var count := rng.randi_range(2, 4)
 	for _i in range(count):
-		var size := Vector3(rng.randf_range(10.0, 17.0), rng.randf_range(min_building_height, max_building_height), rng.randf_range(10.0, 17.0))
+		var width := rng.randf_range(13.0, 23.0)
+		var depth := rng.randf_range(13.0, 23.0)
+		var local_height_min := lerpf(min_building_height, 82.0, core_factor)
+		var local_height_max := lerpf(92.0, max_building_height, core_factor)
+		var height_roll := rng.randf()
+		var height := rng.randf_range(local_height_min, local_height_max)
+		# A few signature megatowers punctuate the central skyline.
+		if core_factor > 0.58 and height_roll > 0.78:
+			height = rng.randf_range(260.0, max_building_height)
+		var size := Vector3(width, height, depth)
 		var base := center + Vector3(rng.randf_range(-block_spacing * 0.27, block_spacing * 0.27), 0, rng.randf_range(-block_spacing * 0.27, block_spacing * 0.27))
 		_building(base, size)
 
