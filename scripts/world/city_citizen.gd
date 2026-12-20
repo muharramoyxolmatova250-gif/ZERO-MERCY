@@ -157,6 +157,7 @@ func _on_crime_reported(crime_id: String, crime_position: Vector3, severity: int
 		_independent_mind.advance_plan(_cognitive_plan_id, false, "crime_interrupt")
 		_cognitive_plan_id = -1
 	_last_crime_id = crime_id
+	_future_society.react_to_public_event("surveillance", clampf(float(severity) / 5.0, 0.0, 1.0))
 	_crime_flee_timer = maxf(_crime_flee_timer, 5.0 + float(severity) * 2.0)
 	_crime_flee_direction = global_position - crime_position
 	_crime_flee_direction.y = 0.0
@@ -1071,6 +1072,10 @@ func _consider_autonomous_phone_use() -> void:
 			var selected_post: Dictionary = interesting_posts[_rng.randi_range(0, interesting_posts.size() - 1)]
 			var selected_post_id := str(selected_post.get("id", ""))
 			var selected_author := str(selected_post.get("author_id", ""))
+			var post_topic := str(selected_post.get("topic", "")).to_lower()
+			if post_topic in ["surveillance", "data_leak", "corporate_abuse", "layoffs", "price_spike", "housing_crisis", "community_help", "public_service"]:
+				_future_society.react_to_public_event(post_topic, 0.45)
+				remember_event("reacted_to_city_issue:" + post_topic)
 			if not selected_post_id.is_empty() and life_sim.has_method("react_to_phone_post"):
 				life_sim.call("react_to_phone_post", citizen_id, selected_post_id)
 				remember_event("liked_social_post:" + selected_author)
