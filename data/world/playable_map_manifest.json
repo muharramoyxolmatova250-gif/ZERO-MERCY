@@ -11,10 +11,10 @@
   },
   "prebuilt_descriptor_coverage": [
     {"tile_id_start": 0, "tile_id_end": 307199, "format": "JSONL"},
-    {"tile_id_start": 307200, "tile_id_end": 409599, "format": "gzip JSON", "generation_status": "queued_for_repository_workflow"},
+    {"tile_id_start": 307200, "tile_id_end": 409599, "format": "gzip JSON", "generation_status": "generated_validated_committed"},
     {"tile_id_start": 409600, "tile_id_end": 614399, "format": "gzip JSON"}
   ],
-  "prebuilt_descriptor_count_after_generation_workflow": 614400,
+  "prebuilt_descriptor_count": 614400,
   "runtime_fallback_for_all_other_global_cells": true,
   "runtime_generation": {
     "all_global_cells_supported": true,
