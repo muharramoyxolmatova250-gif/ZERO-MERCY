@@ -94,25 +94,63 @@ func _build_chunk(data: Dictionary, coord: Vector2i) -> Node3D:
 	root.name = "EarthTile_%d" % int(data.get("tile_id", -1))
 	root.position = Vector3(coord.x * TILE_WIDTH, 0.0, coord.y * TILE_DEPTH)
 	_add_terrain(root, data.get("terrain", {}).get("samples", []))
-	_add_box(root, "NorthSouthAvenue", Vector3(0, 0.5, 0), Vector3(30, 0.12, TILE_DEPTH), road_material, false)
-	_add_box(root, "EastWestAvenue", Vector3(0, 0.52, 0), Vector3(TILE_WIDTH, 0.12, 30), road_material, false)
-	_add_neon_line(root, Vector3(-14, 0.62, -TILE_DEPTH * 0.5), Vector3(-14, 0.62, TILE_DEPTH * 0.5), Color(0.0, 0.8, 1.0))
-	_add_neon_line(root, Vector3(-TILE_WIDTH * 0.5, 0.64, 14), Vector3(TILE_WIDTH * 0.5, 0.64, 14), Color(1.0, 0.05, 0.42))
+
+	var roads: Array = data.get("roads", [])
+	if roads.is_empty():
+		_add_road(root, "FallbackAvenueNS", "north_south", 0.0, 30.0, 0.5, Color(0.0, 0.8, 1.0))
+		_add_road(root, "FallbackAvenueEW", "east_west", 0.0, 30.0, 0.52, Color(1.0, 0.05, 0.42))
+	else:
+		for i in range(mini(roads.size(), 10)):
+			var road: Dictionary = roads[i]
+			var axis := str(road.get("axis", "north_south"))
+			var seed_value := int(road.get("seed", i))
+			var offset := float(abs(seed_value) % 7 - 3) * 95.0
+			var lanes := int(road.get("lanes", 2))
+			var width := clampf(float(maxi(lanes, 1)) * 3.4, 4.0, 26.0)
+			var road_y := 8.0 if bool(road.get("elevated", false)) else 0.5
+			var neon := Color(0.0, 0.8, 1.0) if i % 2 == 0 else Color(1.0, 0.05, 0.42)
+			_add_road(root, "Road_%02d_%s" % [i, str(road.get("type", "street"))], axis, offset, width, road_y, neon)
+
 	var buildings: Array = data.get("building_seeds", [])
-	for i in range(buildings.size()):
+	for i in range(mini(buildings.size(), 32)):
 		var b: Dictionary = buildings[i]
 		var floors := int(b.get("floors", 8))
-		var height := maxf(8.0, float(floors) * 3.6)
-		var width := 34.0 + float(int(b.get("seed", i)) % 48)
-		var depth := 34.0 + float((int(b.get("seed", i)) >> 4) % 48)
+		var height := maxf(8.0, float(b.get("height_m", float(floors) * 3.6)))
+		var width := clampf(float(b.get("width_m", 34.0 + float(int(b.get("seed", i)) % 48))), 14.0, 110.0)
+		var depth := clampf(float(b.get("depth_m", 34.0 + float((int(b.get("seed", i)) >> 4) % 48))), 14.0, 110.0)
 		var px := (float(b.get("u", 0.5)) - 0.5) * (TILE_WIDTH - 180.0)
 		var pz := (float(b.get("v", 0.5)) - 0.5) * (TILE_DEPTH - 180.0)
 		if absf(px) < 65.0 or absf(pz) < 65.0:
 			continue
 		var material := building_materials[i % building_materials.size()]
-		_add_box(root, "Tower_%02d" % i, Vector3(px, height * 0.5 + 1.0, pz), Vector3(width, height, depth), material, true)
+		_add_box(root, "Tower_%02d_%s" % [i, str(b.get("style", "arcology"))], Vector3(px, height * 0.5 + 1.0, pz), Vector3(width, height, depth), material, true)
 		_add_box(root, "RoofGlow_%02d" % i, Vector3(px, height + 1.6, pz), Vector3(width * 0.82, 1.2, depth * 0.82), _neon_material(i), false)
+
+	_add_archived_street_props(root, data.get("street_props", []))
 	return root
+
+
+func _add_road(parent: Node3D, label: String, axis: String, offset: float, width: float, road_y: float, neon: Color) -> void:
+	var pos := Vector3(offset, road_y, 0.0) if axis == "north_south" else Vector3(0.0, road_y, offset)
+	var size := Vector3(width, 0.16, TILE_DEPTH) if axis == "north_south" else Vector3(TILE_WIDTH, 0.16, width)
+	if axis == "diagonal":
+		size = Vector3(width, 0.16, minf(TILE_WIDTH, TILE_DEPTH))
+		pos = Vector3(offset, road_y, 0.0)
+	_add_box(parent, label, pos, size, road_material, false)
+	if axis == "north_south":
+		_add_neon_line(parent, Vector3(offset, road_y + 0.13, -TILE_DEPTH * 0.5), Vector3(offset, road_y + 0.13, TILE_DEPTH * 0.5), neon)
+	else:
+		_add_neon_line(parent, Vector3(-TILE_WIDTH * 0.5, road_y + 0.13, offset), Vector3(TILE_WIDTH * 0.5, road_y + 0.13, offset), neon)
+
+
+func _add_archived_street_props(parent: Node3D, props: Array) -> void:
+	for i in range(mini(props.size(), 12)):
+		var prop: Dictionary = props[i]
+		var px := (float(prop.get("u", 0.5)) - 0.5) * (TILE_WIDTH - 160.0)
+		var pz := (float(prop.get("v", 0.5)) - 0.5) * (TILE_DEPTH - 160.0)
+		var kind := str(prop.get("kind", "street_light"))
+		var size := Vector3(3.0, 9.0, 3.0) if kind in ["street_light", "camera", "charging_pylon"] else Vector3(8.0, 4.0, 3.0)
+		_add_box(parent, "Prop_%02d_%s" % [i, kind], Vector3(px, size.y * 0.5, pz), size, _neon_material(i), false)
 
 func _add_terrain(parent: Node3D, samples: Array) -> void:
 	var rows := samples.size()
