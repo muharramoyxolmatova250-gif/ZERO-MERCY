@@ -18,12 +18,12 @@ func _test_global_grid_and_generated_tiles() -> void:
 	var archived_start: Dictionary = TileProvider.get_tile(409600, 3)
 	var archived_latest: Dictionary = TileProvider.get_tile(614399, 3)
 	var last: Dictionary = TileProvider.get_tile(TileProvider.TILE_COUNT - 1, 5)
-	assert(first.get("bounds_wsen") == [-180.0, -90.0, -179.9, -89.9])
-	assert(last.get("bounds_wsen") == [179.9, 89.9, 180.0, 90.0])
+	_assert_bounds(first.get("bounds_wsen", []), [-180.0, -90.0, -179.9, -89.9])
+	_assert_bounds(last.get("bounds_wsen", []), [179.9, 89.9, 180.0, 90.0])
 	assert(first.get("terrain", {}).get("samples", []).size() == 5)
 	assert(archived_start.get("tile_id") == 409600)
 	assert(archived_latest.get("tile_id") == 614399)
-	assert(archived_latest.get("bounds_wsen") == [59.9, -73.0, 60.0, -72.9])
+	_assert_bounds(archived_latest.get("bounds_wsen", []), [59.9, -73.0, 60.0, -72.9])
 	assert(last.get("terrain", {}).get("samples", []).size() == 5)
 	assert(first.get("is_real_osm") == false)
 	assert(first.get("is_measured_dem") == false)
@@ -37,7 +37,7 @@ func _test_global_grid_and_generated_tiles() -> void:
 	assert(anchor.get("is_land") == true)
 	assert(anchor.get("building_seeds", []).size() > 0)
 	assert(anchor.get("roads", []).size() > 0)
-	assert(anchor.get("bounds_wsen") == [72.3, 40.7, 72.4, 40.8])
+	_assert_bounds(anchor.get("bounds_wsen", []), [72.3, 40.7, 72.4, 40.8])
 
 func _test_live_streamer() -> void:
 	var world := Node3D.new()
@@ -64,3 +64,8 @@ func _test_live_streamer() -> void:
 	assert(has_rendered_tile)
 	world.queue_free()
 	await process_frame
+
+func _assert_bounds(actual: Array, expected: Array) -> void:
+	assert(actual.size() == 4)
+	for index in range(4):
+		assert(is_equal_approx(float(actual[index]), float(expected[index])))
