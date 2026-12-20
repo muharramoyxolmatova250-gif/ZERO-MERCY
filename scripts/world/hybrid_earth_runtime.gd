@@ -20,6 +20,7 @@ func _start_procedural_fallback() -> void:
 	procedural_layer = Node3D.new()
 	procedural_layer.name = "ProceduralCyberpunkFallback"
 	procedural_layer.set_script(PROCEDURAL_STREAMER)
+	procedural_layer.set("target_path", NodePath("../../Dara"))
 	add_child(procedural_layer)
 
 func _start_verified_source_overlay() -> void:
