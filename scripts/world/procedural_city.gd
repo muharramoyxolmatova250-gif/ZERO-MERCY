@@ -134,7 +134,7 @@ func _add_road_identity_details() -> void:
 	for street in range(blocks_per_side + 1):
 		var offset := first + float(street) * block_spacing
 		for side in [-1.0, 1.0]:
-			var curb_offset := side * (road_width * 0.5 + 1.35)
+			var curb_offset: float = side * (road_width * 0.5 + 1.35)
 			_box(Vector3(offset + curb_offset, 0.045, 0.0), Vector3(2.7, 0.18, extent), Color(0.025, 0.045, 0.065), false, false)
 			_box(Vector3(offset + side * (road_width * 0.5 + 2.62), 0.14, 0.0), Vector3(0.12, 0.08, extent), Color(0.0, 0.42, 0.68), true, false)
 			_box(Vector3(0.0, 0.045, offset + curb_offset), Vector3(extent, 0.18, 2.7), Color(0.025, 0.045, 0.065), false, false)
