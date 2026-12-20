@@ -21,5 +21,9 @@ func _initialize() -> void:
 	if runtime.real_region_index_available:
 		assert(runtime.real_data_layer != null)
 		assert(runtime.real_data_layer.get_script() == preload("res://scripts/world/region_streamer.gd"))
-	print("PASS ZERO MERCY hybrid Earth runtime: procedural fallback and optional verified OSM/DEM overlay.")
+		assert(runtime.real_data_layer.indexed_tile_count > 0)
+		assert(FileAccess.file_exists("res://data/osm/tiles/andijan/723_406.geojson"))
+		assert(FileAccess.file_exists("res://data/terrain/tiles/global/723_406.json"))
+		assert(FileAccess.file_exists("res://data/terrain/tiles/global/723_406.f32"))
+	print("PASS ZERO MERCY hybrid Earth runtime: procedural fallback plus indexed OSM/DEM source coverage.")
 	quit()
