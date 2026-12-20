@@ -7,6 +7,7 @@ const NPCSelfDirection = preload("res://scripts/world/npc_self_direction.gd")
 const NPCCognitiveArchitecture = preload("res://scripts/world/npc_cognitive_architecture.gd")
 const NPCSimulationAwareness = preload("res://scripts/world/npc_simulation_awareness.gd")
 const NPCProceduralAnimation = preload("res://scripts/world/npc_procedural_animation.gd")
+const NPCFutureSociety = preload("res://scripts/world/npc_future_society.gd")
 ## Lightweight ambient pedestrian that loops a local sidewalk route.
 @export var route: PackedVector3Array = PackedVector3Array()
 @export_range(0.2, 5.0, 0.1) var walk_speed := 1.25
@@ -78,6 +79,8 @@ var _planned_action: Dictionary = {}
 var _last_economic_goal_id := ""
 var _cognitive_reflection_timer := 0.0
 var _cognitive_plan_id := -1
+var _society_pressure_timer := 0.0
+var _future_society = NPCFutureSociety.new()
 @export var citizen_id := ""
 @export var city_id := ""
 @export var occupation := "resident"
@@ -198,6 +201,10 @@ func _physics_process(delta: float) -> void:
 	if _social_memory_decay_timer >= 10.0:
 		_social_memory_decay_timer = 0.0
 		_cognition.decay_social_memories(int(life_profile.get("simulation_day", 0)))
+	_society_pressure_timer += delta
+	if _society_pressure_timer >= 30.0:
+		_society_pressure_timer = 0.0
+		_future_society.process_society_pressure({"stress":_stress,"financial_pressure":float(life_profile.get("debt",0.0))/1000.0,"social_need":_social_need,"hour":int(Time.get_time_dict_from_system().get("hour",12))})
 	_needs_sync_timer += delta
 	if _needs_sync_timer >= 15.0:
 		_needs_sync_timer = 0.0
@@ -340,6 +347,7 @@ func _initialize_personality() -> void:
 	else:
 		_long_term_goal = "build_a_stable_life"
 	_cognition.initialize(citizen_id, _personality_traits)
+	_future_society.initialize(citizen_id, _personality_traits)
 	_dialogue.initialize(citizen_id, _personality_traits, life_profile)
 	_action_planner.initialize(citizen_id, _personality_traits)
 	_motion_controller.initialize(citizen_id, _personality_traits, walk_speed)
@@ -411,6 +419,10 @@ func _decide_goal() -> void:
 		"commute": 0.9 if hour in [7, 8, 17, 18] else 0.18,
 		"avoid_crowd": _stress * (0.45 + (1.0 - risk_tolerance) * 0.35)
 	}
+	var society_biases: Dictionary = _future_society.evaluate_goal_biases({"stress":_stress,"financial_pressure":float(life_profile.get("debt",0.0))/1000.0,"social_need":_social_need,"curiosity":_curiosity})
+	for society_goal in society_biases:
+		if scores.has(society_goal):
+			scores[society_goal] = float(scores[society_goal]) + float(society_biases[society_goal])
 	if _long_term_goal == "career_success":
 		scores["work"] = float(scores["work"]) + 0.32
 	elif _long_term_goal == "help_others":
@@ -751,7 +763,7 @@ func _scan_social_context() -> void:
 			_social_target = candidate
 
 func get_ai_snapshot() -> Dictionary:
-	return {"cognition":_independent_mind.get_cognitive_snapshot(),"id":citizen_id,"goal":current_goal,"energy":_energy,"hunger":_hunger,"social":_social_need,"stress":_stress,"flee_timer":_crime_flee_timer,"last_crime_id":_last_crime_id,"crowd_avoidance":true,"memories":_memory.size(),"decisions":ai_decision_count,"personality_traits":_personality_traits.duplicate(true),"long_term_goal":_long_term_goal,"decision_reason":_decision_reason,"route_nodes":route.size(),"route_target_index":_target_index,"route_goal":_last_routed_goal,"route_active":not _last_routed_goal.is_empty(),"building_visit_phase":_building_visit_phase,"indoor_activity":_indoor_activity,"indoor_activity_time":_indoor_activity_time,"name":str(life_profile.get("name",citizen_id)),"age_years":int(life_profile.get("age_years",30)),"life_stage":str(life_profile.get("life_stage","adult")),"occupation":occupation,"marital_status":str(life_profile.get("marital_status","single")),"children":int(life_profile.get("children_count",0)),"phone_visible":is_using_phone,"phone_interactions":phone_interaction_count,"phone_battery":_phone_battery_visual,"phone_action_cooldown":_phone_action_cooldown,"last_browser_topic":_last_browser_topic,"animation_pose":_animation_controller.get_pose_snapshot()}
+	return {"cognition":_independent_mind.get_cognitive_snapshot(),"id":citizen_id,"goal":current_goal,"energy":_energy,"hunger":_hunger,"social":_social_need,"stress":_stress,"flee_timer":_crime_flee_timer,"last_crime_id":_last_crime_id,"crowd_avoidance":true,"memories":_memory.size(),"decisions":ai_decision_count,"personality_traits":_personality_traits.duplicate(true),"long_term_goal":_long_term_goal,"decision_reason":_decision_reason,"route_nodes":route.size(),"route_target_index":_target_index,"route_goal":_last_routed_goal,"route_active":not _last_routed_goal.is_empty(),"building_visit_phase":_building_visit_phase,"indoor_activity":_indoor_activity,"indoor_activity_time":_indoor_activity_time,"name":str(life_profile.get("name",citizen_id)),"age_years":int(life_profile.get("age_years",30)),"life_stage":str(life_profile.get("life_stage","adult")),"occupation":occupation,"marital_status":str(life_profile.get("marital_status","single")),"children":int(life_profile.get("children_count",0)),"phone_visible":is_using_phone,"phone_interactions":phone_interaction_count,"phone_battery":_phone_battery_visual,"future_society":_future_society.get_snapshot(),"phone_action_cooldown":_phone_action_cooldown,"last_browser_topic":_last_browser_topic,"animation_pose":_animation_controller.get_pose_snapshot()}
 
 func remember_event(event_name: String) -> void:
 	_memory.append(event_name)
@@ -926,6 +938,7 @@ func _consider_autonomous_phone_use() -> void:
 			var watched: Dictionary = media_feed[_rng.randi_range(0, media_feed.size() - 1)]
 			var watch_time := _rng.randf_range(18.0, minf(180.0, float(watched.get("duration_seconds", 180))))
 			life_sim.call("record_phone_media_view", citizen_id, str(watched.get("id", "")), watch_time)
+			_future_society.record_digital_action("algorithmic_feed_view", false, false)
 			remember_event("watched_video:" + str(watched.get("topic", "variety")))
 			_phone_action_cooldown = _rng.randf_range(45.0, 120.0)
 			_phone_battery_visual = maxf(0.15, _phone_battery_visual - watch_time * 0.0008)
@@ -937,6 +950,7 @@ func _consider_autonomous_phone_use() -> void:
 		if not image_feed.is_empty():
 			var image_item: Dictionary = image_feed[_rng.randi_range(0, image_feed.size() - 1)]
 			life_sim.call("record_phone_media_view", citizen_id, str(image_item.get("id", "")), _rng.randf_range(3.0, 12.0))
+			_future_society.record_digital_action("image_feed_view", false, false)
 			if _rng.randf() < 0.3 and life_sim.has_method("react_to_phone_media"):
 				life_sim.call("react_to_phone_media", citizen_id, str(image_item.get("id", "")), "like")
 			remember_event("viewed_phone_image:" + str(image_item.get("topic", "photo")))
@@ -977,6 +991,7 @@ func _consider_autonomous_phone_use() -> void:
 		var topic: String = topics[_rng.randi_range(0, topics.size() - 1)]
 		var captions := ["Bugungi lahza!", "Shahardan yangi kadrlar.", "Buni ko'rishingiz kerak.", "Yangi taassurotlar."]
 		life_sim.call("publish_phone_media", citizen_id, media_kind, topic.capitalize() + " — " + str(_rng.randi_range(1, 9999)), topic, captions[_rng.randi_range(0, captions.size() - 1)])
+		_future_society.record_digital_action("public_media_upload", true, true)
 		remember_event("shared_phone_" + media_kind)
 		_phone_action_cooldown = _rng.randf_range(90.0, 180.0)
 		_set_phone_visible(true)
@@ -1089,6 +1104,7 @@ func _consider_autonomous_phone_use() -> void:
 	if _curiosity > 0.66 and life_sim.has_method("publish_phone_post") and _rng.randf() < 0.2:
 		var posts := ["Bugun shahar juda gavjum.", "Yangi kun, yangi rejalar.", "Bugun yaxshi voqea yuz berdi.", "Kelajak tez o'zgaryapti."]
 		life_sim.call("publish_phone_post", citizen_id, posts[_rng.randi_range(0, posts.size() - 1)], "curious")
+		_future_society.record_digital_action("public_post", true, true)
 		remember_event("published_phone_post")
 		_phone_action_cooldown = _rng.randf_range(80.0, 160.0)
 		_phone_battery_visual = maxf(0.15, _phone_battery_visual - 0.02)
