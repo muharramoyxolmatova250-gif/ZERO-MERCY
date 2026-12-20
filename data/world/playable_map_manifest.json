@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "name": "ZERO MERCY playable global map runtime",
+  "grid": {
+    "columns": 3600,
+    "rows": 1800,
+    "tile_degrees": 0.1,
+    "tile_count": 6480000,
+    "indexing": "row-major; tile_id = y * 3600 + x",
+    "bounds_wsen": [-180.0, -90.0, 180.0, 90.0]
+  },
+  "prebuilt_descriptor_coverage": [
+    {"tile_id_start": 0, "tile_id_end": 307199, "format": "JSONL"},
+    {"tile_id_start": 409600, "tile_id_end": 614399, "format": "gzip JSON"}
+  ],
+  "prebuilt_descriptor_count": 512000,
+  "runtime_generated_gap": {
+    "tile_id_start": 307200,
+    "tile_id_end": 409599,
+    "count": 102400
+  },
+  "runtime_generation": {
+    "all_global_cells_supported": true,
+    "land_water_source": "data/world/fast_global_land_mask.bin",
+    "terrain": "synthetic gameplay heightfield unless verified DEM overlay exists",
+    "roads_and_buildings": "procedural cyberpunk descriptors on land cells",
+    "real_osm": false,
+    "measured_dem": false
+  },
+  "streaming": {
+    "scene_owner": "scripts/world/hybrid_earth_runtime.gd",
+    "tile_streamer": "scripts/world/procedural_earth_streamer.gd",
+    "tile_provider": "scripts/world/procedural_tile_provider.gd",
+    "load_radius_tiles": 1,
+    "unload_radius_tiles": 2,
+    "new_tiles_per_frame": 2
+  },
+  "truthfulness": "The runtime can stream the complete global grid, but fictional procedural descriptors are not real OSM or measured DEM. Verified local OSM/DEM overlays are used only where their index and source files exist."
+}
