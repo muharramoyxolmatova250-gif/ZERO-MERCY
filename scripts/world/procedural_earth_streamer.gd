@@ -197,6 +197,7 @@ func _add_terrain(parent: Node3D, samples: Array) -> void:
 	var cols: int = samples[0].size()
 	var center_height := float(samples[rows / 2][cols / 2])
 	var vertices := PackedVector3Array()
+	var normals := PackedVector3Array()
 	var uvs := PackedVector2Array()
 	for z in range(rows):
 		if typeof(samples[z]) != TYPE_ARRAY or samples[z].size() != cols:
@@ -204,6 +205,7 @@ func _add_terrain(parent: Node3D, samples: Array) -> void:
 		for x in range(cols):
 			var elevation := clampf((float(samples[z][x]) - center_height) * TERRAIN_VERTICAL_SCALE, -35.0, 35.0)
 			vertices.append(Vector3((float(x) / float(cols - 1) - 0.5) * TILE_WIDTH, elevation, (float(z) / float(rows - 1) - 0.5) * TILE_DEPTH))
+			normals.append(Vector3.UP)
 			uvs.append(Vector2(float(x) / float(cols - 1), float(z) / float(rows - 1)))
 	var indices := PackedInt32Array()
 	for z in range(rows - 1):
@@ -216,16 +218,14 @@ func _add_terrain(parent: Node3D, samples: Array) -> void:
 	var arrays: Array = []
 	arrays.resize(Mesh.ARRAY_MAX)
 	arrays[Mesh.ARRAY_VERTEX] = vertices
+	arrays[Mesh.ARRAY_NORMAL] = normals
 	arrays[Mesh.ARRAY_TEX_UV] = uvs
 	arrays[Mesh.ARRAY_INDEX] = indices
-	var mesh := ArrayMesh.new()
-	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
-	var surface := SurfaceTool.new()
-	surface.create_from(mesh, 0)
-	surface.generate_normals()
+	var terrain_mesh := ArrayMesh.new()
+	terrain_mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
 	var visual := MeshInstance3D.new()
 	visual.name = "SyntheticTerrainMesh"
-	visual.mesh = surface.commit()
+	visual.mesh = terrain_mesh
 	visual.material_override = ground_material
 	parent.add_child(visual)
 	var terrain_body := StaticBody3D.new()
