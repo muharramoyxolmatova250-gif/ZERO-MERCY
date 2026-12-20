@@ -135,6 +135,15 @@ func _building(base: Vector3, size: Vector3) -> void:
 	if generate_collision:
 		_building_collision_shell(base, size)
 	_building_lobby(base, size, _window_materials[rng.randi_range(0, 1)].albedo_color)
+	# Every generated building receives a complete multi-floor interior stack.
+	var interior := Node3D.new()
+	interior.name = "WalkableInterior_" + str(_building_destinations.size() - 1)
+	interior.set_script(load("res://scripts/world/building_interior_generator.gd"))
+	interior.set("building_size", size)
+	interior.set("accent_color", _window_materials[rng.randi_range(0, 1)].albedo_color)
+	interior.set("building_kind", destination_category)
+	interior.position = base
+	add_child(interior)
 	var accent_index := rng.randi_range(0, 1)
 	var accent: Color = _window_materials[accent_index].albedo_color
 	_box(base + Vector3(0, size.y + 0.12, 0), Vector3(size.x + 0.4, 0.24, size.z + 0.4), accent, true, false)
