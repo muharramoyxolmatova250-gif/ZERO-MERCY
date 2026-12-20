@@ -95,8 +95,8 @@ func _load_one() -> void:
 	loaded[key] = {"state": "loaded", "node": chunk, "tile_id": tile_id}
 
 func _tile_id_for_chunk(chunk: Vector2i) -> int:
-	var anchor_x := clampi(floori((ANCHOR_LON + 180.0) / TILE_DEGREES), 0, GRID_COLUMNS - 1)
-	var anchor_y := clampi(floori((ANCHOR_LAT + 90.0) / TILE_DEGREES), 0, GRID_ROWS - 1)
+	var anchor_x := clampi(floori((ANCHOR_LON + 180.0) / TILE_DEGREES + 0.00001), 0, GRID_COLUMNS - 1)
+	var anchor_y := clampi(floori((ANCHOR_LAT + 90.0) / TILE_DEGREES + 0.00001), 0, GRID_ROWS - 1)
 	var gx := anchor_x + chunk.x
 	var gy := anchor_y - chunk.y
 	if gx < 0 or gx >= GRID_COLUMNS or gy < 0 or gy >= GRID_ROWS:
