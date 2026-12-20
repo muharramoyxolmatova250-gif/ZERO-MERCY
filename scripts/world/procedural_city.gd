@@ -121,6 +121,55 @@ func _roads_and_blocks() -> void:
 		for z in range(blocks_per_side):
 			var center := Vector3((float(x) - float(blocks_per_side - 1) * 0.5) * block_spacing, 0, (float(z) - float(blocks_per_side - 1) * 0.5) * block_spacing)
 			_block(center)
+	_add_road_identity_details()
+
+
+func _add_road_identity_details() -> void:
+	# Individually laid sidewalks and lane markings give every street a readable
+	# physical profile instead of leaving the city as a set of plain road slabs.
+	var extent := blocks_per_side * block_spacing + road_width
+	var first := -float(blocks_per_side) * block_spacing * 0.5
+	var vertical_dashes: Array[Transform3D] = []
+	var horizontal_dashes: Array[Transform3D] = []
+	for street in range(blocks_per_side + 1):
+		var offset := first + float(street) * block_spacing
+		for side in [-1.0, 1.0]:
+			var curb_offset := side * (road_width * 0.5 + 1.35)
+			_box(Vector3(offset + curb_offset, 0.045, 0.0), Vector3(2.7, 0.18, extent), Color(0.025, 0.045, 0.065), false, false)
+			_box(Vector3(offset + side * (road_width * 0.5 + 2.62), 0.14, 0.0), Vector3(0.12, 0.08, extent), Color(0.0, 0.42, 0.68), true, false)
+			_box(Vector3(0.0, 0.045, offset + curb_offset), Vector3(extent, 0.18, 2.7), Color(0.025, 0.045, 0.065), false, false)
+			_box(Vector3(0.0, 0.14, offset + side * (road_width * 0.5 + 2.62)), Vector3(extent, 0.08, 0.12), Color(1.0, 0.08, 0.42), true, false)
+		var dash_count := int(extent / 30.0)
+		for dash in range(dash_count):
+			var along := -extent * 0.5 + float(dash) * 30.0 + 15.0
+			vertical_dashes.append(Transform3D(Basis(), Vector3(offset - road_width * 0.22, 0.065, along)))
+			vertical_dashes.append(Transform3D(Basis(), Vector3(offset + road_width * 0.22, 0.065, along)))
+			horizontal_dashes.append(Transform3D(Basis(Vector3.UP, PI * 0.5), Vector3(along, 0.065, offset - road_width * 0.22)))
+			horizontal_dashes.append(Transform3D(Basis(Vector3.UP, PI * 0.5), Vector3(along, 0.065, offset + road_width * 0.22)))
+	_add_road_dash_mesh("VerticalStreetLaneDashes", vertical_dashes)
+	_add_road_dash_mesh("HorizontalStreetLaneDashes", horizontal_dashes)
+
+
+func _add_road_dash_mesh(label: String, transforms: Array[Transform3D]) -> void:
+	if transforms.is_empty():
+		return
+	var mesh := BoxMesh.new()
+	mesh.size = Vector3(0.14, 0.025, 6.0)
+	var multi := MultiMesh.new()
+	multi.transform_format = MultiMesh.TRANSFORM_3D
+	multi.mesh = mesh
+	multi.instance_count = transforms.size()
+	for index in range(transforms.size()):
+		multi.set_instance_transform(index, transforms[index])
+	var instance := MultiMeshInstance3D.new()
+	instance.name = label
+	instance.multimesh = multi
+	var material := StandardMaterial3D.new()
+	material.albedo_color = Color(0.52, 0.78, 0.88)
+	material.metallic = 0.25
+	material.roughness = 0.42
+	instance.material_override = material
+	add_child(instance)
 
 
 func _spawn_elevated_arterials() -> void:
@@ -268,6 +317,35 @@ func _building(base: Vector3, size: Vector3) -> void:
 	_glass_facade_panels(base, size)
 	_ground_floor_frontage(base, size, accent)
 	_roof_detail(base, size, accent)
+	_architectural_signature(base, size, accent)
+
+
+func _architectural_signature(base: Vector3, size: Vector3, accent: Color) -> void:
+	# Each address receives a seeded skyline identity: stepped crowns, offset
+	# crowns, twin spires, rooftop gardens or illuminated crown frames.
+	var style := rng.randi_range(0, 4)
+	var roof_y := size.y + 1.0
+	match style:
+		0:
+			var tier_width := size.x * 0.72
+			var tier_depth := size.z * 0.72
+			_box(base + Vector3(0.0, size.y + 2.2, 0.0), Vector3(tier_width, 2.4, tier_depth), Color(0.025, 0.04, 0.065), false, false)
+			_box(base + Vector3(0.0, size.y + 3.45, 0.0), Vector3(tier_width * 0.72, 0.12, tier_depth * 0.72), accent, true, false)
+		1:
+			for side in [-1.0, 1.0]:
+				_box(base + Vector3(side * size.x * 0.27, roof_y + 5.0, 0.0), Vector3(0.34, 10.0, 0.34), accent, true, false)
+			_box(base + Vector3(0.0, roof_y + 2.0, 0.0), Vector3(size.x * 0.7, 0.22, size.z * 0.7), accent, true, false)
+		2:
+			_box(base + Vector3(size.x * 0.22, roof_y + 1.5, 0.0), Vector3(size.x * 0.48, 2.8, size.z * 0.82), Color(0.035, 0.055, 0.08), false, false)
+			_box(base + Vector3(size.x * 0.22, roof_y + 3.0, 0.0), Vector3(size.x * 0.48, 0.12, size.z * 0.82), accent, true, false)
+		3:
+			var mast_height := rng.randf_range(9.0, 24.0)
+			_box(base + Vector3(0.0, roof_y + mast_height * 0.5, 0.0), Vector3(0.24, mast_height, 0.24), accent, true, false)
+			_box(base + Vector3(0.0, roof_y + mast_height * 0.82, 0.0), Vector3(size.x * 0.36, 0.16, 0.16), accent, true, false)
+		4:
+			for side in [-1.0, 1.0]:
+				_box(base + Vector3(side * size.x * 0.31, roof_y + 1.8, 0.0), Vector3(0.18, 3.6, size.z * 0.72), accent, true, false)
+			_box(base + Vector3(0.0, roof_y + 3.55, 0.0), Vector3(size.x * 0.68, 0.16, 0.16), accent, true, false)
 
 
 
