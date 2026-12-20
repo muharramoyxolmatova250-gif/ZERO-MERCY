@@ -1,12 +1,11 @@
 class_name ProceduralTileProvider
 extends RefCounted
 ## ZERO MERCY deterministic runtime tile provider.
-## Generates compact gameplay placeholders on demand; it does NOT contain real
-## OpenStreetMap roads/buildings or measured DEM elevation data.
+## Loads committed fictional cyberpunk descriptors where available and generates
+## deterministic procedural fallback data for all other global grid cells.
+## Real OSM/DEM is supplied separately by RegionStreamer.
 ##
 ## Global grid: 3600 x 1800 cells at 0.1 degrees; row-major tile IDs.
-## A tile is generated from its ID, so it is stable without storing millions
-## of JSON files in the repository.
 
 const GRID_COLUMNS: int = 3600
 const GRID_ROWS: int = 1800
