@@ -5,6 +5,7 @@ const TileProvider = preload("res://scripts/world/procedural_tile_provider.gd")
 func _initialize() -> void:
 	_test_global_grid_bounds()
 	_test_deterministic_tile_data()
+	_test_archived_gameplay_batches()
 	_test_batch_contiguity()
 	print("PASS ZERO MERCY tile runtime: global bounds, deterministic descriptors, 256-tile batches.")
 	quit()
@@ -30,6 +31,21 @@ func _test_deterministic_tile_data() -> void:
 	assert(a.get("building_seeds", []) is Array)
 	assert(a.get("is_real_osm") == false)
 	assert(a.get("is_measured_dem") == false)
+
+
+func _test_archived_gameplay_batches() -> void:
+	var first: Dictionary = TileProvider.get_tile(512000, 3)
+	assert(first.get("tile_id") == 512000)
+	assert(first.get("source") == "ZERO_MERCY_FICTIONAL_GAME_DATA")
+	assert(first.get("is_real_osm") == false)
+	assert(first.get("is_measured_dem") == false)
+	assert(first.get("building_seeds", []).size() > 0)
+	assert(first.get("roads", []).size() > 0)
+	var last: Dictionary = TileProvider.get_tile(614399, 3)
+	assert(last.get("tile_id") == 614399)
+	assert(last.get("grid_x") == 2399)
+	assert(last.get("grid_y") == 170)
+	assert(last.get("building_seeds", []).size() > 0)
 
 func _test_batch_contiguity() -> void:
 	var batch: Array[Dictionary] = TileProvider.get_batch(1, 3)
