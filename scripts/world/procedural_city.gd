@@ -144,6 +144,24 @@ func _building(base: Vector3, size: Vector3) -> void:
 	interior.set("building_kind", destination_category)
 	interior.position = base
 	add_child(interior)
+
+	# Each entrance opens automatically for nearby pedestrians and the player.
+	var entry_door := Node3D.new()
+	entry_door.name = "AutomaticEntryDoor_" + str(_building_destinations.size() - 1)
+	entry_door.set_script(load("res://scripts/world/building_entry_door.gd"))
+	entry_door.set("building_size", size)
+	entry_door.set("door_width", minf(2.2, size.x * 0.24))
+	entry_door.set("door_height", minf(3.0, size.y))
+	entry_door.position = base
+	add_child(entry_door)
+	# E moves Dara between every generated floor using the building's elevator.
+	var elevator := Node3D.new()
+	elevator.name = "ElevatorController_" + str(_building_destinations.size() - 1)
+	elevator.set_script(load("res://scripts/world/building_elevator_controller.gd"))
+	elevator.set("building_size", size)
+	elevator.set("floor_count", clampi(int(floor(size.y / 3.2)), 1, 32))
+	elevator.position = base
+	add_child(elevator)
 	var accent_index := rng.randi_range(0, 1)
 	var accent: Color = _window_materials[accent_index].albedo_color
 	_box(base + Vector3(0, size.y + 0.12, 0), Vector3(size.x + 0.4, 0.24, size.z + 0.4), accent, true, false)
