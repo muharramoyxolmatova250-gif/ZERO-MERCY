@@ -1,0 +1,39 @@
+extends SceneTree
+
+const TileProvider = preload("res://scripts/world/procedural_tile_provider.gd")
+
+func _initialize() -> void:
+	_test_global_grid_bounds()
+	_test_deterministic_tile_data()
+	_test_batch_contiguity()
+	print("PASS ZERO MERCY tile runtime: global bounds, deterministic descriptors, 256-tile batches.")
+	quit()
+
+func _test_global_grid_bounds() -> void:
+	assert(TileProvider.GRID_COLUMNS == 3600)
+	assert(TileProvider.GRID_ROWS == 1800)
+	assert(TileProvider.TILE_COUNT == 6480000)
+	assert(is_equal_approx(TileProvider.TILE_DEGREES, 0.1))
+	var first: Dictionary = TileProvider.get_tile(0, 3)
+	var last: Dictionary = TileProvider.get_tile(TileProvider.TILE_COUNT - 1, 3)
+	assert(first.get("bounds_wsen") == [-180.0, -90.0, -179.9, -89.9])
+	assert(last.get("bounds_wsen") == [179.9, 89.9, 180.0, 90.0])
+	assert(TileProvider.get_tile(-1).is_empty())
+	assert(TileProvider.get_tile(TileProvider.TILE_COUNT).is_empty())
+
+func _test_deterministic_tile_data() -> void:
+	var a: Dictionary = TileProvider.get_tile(123456, 5)
+	var b: Dictionary = TileProvider.get_tile(123456, 5)
+	assert(a == b)
+	assert(a.get("terrain", {}).get("samples", []).size() == 5)
+	assert(a.get("roads", []) is Array)
+	assert(a.get("building_seeds", []) is Array)
+	assert(a.get("is_real_osm") == false)
+	assert(a.get("is_measured_dem") == false)
+
+func _test_batch_contiguity() -> void:
+	var batch: Array[Dictionary] = TileProvider.get_batch(1, 3)
+	assert(batch.size() == 256)
+	assert(batch[0].get("tile_id") == 256)
+	assert(batch[255].get("tile_id") == 511)
+	assert(TileProvider.get_batch(-1).is_empty())
