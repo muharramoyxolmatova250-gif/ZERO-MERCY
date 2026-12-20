@@ -7,6 +7,8 @@ The main gameplay scene starts `scripts/world/hybrid_earth_runtime.gd`. It owns 
 1. **Cyberpunk tile layer:** `procedural_earth_streamer.gd` asks `ProceduralTileProvider` for the tiles around Dara. The provider reads the committed gzip JSON archives for batch indices 1600–2399 (tile IDs 409,600–614,399), decompresses one batch on demand, and caches that batch. The descriptor is normalized into runtime terrain, road, building, and prop data. For tile IDs without a committed archive, the provider creates deterministic procedural fallback data.
 2. **Verified geography overlay:** when `data/world/region_tiles.json` exists, `region_streamer.gd` loads OSM GeoJSON and float32 DEM files that are actually present. The overlay is source-backed; missing files are not represented as real geography.
 
+**Geographic limitation of the stored archive range:** IDs 409,600–614,399 are row-major global-grid IDs, not a globally scattered sample. They span grid rows 113–170 (approximately 78.7°S to 73.0°S), mostly Antarctica and the Southern Ocean. They therefore do not represent 204,800 evenly distributed cities around Earth. The runtime can generate any other global cell procedurally, and the separate OSM/DEM index supplies source-backed regional cells where available.
+
 ## Runtime geometry and budgets
 
 - 0.1-degree global grid: 3,600 columns × 1,800 rows (6,480,000 logical cells).
