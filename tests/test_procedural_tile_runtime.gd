@@ -17,8 +17,10 @@ func _test_global_grid_bounds() -> void:
 	assert(is_equal_approx(TileProvider.TILE_DEGREES, 0.1))
 	var first: Dictionary = TileProvider.get_tile(0, 3)
 	var last: Dictionary = TileProvider.get_tile(TileProvider.TILE_COUNT - 1, 3)
-	assert(first.get("bounds_wsen") == [-180.0, -90.0, -179.9, -89.9])
-	assert(last.get("bounds_wsen") == [179.9, 89.9, 180.0, 90.0])
+	var first_bounds: Array = first.get("bounds_wsen", [])
+	var last_bounds: Array = last.get("bounds_wsen", [])
+	assert(first_bounds.size() == 4 and is_equal_approx(first_bounds[0], -180.0) and is_equal_approx(first_bounds[1], -90.0) and is_equal_approx(first_bounds[2], -179.9) and is_equal_approx(first_bounds[3], -89.9))
+	assert(last_bounds.size() == 4 and is_equal_approx(last_bounds[0], 179.9) and is_equal_approx(last_bounds[1], 89.9) and is_equal_approx(last_bounds[2], 180.0) and is_equal_approx(last_bounds[3], 90.0))
 	assert(TileProvider.get_tile(-1).is_empty())
 	assert(TileProvider.get_tile(TileProvider.TILE_COUNT).is_empty())
 
