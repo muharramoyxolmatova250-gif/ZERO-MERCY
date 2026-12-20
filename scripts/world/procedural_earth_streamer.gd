@@ -16,6 +16,7 @@ const MAX_NEW_PER_FRAME := 2
 const TERRAIN_VERTICAL_SCALE := 0.025
 
 var target: Node3D
+@export var target_path: NodePath = NodePath("../Dara")
 var loaded: Dictionary = {}
 var last_center := Vector2i(999999, 999999)
 var road_material: StandardMaterial3D
@@ -28,7 +29,7 @@ func _ready() -> void:
 	ground_material = _mat(Color(0.012, 0.018, 0.03), Color(0.0, 0.035, 0.07), 0.2)
 	for c in [Color(0.035, 0.055, 0.09), Color(0.07, 0.035, 0.095), Color(0.035, 0.075, 0.09)]:
 		building_materials.append(_mat(c, c * 0.35, 0.35))
-	target = get_node_or_null("../Dara") as Node3D
+	target = get_node_or_null(target_path) as Node3D
 
 func _process(_delta: float) -> void:
 	if not is_instance_valid(target):
