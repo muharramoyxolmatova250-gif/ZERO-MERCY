@@ -406,8 +406,7 @@ func _ground_floor_frontage(base: Vector3, size: Vector3, accent: Color) -> void
 	var front_z := base.z - size.z * 0.5 - 0.055
 	var door_width := minf(2.2, size.x * 0.24)
 	var door_height := minf(3.1, size.y * 0.28)
-	_box(base + Vector3(0.0, door_height * 0.5, -size.z * 0.5 - 0.07),
-		Vector3(door_width, door_height, 0.12), Color(0.008, 0.018, 0.032), false, false)
+	# The animated entry-door controller supplies the actual door leaf.
 	_box(base + Vector3(0.0, door_height + 0.14, -size.z * 0.5 - 0.1),
 		Vector3(door_width + 0.55, 0.18, 0.18), accent, true, false)
 	var shop_width := minf(size.x * 0.62, 7.0)
