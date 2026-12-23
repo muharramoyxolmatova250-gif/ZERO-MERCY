@@ -56,6 +56,11 @@ func _test_live_streamer() -> void:
 	streamer.set("target_path", NodePath("../Dara"))
 	world.add_child(streamer)
 	root.add_child(world)
+	await process_frame
+	var road_material = streamer.get("road_material")
+	assert(road_material is ShaderMaterial, "Streamed roads should use the wet asphalt shader.")
+	assert(road_material.shader != null, "Wet asphalt shader resource should load.")
+	assert(is_equal_approx(float(road_material.get_shader_parameter("wetness")), 0.78))
 	for _frame in range(8):
 		await process_frame
 	assert(streamer.get("loaded").size() > 0)
