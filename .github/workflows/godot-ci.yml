@@ -50,6 +50,9 @@ jobs:
       - name: Run cyberpunk satellite megacity generation test
         run: bash tests/run_godot_test.sh res://tests/test_cyberpunk_satellite_districts.gd
 
+      - name: Run FSR and cinematic graphics profile tests
+        run: bash tests/run_godot_test.sh res://tests/test_graphics_profiles.gd
+
       - name: Run carry hand IK geometry tests
         run: bash tests/run_godot_test.sh res://tests/test_carry_hand_ik.gd
 
