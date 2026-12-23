@@ -19,14 +19,25 @@ var target: Node3D
 @export var target_path: NodePath = NodePath("../Dara")
 var loaded: Dictionary = {}
 var last_center := Vector2i(999999, 999999)
-var road_material: StandardMaterial3D
+var road_material: Material
 var ground_material: StandardMaterial3D
 var water_material: StandardMaterial3D
 var building_materials: Array[StandardMaterial3D] = []
 var _load_queue: Array[Vector2i] = []
 
 func _ready() -> void:
-	road_material = _mat(Color(0.018, 0.026, 0.045), Color(0.0, 0.20, 0.34), 0.7)
+	var wet_asphalt_shader: Shader = load("res://shaders/wet_asphalt.gdshader") as Shader
+	if wet_asphalt_shader != null:
+		var wet_asphalt := ShaderMaterial.new()
+		wet_asphalt.shader = wet_asphalt_shader
+		wet_asphalt.set_shader_parameter("asphalt_tint", Color(0.012, 0.022, 0.038))
+		wet_asphalt.set_shader_parameter("wetness", 0.78)
+		wet_asphalt.set_shader_parameter("grain_scale", 54.0)
+		wet_asphalt.set_shader_parameter("puddle_scale", 8.0)
+		wet_asphalt.set_shader_parameter("puddle_strength", 0.36)
+		road_material = wet_asphalt
+	else:
+		road_material = _mat(Color(0.018, 0.026, 0.045), Color(0.0, 0.20, 0.34), 0.7)
 	ground_material = _mat(Color(0.012, 0.018, 0.03), Color(0.0, 0.035, 0.07), 0.2)
 	water_material = _mat(Color(0.004, 0.035, 0.075), Color(0.0, 0.12, 0.28), 0.16)
 	var ground_noise := FastNoiseLite.new()
