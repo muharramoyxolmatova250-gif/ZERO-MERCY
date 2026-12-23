@@ -53,6 +53,9 @@ jobs:
       - name: Run FSR and cinematic graphics profile tests
         run: bash tests/run_godot_test.sh res://tests/test_graphics_profiles.gd
 
+      - name: Run photorealistic vehicle material tests
+        run: bash tests/run_godot_test.sh res://tests/test_vehicle_visual_materials.gd
+
       - name: Run carry hand IK geometry tests
         run: bash tests/run_godot_test.sh res://tests/test_carry_hand_ik.gd
 
