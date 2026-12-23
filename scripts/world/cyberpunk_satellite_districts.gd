@@ -36,7 +36,7 @@ func _build_district_roads() -> void:
 	var rail_pink := _emissive(Color(0.8, 0.025, 0.24))
 	var extent := float(blocks_per_axis) * district_spacing
 	for index in range(centers.size()):
-		var center := centers[index]
+		var center: Vector2 = centers[index]
 		var road_root := Node3D.new()
 		road_root.name = "SatelliteRoadNetwork_%02d" % index
 		add_child(road_root)
@@ -93,18 +93,18 @@ func _build_satellite_towers() -> void:
 		Vector2(0.0, -district_radius)
 	]
 	for district_index in range(centers.size()):
-		var center := centers[district_index]
+		var center: Vector2 = centers[district_index]
 		for x in range(blocks_per_axis):
 			for z in range(blocks_per_axis):
-				var block_x := center.x + (float(x) - float(blocks_per_axis - 1) * 0.5) * district_spacing
-				var block_z := center.y + (float(z) - float(blocks_per_axis - 1) * 0.5) * district_spacing
+				var block_x: float = center.x + (float(x) - float(blocks_per_axis - 1) * 0.5) * district_spacing
+				var block_z: float = center.y + (float(z) - float(blocks_per_axis - 1) * 0.5) * district_spacing
 				var count := _rng.randi_range(2, 4)
 				for tower_index in range(count):
 					var width := _rng.randf_range(24.0, 48.0)
 					var depth := _rng.randf_range(22.0, 44.0)
 					var height := _rng.randf_range(48.0, 225.0)
-					var px := block_x + _rng.randf_range(-48.0, 48.0)
-					var pz := block_z + _rng.randf_range(-48.0, 48.0)
+					var px: float = block_x + _rng.randf_range(-48.0, 48.0)
+					var pz: float = block_z + _rng.randf_range(-48.0, 48.0)
 					var base := Vector3(px, height * 0.5, pz)
 					_tower_transforms.append(_transform(base, Vector3(width, height, depth)))
 					_crown_transforms.append(_transform(Vector3(px, height + 0.55, pz), Vector3(width * 0.78, 0.8, depth * 0.78)))
