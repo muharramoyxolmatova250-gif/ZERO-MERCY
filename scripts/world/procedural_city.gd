@@ -48,6 +48,17 @@ func _ready() -> void:
 	_spawn_future_society_infrastructure()
 
 
+func _spawn_satellite_megacity() -> void:
+	var districts := Node3D.new()
+	districts.name = "CyberpunkSatelliteMegadistricts"
+	districts.set_script(load("res://scripts/world/cyberpunk_satellite_districts.gd"))
+	districts.set("district_radius", 2180.0)
+	districts.set("district_spacing", 185.0)
+	districts.set("blocks_per_axis", 5)
+	districts.set("seed_value", seed_value + 701)
+	add_child(districts)
+
+
 func _resolved_settlement_id() -> String:
 	return settlement_id if not settlement_id.is_empty() else str(name)
 
