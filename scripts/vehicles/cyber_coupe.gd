@@ -26,12 +26,18 @@ func _ready() -> void:
 func _build_vehicle() -> void:
  var shell := StandardMaterial3D.new()
  shell.albedo_color = Color(0.018, 0.035, 0.055)
- shell.metallic = 0.92
- shell.roughness = 0.2
+ shell.metallic = 0.94
+ shell.roughness = 0.16
+ shell.clearcoat_enabled = true
+ shell.clearcoat = 0.82
+ shell.clearcoat_roughness = 0.12
  var glass := StandardMaterial3D.new()
  glass.albedo_color = Color(0.005, 0.18, 0.23, 0.82)
- glass.metallic = 0.55
- glass.roughness = 0.12
+ glass.metallic = 0.48
+ glass.roughness = 0.09
+ glass.clearcoat_enabled = true
+ glass.clearcoat = 1.0
+ glass.clearcoat_roughness = 0.035
  glass.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
  var cyan := StandardMaterial3D.new()
  cyan.albedo_color = Color(0.0, 0.8, 1.0)
@@ -46,6 +52,24 @@ func _build_vehicle() -> void:
  _add_box("Chassis", Vector3(0, 0.72, 0), Vector3(2.05, 0.48, 4.25), shell)
  _add_box("Cabin", Vector3(0, 1.18, 0.12), Vector3(1.55, 0.68, 1.9), glass)
  _add_box("FrontSplitter", Vector3(0, 0.48, -2.12), Vector3(2.12, 0.12, 0.34), shell)
+ _add_box("RearDiffuser", Vector3(0, 0.48, 2.12), Vector3(1.75, 0.16, 0.3), shell)
+ var headlamp := _emissive_material(Color(0.78, 0.92, 1.0), 4.5)
+ _add_box("Headlamp_Left", Vector3(-0.68, 0.88, -2.13), Vector3(0.42, 0.13, 0.045), headlamp)
+ _add_box("Headlamp_Right", Vector3(0.68, 0.88, -2.13), Vector3(0.42, 0.13, 0.045), headlamp)
+ _add_box("TailLamp_Left", Vector3(-0.62, 0.88, 2.14), Vector3(0.5, 0.11, 0.045), red)
+ _add_box("TailLamp_Right", Vector3(0.62, 0.88, 2.14), Vector3(0.5, 0.11, 0.045), red)
+ _add_box("SideSill_Left", Vector3(-1.0, 0.52, 0.0), Vector3(0.08, 0.12, 2.4), cyan)
+ _add_box("SideSill_Right", Vector3(1.0, 0.52, 0.0), Vector3(0.08, 0.12, 2.4), cyan)
+ for side in [-1.0, 1.0]:
+  var beam := SpotLight3D.new()
+  beam.name = "HeadlightBeam_%s" % side
+  beam.position = Vector3(side * 0.68, 0.86, -2.02)
+  beam.light_color = Color(0.72, 0.88, 1.0)
+  beam.light_energy = 3.2
+  beam.spot_range = 58.0
+  beam.spot_angle = 27.0
+  beam.shadow_enabled = false
+  add_child(beam)
  _add_box("NeonFront", Vector3(0, 0.79, -2.145), Vector3(1.5, 0.07, 0.035), cyan)
  _add_box("NeonRear", Vector3(0, 0.84, 2.14), Vector3(1.55, 0.07, 0.04), red)
  for side in [-1.0, 1.0]:
@@ -56,7 +80,7 @@ func _build_vehicle() -> void:
    mesh.top_radius = 0.39
    mesh.bottom_radius = 0.39
    mesh.height = 0.22
-   mesh.radial_segments = 20
+   mesh.radial_segments = 32
    wheel.mesh = mesh
    wheel.position = Vector3(side * 1.02, 0.43, z)
    wheel.rotation_degrees.z = 90
@@ -68,6 +92,15 @@ func _build_vehicle() -> void:
  collision.shape = shape
  collision.position.y = 0.72
  add_child(collision)
+
+func _emissive_material(color: Color, energy: float) -> StandardMaterial3D:
+ var material := StandardMaterial3D.new()
+ material.albedo_color = color
+ material.emission_enabled = true
+ material.emission = color
+ material.emission_energy_multiplier = energy
+ material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+ return material
 
 func _add_box(label: String, pos: Vector3, size: Vector3, material: Material) -> void:
  var mesh_instance := MeshInstance3D.new()
