@@ -20,7 +20,10 @@ func _initialize() -> void:
 		if str(child.name).begins_with("SatelliteRoadNetwork_"):
 			road_networks += 1
 	assert(road_networks == 4)
-	print("PASS ZERO MERCY satellite megacity: four districts, 200+ batched towers, neon facade systems and road networks.")
+	var connectors := districts.get_node_or_null("CentralCityConnectorArterials")
+	assert(connectors != null)
+	assert(connectors.get_child_count() == 16)
+	print("PASS ZERO MERCY satellite megacity: four districts, 200+ batched towers, neon facades, road grids and four central-city connector arterials.")
 	districts.queue_free()
 	await process_frame
 	quit()
