@@ -67,7 +67,7 @@ func _build_city_connector_arterials() -> void:
 	]
 	for index in range(directions.size()):
 		var direction: Vector2 = directions[index]
-		var center := Vector3(direction.x * midpoint, -0.04, direction.y * midpoint)
+		var center: Vector3 = Vector3(direction.x * midpoint, -0.04, direction.y * midpoint)
 		var along_x := absf(direction.x) > 0.5
 		var road_size := Vector3(length, 0.34, 38.0) if along_x else Vector3(38.0, 0.34, length)
 		var rail_a := Vector3(center.x, 0.18, center.z)
