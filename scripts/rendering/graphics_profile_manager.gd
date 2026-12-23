@@ -27,13 +27,16 @@ const PROFILES := {
 		"msaa_3d": 2,
 		"screen_space_aa": 1,
 		"use_taa": true,
-		"scaling_3d_scale": 1.0,
+		# Godot built-in FSR 1 upscaler balances image quality and frame time.
+		"scaling_3d_mode": 1,
+		"scaling_3d_scale": 0.85,
 	},
 	Preset.CINEMATIC_9K: {
 		"msaa_3d": 3,
 		"screen_space_aa": 1,
 		"use_taa": true,
-		"scaling_3d_scale": 1.0,
+		"scaling_3d_mode": 1,
+		"scaling_3d_scale": 0.77,
 	},
 }
 
