@@ -36,6 +36,7 @@ func _ready() -> void:
 	player.position = Vector3(0, 1.2, 12)
 	_player = player
 	add_child(player)
+	_configure_player_camera(player)
 	_start_cinematic_weather(player)
 	_start_gameplay_system_bridge(player)
 	SaveManager.restore_player_state(player)
@@ -349,3 +350,10 @@ func _start_simulation_awareness_network() -> void:
 	network.name = "SimulationAwarenessNetwork"
 	network.set_script(SIMULATION_AWARENESS_NETWORK_SCRIPT)
 	add_child(network)
+
+
+func _configure_player_camera(player: Node3D) -> void:
+	var camera := player.get_node_or_null("CameraPivot/Camera3D") as Camera3D
+	if camera == null or not is_instance_valid(_graphics_profile):
+		return
+	_graphics_profile.call("configure_cinematic_camera", camera)
