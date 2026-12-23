@@ -36,6 +36,7 @@ func _ready() -> void:
 	_spawn_elevated_arterials()
 	_spawn_outer_skyline()
 	_spawn_outer_megacity_grid()
+	_spawn_satellite_megacity()
 	_spawn_street_furniture()
 	_build_pedestrian_route_network()
 	_build_road_traffic_manager()
