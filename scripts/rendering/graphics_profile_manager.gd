@@ -103,3 +103,22 @@ func get_active_profile_report() -> Dictionary:
 	report["is_native_9k"] = false
 	report["renderer"] = str(ProjectSettings.get_setting("rendering/renderer/rendering_method", "unknown"))
 	return report
+
+
+func configure_cinematic_camera(camera: Camera3D) -> bool:
+	if not is_instance_valid(camera):
+		return false
+	# Long cinematic draw distance for the skyline, with a tight near plane
+	# to reduce depth-buffer artefacts on close-up vehicle and street detail.
+	var settings := {
+		"near": 0.05,
+		"far": 12000.0,
+		"fov": 75.0
+	}
+	var all_supported := true
+	for property_name in settings:
+		if _has_property(camera, property_name):
+			camera.set(property_name, settings[property_name])
+		else:
+			all_supported = false
+	return all_supported
