@@ -18,6 +18,9 @@ func _initialize() -> void:
  assert(vehicle.get_node_or_null("HeadlightBeam_-1.0") is SpotLight3D, "Left headlight beam must exist.")
  assert(vehicle.get_node_or_null("HeadlightBeam_1.0") is SpotLight3D, "Right headlight beam must exist.")
  assert(vehicle.get_node_or_null("Headlamp_Left") is MeshInstance3D, "Headlamp lens detail must exist.")
+ assert(vehicle.get_node_or_null("WheelRim_-1.0_-1.35") is MeshInstance3D, "Front wheel needs a metallic rim.")
+ assert(vehicle.get_node_or_null("WheelHub_-1.0_-1.35") is MeshInstance3D, "Front wheel needs a central hub.")
+ assert(vehicle.get_node_or_null("WheelNeonRing_-1.0_-1.35") is MeshInstance3D, "Front wheel needs a neon rim ring.")
  print("PASS ZERO MERCY vehicle visuals: metallic clearcoat paint, coated glazing, emissive lamps and headlight beams.")
  vehicle.queue_free()
  await process_frame
