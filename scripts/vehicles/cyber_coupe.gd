@@ -49,6 +49,16 @@ func _build_vehicle() -> void:
  red.emission_enabled = true
  red.emission = Color(1.0, 0.01, 0.04)
  red.emission_energy_multiplier = 1.8
+ var rim_material := StandardMaterial3D.new()
+ rim_material.albedo_color = Color(0.42, 0.58, 0.68)
+ rim_material.metallic = 0.96
+ rim_material.roughness = 0.19
+ rim_material.clearcoat_enabled = true
+ rim_material.clearcoat = 0.7
+ var hub_material := StandardMaterial3D.new()
+ hub_material.albedo_color = Color(0.035, 0.055, 0.075)
+ hub_material.metallic = 0.88
+ hub_material.roughness = 0.22
  _add_box("Chassis", Vector3(0, 0.72, 0), Vector3(2.05, 0.48, 4.25), shell)
  _add_box("Cabin", Vector3(0, 1.18, 0.12), Vector3(1.55, 0.68, 1.9), glass)
  _add_box("FrontSplitter", Vector3(0, 0.48, -2.12), Vector3(2.12, 0.12, 0.34), shell)
@@ -86,6 +96,42 @@ func _build_vehicle() -> void:
    wheel.rotation_degrees.z = 90
    wheel.material_override = shell
    add_child(wheel)
+   var rim := MeshInstance3D.new()
+   rim.name = "WheelRim_%s_%s" % [side, z]
+   var rim_mesh := CylinderMesh.new()
+   rim_mesh.top_radius = 0.275
+   rim_mesh.bottom_radius = 0.275
+   rim_mesh.height = 0.235
+   rim_mesh.radial_segments = 40
+   rim.mesh = rim_mesh
+   rim.position = wheel.position
+   rim.rotation = wheel.rotation
+   rim.material_override = rim_material
+   add_child(rim)
+   var hub := MeshInstance3D.new()
+   hub.name = "WheelHub_%s_%s" % [side, z]
+   var hub_mesh := CylinderMesh.new()
+   hub_mesh.top_radius = 0.105
+   hub_mesh.bottom_radius = 0.105
+   hub_mesh.height = 0.25
+   hub_mesh.radial_segments = 24
+   hub.mesh = hub_mesh
+   hub.position = wheel.position
+   hub.rotation = wheel.rotation
+   hub.material_override = hub_material
+   add_child(hub)
+   var rim_ring := MeshInstance3D.new()
+   rim_ring.name = "WheelNeonRing_%s_%s" % [side, z]
+   var ring_mesh := TorusMesh.new()
+   ring_mesh.inner_radius = 0.245
+   ring_mesh.outer_radius = 0.265
+   ring_mesh.ring_segments = 32
+   ring_mesh.radial_segments = 8
+   rim_ring.mesh = ring_mesh
+   rim_ring.position = wheel.position
+   rim_ring.rotation = wheel.rotation
+   rim_ring.material_override = cyan
+   add_child(rim_ring)
  var collision := CollisionShape3D.new()
  var shape := BoxShape3D.new()
  shape.size = Vector3(2.0, 1.2, 4.2)
