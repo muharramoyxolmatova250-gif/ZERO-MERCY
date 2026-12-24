@@ -56,6 +56,9 @@ jobs:
       - name: Run photorealistic vehicle material tests
         run: bash tests/run_godot_test.sh res://tests/test_vehicle_visual_materials.gd
 
+      - name: Run facial expression performance controller tests
+        run: bash tests/run_godot_test.sh res://tests/test_facial_expression_controller.gd
+
       - name: Run carry hand IK geometry tests
         run: bash tests/run_godot_test.sh res://tests/test_carry_hand_ik.gd
 
