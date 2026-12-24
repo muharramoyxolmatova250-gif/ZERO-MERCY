@@ -145,14 +145,26 @@ func update_pose(delta: float, speed: float, motion_state: String, activity: Str
 			left_arm.rotation.x = lerpf(left_arm.rotation.x, float(activity_pose.get("left_arm", left_arm.rotation.x)), 0.35)
 		if is_instance_valid(right_arm):
 			right_arm.rotation.x = lerpf(right_arm.rotation.x, float(activity_pose.get("right_arm", right_arm.rotation.x)), 0.35)
-	if goal in ["combat", "fight", "self_defense"]:
-		var stance: Dictionary = director.get_combat_stance("unarmed")
+	if goal in ["combat", "fight", "self_defense", "combat_aim", "combat_reload", "staggered", "recovering"]:
+		var stance_name := "unarmed"
+		if goal == "combat_aim": stance_name = "aiming"
+		elif goal == "combat_reload": stance_name = "reloading"
+		elif goal == "staggered": stance_name = "staggered"
+		elif goal == "recovering": stance_name = "recovering"
+		var stance: Dictionary = director.get_combat_stance(stance_name)
+		var guard := float(stance.get("guard", 0.0))
+		var lean := float(stance.get("lean", 0.0))
+		var spread := float(stance.get("arm_spread", 0.0))
 		if is_instance_valid(body):
-			body.rotation.x -= float(stance.get("lean", 0.0))
+			body.rotation.x = lerpf(body.rotation.x, -lean, clampf(dt * 8.0, 0.0, 1.0))
+		if is_instance_valid(head):
+			head.rotation.x -= guard * 0.045
 		if is_instance_valid(left_arm):
-			left_arm.rotation.x = minf(left_arm.rotation.x, -float(stance.get("guard", 0.0)))
+			left_arm.rotation.x = lerpf(left_arm.rotation.x, -guard, clampf(dt * 10.0, 0.0, 1.0))
+			left_arm.rotation.z = lerpf(left_arm.rotation.z, -spread, clampf(dt * 8.0, 0.0, 1.0))
 		if is_instance_valid(right_arm):
-			right_arm.rotation.x = minf(right_arm.rotation.x, -float(stance.get("guard", 0.0)))
+			right_arm.rotation.x = lerpf(right_arm.rotation.x, -guard, clampf(dt * 10.0, 0.0, 1.0))
+			right_arm.rotation.z = lerpf(right_arm.rotation.z, spread, clampf(dt * 8.0, 0.0, 1.0))
 	if is_instance_valid(left_leg):
 		left_leg.rotation.x = leg_swing if moving else sin(idle_phase + variation_seed) * 0.012
 	if is_instance_valid(right_leg):
