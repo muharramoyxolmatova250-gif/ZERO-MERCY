@@ -961,16 +961,30 @@ func _update_procedural_face(delta: float) -> void:
 	var fear := clampf(_stress * 0.9 + (0.25 if current_goal == "flee" else 0.0), 0.0, 1.0)
 	var fatigue := clampf(1.0 - _energy, 0.0, 1.0)
 	var social := clampf(_social_need * 0.55 + float(_personality_traits.get("kindness", 0.5)) * 0.2, 0.0, 1.0)
+	var combat_focus := 1.0 if current_goal in ["combat", "fight", "self_defense", "combat_aim", "combat_reload"] else 0.0
+	var anger := clampf(combat_focus * 0.55 + _stress * 0.25, 0.0, 1.0)
+	var positive_mood := clampf((1.0 - fear) * social * 0.55 + maxf(relationship_score, 0.0) * 0.25, 0.0, 1.0)
+	var blend := clampf(delta * 6.0, 0.0, 1.0)
+	var eye_open := clampf(1.0 + fear * 0.42 + combat_focus * 0.12 - fatigue * 0.24, 0.55, 1.55)
+	var eye_width := 1.0 + fear * 0.12 - anger * 0.08
+	_left_eye.scale.y = lerpf(_left_eye.scale.y, eye_height * eye_open, blend)
+	_right_eye.scale.y = lerpf(_right_eye.scale.y, eye_height * eye_open, blend)
+	_left_eye.scale.x = lerpf(_left_eye.scale.x, eye_width, blend)
+	_right_eye.scale.x = lerpf(_right_eye.scale.x, eye_width, blend)
 	if _left_brow != null and _right_brow != null:
-		var brow_raise := fear * 0.035 - fatigue * 0.018
-		_left_brow.position.y = lerpf(_left_brow.position.y, 0.095 + brow_raise, clampf(delta * 5.0, 0.0, 1.0))
-		_right_brow.position.y = lerpf(_right_brow.position.y, 0.095 + brow_raise, clampf(delta * 5.0, 0.0, 1.0))
-		_left_brow.rotation.z = lerpf(_left_brow.rotation.z, fear * 0.12, clampf(delta * 4.0, 0.0, 1.0))
-		_right_brow.rotation.z = lerpf(_right_brow.rotation.z, -fear * 0.12, clampf(delta * 4.0, 0.0, 1.0))
+		var brow_raise := fear * 0.035 - fatigue * 0.018 - anger * 0.022
+		_left_brow.position.y = lerpf(_left_brow.position.y, 0.095 + brow_raise, blend)
+		_right_brow.position.y = lerpf(_right_brow.position.y, 0.095 + brow_raise, blend)
+		_left_brow.rotation.z = lerpf(_left_brow.rotation.z, fear * 0.12 + anger * 0.18, blend)
+		_right_brow.rotation.z = lerpf(_right_brow.rotation.z, -fear * 0.12 - anger * 0.18, blend)
 	if _mouth != null:
-		var mouth_open := 0.015 + (0.035 if _pause_remaining > 0.0 and current_goal == "social" else 0.0) + fear * 0.012
-		_mouth.scale.y = lerpf(_mouth.scale.y, 1.0 + mouth_open * 18.0, clampf(delta * 7.0, 0.0, 1.0))
-		_mouth.scale.x = lerpf(_mouth.scale.x, 1.0 + social * 0.12, clampf(delta * 3.0, 0.0, 1.0))
+		var talking := 1.0 if _pause_remaining > 0.0 and current_goal == "social" else 0.0
+		var mouth_open := 1.0 + talking * 0.85 + fear * 0.5
+		var mouth_width := 1.0 + positive_mood * 0.32 - anger * 0.12
+		_mouth.scale.y = lerpf(_mouth.scale.y, mouth_open, blend)
+		_mouth.scale.x = lerpf(_mouth.scale.x, mouth_width, blend)
+		_mouth.position.y = lerpf(_mouth.position.y, -0.105 + positive_mood * 0.012 - fear * 0.008, blend)
+		_mouth.rotation.z = lerpf(_mouth.rotation.z, positive_mood * 0.08 - anger * 0.05, blend)
 
 func _exit_tree() -> void:
 	var spatial_index := get_tree().get_first_node_in_group("citizen_spatial_index")
