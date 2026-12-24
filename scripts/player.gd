@@ -62,6 +62,7 @@ var _damage_reaction_timer := 0.0
 var _damage_reaction_strength := 0.0
 var _aiming := false
 var _weapon_tween: Tween
+var _camera_recoil := Vector2.ZERO
 var _hand_anchor_home := Vector3(0.48, -0.38, -1.15)
 
 
@@ -287,6 +288,10 @@ func get_aim_camera_fov() -> float:
 
 
 func _play_weapon_recoil() -> void:
+	# Layered first-person camera impulse: a sharp kick followed by smooth recovery.
+	# Smaller vertical impulse while aiming keeps controlled semi-auto fire readable.
+	_camera_recoil.x = maxf(_camera_recoil.x - (0.022 if _aiming else 0.038), -0.16)
+	_camera_recoil.y = clampf(_camera_recoil.y + randf_range(-0.009, 0.009), -0.035, 0.035)
 	if _weapon_tween != null and _weapon_tween.is_running():
 		_weapon_tween.kill()
 	var home := Vector3(0.22, -0.29, -0.92) if _aiming else _hand_anchor_home
@@ -356,6 +361,8 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _process(delta: float) -> void:
 	_animate_dara_visual(delta)
+	_camera_recoil = _camera_recoil.lerp(Vector2.ZERO, clampf(delta * 9.5, 0.0, 1.0))
+	camera.rotation = Vector3(_camera_recoil.x, _camera_recoil.y, 0.0)
 	if _muzzle_flash_timer <= 0.0:
 		return
 	_muzzle_flash_timer = maxf(0.0, _muzzle_flash_timer - delta)
