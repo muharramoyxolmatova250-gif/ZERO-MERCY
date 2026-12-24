@@ -15,6 +15,13 @@ const NPCFutureSociety = preload("res://scripts/world/npc_future_society.gd")
 var _target_index := 0
 var _body: MeshInstance3D
 var _head: MeshInstance3D
+var _left_brow: MeshInstance3D
+var _right_brow: MeshInstance3D
+var _mouth: MeshInstance3D
+var _left_eye: MeshInstance3D
+var _right_eye: MeshInstance3D
+var _face_blink_phase := 0.0
+var _face_blink_timer := 2.0
 var _left_arm: Node3D
 var _right_arm: Node3D
 var _left_leg: Node3D
@@ -179,6 +186,7 @@ func _physics_process(delta: float) -> void:
 	_spatial_update_timer += delta
 	_simulation_scan_timer += delta
 	_update_procedural_animation(delta)
+	_update_procedural_face(delta)
 	if _simulation_scan_timer >= 2.0:
 		_simulation_scan_timer = 0.0
 		_scan_simulation_anomalies()
@@ -884,6 +892,32 @@ func _build_appearance() -> void:
 		eye.material_override = glow
 		eye.name = "CyberEyeLeft" if eye_side < 0.0 else "CyberEyeRight"
 		_head.add_child(eye)
+		if eye_side < 0.0:
+			_left_eye = eye
+		else:
+			_right_eye = eye
+	var brow_material := StandardMaterial3D.new()
+	brow_material.albedo_color = Color(0.015, 0.025, 0.045)
+	brow_material.metallic = 0.7
+	for brow_side in [-1.0, 1.0]:
+		var brow := MeshInstance3D.new()
+		var brow_mesh := BoxMesh.new()
+		brow_mesh.size = Vector3(0.085, 0.018, 0.025)
+		brow.mesh = brow_mesh
+		brow.position = Vector3(brow_side * 0.085, 0.095, -0.185)
+		brow.material_override = brow_material
+		_head.add_child(brow)
+		if brow_side < 0.0:
+			_left_brow = brow
+		else:
+			_right_brow = brow
+	_mouth = MeshInstance3D.new()
+	var mouth_mesh := BoxMesh.new()
+	mouth_mesh.size = Vector3(0.105, 0.018, 0.018)
+	_mouth.mesh = mouth_mesh
+	_mouth.position = Vector3(0.0, -0.105, -0.195)
+	_mouth.material_override = brow_material
+	_head.add_child(_mouth)
 	_body_rest_position = _body.position
 	_head_rest_rotation = _head.rotation
 	_left_arm = _create_limb_pivot("LeftArm", Vector3(-0.37, 1.35, 0.0), coat, 0.105, 0.72)
@@ -907,6 +941,36 @@ func _build_appearance() -> void:
 	_phone.scale = Vector3.ONE
 	add_child(_phone)
 
+
+
+func _update_procedural_face(delta: float) -> void:
+	if _head == null or _left_eye == null or _right_eye == null:
+		return
+	_face_blink_timer -= delta
+	if _face_blink_timer <= 0.0 and _face_blink_phase <= 0.0:
+		_face_blink_phase = 0.001
+		_face_blink_timer = _rng.randf_range(2.4, 5.8)
+	if _face_blink_phase > 0.0:
+		_face_blink_phase += delta / 0.12
+		if _face_blink_phase >= 1.0:
+			_face_blink_phase = 0.0
+	var blink := sin(_face_blink_phase * PI) if _face_blink_phase > 0.0 else 0.0
+	var eye_height := lerpf(1.0, 0.12, blink)
+	_left_eye.scale.y = eye_height
+	_right_eye.scale.y = eye_height
+	var fear := clampf(_stress * 0.9 + (0.25 if current_goal == "flee" else 0.0), 0.0, 1.0)
+	var fatigue := clampf(1.0 - _energy, 0.0, 1.0)
+	var social := clampf(_social_need * 0.55 + float(_personality_traits.get("kindness", 0.5)) * 0.2, 0.0, 1.0)
+	if _left_brow != null and _right_brow != null:
+		var brow_raise := fear * 0.035 - fatigue * 0.018
+		_left_brow.position.y = lerpf(_left_brow.position.y, 0.095 + brow_raise, clampf(delta * 5.0, 0.0, 1.0))
+		_right_brow.position.y = lerpf(_right_brow.position.y, 0.095 + brow_raise, clampf(delta * 5.0, 0.0, 1.0))
+		_left_brow.rotation.z = lerpf(_left_brow.rotation.z, fear * 0.12, clampf(delta * 4.0, 0.0, 1.0))
+		_right_brow.rotation.z = lerpf(_right_brow.rotation.z, -fear * 0.12, clampf(delta * 4.0, 0.0, 1.0))
+	if _mouth != null:
+		var mouth_open := 0.015 + (0.035 if _pause_remaining > 0.0 and current_goal == "social" else 0.0) + fear * 0.012
+		_mouth.scale.y = lerpf(_mouth.scale.y, 1.0 + mouth_open * 18.0, clampf(delta * 7.0, 0.0, 1.0))
+		_mouth.scale.x = lerpf(_mouth.scale.x, 1.0 + social * 0.12, clampf(delta * 3.0, 0.0, 1.0))
 
 func _exit_tree() -> void:
 	var spatial_index := get_tree().get_first_node_in_group("citizen_spatial_index")
