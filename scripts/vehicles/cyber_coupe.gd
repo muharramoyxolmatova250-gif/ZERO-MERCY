@@ -126,7 +126,7 @@ func _build_vehicle() -> void:
    ring_mesh.inner_radius = 0.245
    ring_mesh.outer_radius = 0.265
    ring_mesh.ring_segments = 32
-   ring_mesh.radial_segments = 8
+   ring_mesh.rings = 8
    rim_ring.mesh = ring_mesh
    rim_ring.position = wheel.position
    rim_ring.rotation = wheel.rotation
