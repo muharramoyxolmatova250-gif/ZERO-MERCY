@@ -12,12 +12,12 @@ asphalt=mat("Wet graphite asphalt",(.018,.025,.04),.35,.22); black=mat("Dara bla
 def cube(n,l,s,m,b=0):
  bpy.ops.mesh.primitive_cube_add(size=1,location=l); o=bpy.context.object; o.name=n; o.dimensions=s; bpy.ops.object.transform_apply(location=False,rotation=False,scale=True)
  if m:o.data.materials.append(m)
- if b: mod=o.modifiers.new("Soft edges","BEVEL"); mod.width=b; mod.segments=3; o.modifiers.new("Weighted normals","WEIGHTED_NORMAL")
+ if b: mod=o.modifiers.new("Soft edges","BEVEL"); mod.width=b; mod.segments=2
  return o
 def uv(n,l,s,m):
  bpy.ops.mesh.primitive_uv_sphere_add(segments=24,ring_count=12,location=l); o=bpy.context.object; o.name=n; o.scale=s; bpy.ops.object.transform_apply(location=False,rotation=False,scale=True); o.data.materials.append(m); bpy.ops.object.shade_smooth(); return o
 def cyl(n,l,r,d,m,rot=(0,0,0)):
- bpy.ops.mesh.primitive_cylinder_add(vertices=24,radius=r,depth=d,location=l,rotation=rot); o=bpy.context.object; o.name=n; o.data.materials.append(m); o.modifiers.new("Weighted normals","WEIGHTED_NORMAL"); return o
+ bpy.ops.mesh.primitive_cylinder_add(vertices=24,radius=r,depth=d,location=l,rotation=rot); o=bpy.context.object; o.name=n; o.data.materials.append(m); return o
 cube("Rain soaked street",(0,0,-.18),(34,52,.3),asphalt)
 for side in (-1,1):
  for i in range(5):
@@ -54,9 +54,19 @@ def aim(f,loc,target):
  cam.location=loc; cam.rotation_euler=(Vector(target)-cam.location).to_track_quat('-Z','Y').to_euler(); cam.keyframe_insert(data_path="location",frame=f); cam.keyframe_insert(data_path="rotation_euler",frame=f)
 aim(1,(5.8,-11.8,3.1),(0,0,1.55)); aim(120,(2.9,-7.5,2.75),(0,0,2.0)); cam.data.lens=42; bpy.context.scene.camera=cam
 scene=bpy.context.scene
-engines=bpy.types.RenderSettings.bl_rna.properties["engine"].enum_items.keys()
-scene.render.engine="BLENDER_EEVEE_NEXT" if "BLENDER_EEVEE_NEXT" in engines else "BLENDER_EEVEE"
-scene.eevee.taa_render_samples=32; scene.render.resolution_x=int(os.environ.get("RES_X","960")); scene.render.resolution_y=int(os.environ.get("RES_Y","540")); scene.render.resolution_percentage=100; scene.render.fps=24; scene.frame_start=1; scene.frame_end=int(os.environ.get("FRAME_END","120")); scene.view_settings.view_transform='AgX'
+# Workbench is deliberately used for reliable headless rendering on GitHub runners.
+# It keeps the designed material palette and avoids the headless EEVEE GPU crash.
+scene.render.engine="BLENDER_WORKBENCH"
+scene.display.shading.light="STUDIO"
+scene.display.shading.studio_light="paint.sl"
+scene.display.shading.color_type="MATERIAL"
+scene.display.shading.show_shadows=True
+scene.display.shading.show_cavity=True
+scene.display.shading.cavity_type="BOTH"
+scene.display.shading.curvature_ridge_factor=1.2
+scene.display.shading.curvature_valley_factor=1.0
+scene.display.shading.show_specular_highlight=True
+scene.render.resolution_x=int(os.environ.get("RES_X","960")); scene.render.resolution_y=int(os.environ.get("RES_Y","540")); scene.render.resolution_percentage=100; scene.render.fps=24; scene.frame_start=1; scene.frame_end=int(os.environ.get("FRAME_END","120")); scene.view_settings.view_transform='AgX'
 scene.use_nodes=True; nodes=scene.node_tree.nodes; links=scene.node_tree.links; nodes.clear(); rl=nodes.new("CompositorNodeRLayers"); glow=nodes.new("CompositorNodeGlare"); glow.glare_type='FOG_GLOW'; glow.threshold=1.4; glow.quality='MEDIUM'; comp=nodes.new("CompositorNodeComposite"); links.new(rl.outputs["Image"],glow.inputs["Image"]); links.new(glow.outputs["Image"],comp.inputs["Image"])
 scene.render.image_settings.file_format='PNG'; scene.render.filepath=os.environ.get("FRAME_DIR","/tmp/zm_frames/")+"frame_"; scene.frame_set(1); os.makedirs(os.path.dirname(scene.render.filepath),exist_ok=True)
 bpy.ops.wm.save_as_mainfile(filepath=os.environ.get("BLEND_OUT","/tmp/zero_mercy_last_hope.blend")); bpy.ops.render.render(animation=True)
