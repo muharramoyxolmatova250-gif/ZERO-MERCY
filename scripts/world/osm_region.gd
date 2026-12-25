@@ -358,8 +358,16 @@ func _coordinate_to_local(coord: Array) -> Vector3:
 		var z := -(float(coord[1]) - region_center_lat) * 111320.0
 		var elevation := _sample_elevation(float(coord[1]), longitude)
 		return Vector3(x * metres_per_unit, elevation * metres_per_unit, z * metres_per_unit)
-	var local := EarthCoordinates.lat_lon_to_local(
-		float(coord[1]), float(coord[0]), region_center_lat, region_center_lon
-	)
-	var elevation := _sample_elevation(float(coord[1]), float(coord[0]))
-	return Vector3(local.x * metres_per_unit, elevation * metres_per_unit, local.y * metres_per_unit)
+	# Keep OSM conversion self-contained; EarthCoordinates is not an autoload.
+	# Equirectangular approximation is stable for a local streamed region.
+	var latitude := float(coord[1])
+	var longitude := float(coord[0])
+	var delta_lon := longitude - region_center_lon
+	while delta_lon > 180.0:
+		delta_lon -= 360.0
+	while delta_lon < -180.0:
+		delta_lon += 360.0
+	var local_x := delta_lon * 111320.0 * cos(deg_to_rad(region_center_lat))
+	var local_z := -(latitude - region_center_lat) * 111320.0
+	var elevation := _sample_elevation(latitude, longitude)
+	return Vector3(local_x * metres_per_unit, elevation * metres_per_unit, local_z * metres_per_unit)
