@@ -344,6 +344,60 @@ for _obj in scene.objects:
             for _kp in _fc.keyframe_points:
                 _kp.interpolation = 'BEZIER'
 
+
+# ---- CI performance pass: merge static city meshes by material ----
+# The scene contains hundreds of repeated facade/window/road props. Keeping each
+# as a separate Blender object causes heavy Eevee dependency-graph synchronization.
+# Convert static city props (including their bevel modifiers) to mesh once, then
+# join each material family. Animated rain, signs, protagonist, camera and lights
+# stay separate so their motion and focus remain intact.
+_city_prefixes = (
+    "Rain soaked street", "Megacity tower", "Tower cyan light", "Window",
+    "Holo sign", "Lane dash", "Puddle reflection", "Street lamp",
+    "Street lamp head", "Raised curb", "Street drain", "Drain slot",
+    "Facade horizontal ledge", "Facade vertical rib", "Rooftop antenna",
+    "Skybridge", "Skybridge illuminated glass", "Distant skyline tower",
+    "Distant tower windows", "Arcology", "Transit support",
+    "Elevated maglev guideway", "Maglev cyan underglow", "Transit signal",
+    "Holo billboard", "Billboard", "Hologram data line",
+    "Autonomous city kiosk", "Kiosk", "Smart street bollard",
+    "Bollard", "Road edge light strip", "Distant patrol drone",
+    "Drone rotor", "Drone navigation light",
+)
+_city_objects = [
+    o for o in scene.objects
+    if o.type == "MESH"
+    and o.name.startswith(_city_prefixes)
+    and not (o.animation_data and o.animation_data.action)
+    and len(o.data.materials) > 0
+]
+# Apply bevels before joining so every facade prop retains its designed edges.
+if _city_objects:
+    bpy.ops.object.select_all(action='DESELECT')
+    for _o in _city_objects:
+        _o.select_set(True)
+    bpy.context.view_layer.objects.active = _city_objects[0]
+    bpy.ops.object.convert(target='MESH')
+    _buckets = {}
+    for _o in list(bpy.context.selected_objects):
+        _mat = _o.data.materials[0] if _o.data.materials else None
+        if _mat is not None:
+            _buckets.setdefault(_mat.name, []).append(_o)
+    for _mat_name, _group in _buckets.items():
+        if len(_group) < 2:
+            continue
+        bpy.ops.object.select_all(action='DESELECT')
+        for _o in _group:
+            if _o.name in bpy.data.objects:
+                _o.select_set(True)
+        _active = next((o for o in _group if o.name in bpy.data.objects), None)
+        if _active is not None:
+            bpy.context.view_layer.objects.active = _active
+            bpy.ops.object.join()
+            bpy.context.object.name = "CITY_BATCH_" + _mat_name.replace(" ", "_")
+    bpy.ops.object.select_all(action='DESELECT')
+print("CITY_BATCHING_COMPLETE", len(_city_objects), "source city meshes", len(_buckets) if _city_objects else 0, "material batches")
+
 scene.use_nodes=True; nodes=scene.node_tree.nodes; links=scene.node_tree.links; nodes.clear(); rl=nodes.new("CompositorNodeRLayers"); glow=nodes.new("CompositorNodeGlare"); glow.glare_type='FOG_GLOW'; glow.threshold=1.4; glow.quality='MEDIUM'; comp=nodes.new("CompositorNodeComposite"); links.new(rl.outputs["Image"],glow.inputs["Image"]); links.new(glow.outputs["Image"],comp.inputs["Image"])
 scene.render.image_settings.file_format='PNG'; scene.render.filepath=os.environ.get("FRAME_DIR","/tmp/zm_frames/")+"frame_"; scene.frame_set(1); os.makedirs(os.path.dirname(scene.render.filepath),exist_ok=True)
 bpy.ops.wm.save_as_mainfile(filepath=os.environ.get("BLEND_OUT","/tmp/zero_mercy_last_hope.blend")); bpy.ops.render.render(animation=True)
