@@ -29,18 +29,47 @@ for side in (-1,1):
 for y in range(-20,22,5): cube("Lane dash",(0,y,0),(.12,2.2,.018),hoodmat)
 for i in range(18):
  x=((i*17)%29)-14; y=((i*13)%43)-21; cube("Puddle reflection",(x,y,.005),(1.2+(i%3),.035,.012),cyan if i%2 else mag)
-# Dara: white hood/coat, black pants, white shoes, silver-white hair
-uv("Dara torso",(0,.1,1.55),(.58,.34,.83),white); cube("Coat lower panel",(0,.12,.98),(1.05,.42,.72),white,.18)
-for x in (-.27,.27): cube("Black trousers",(x,.08,.48),(.39,.42,.9),black,.12); cube("White shoes",(x,-.16,.12),(.46,.72,.22),hoodmat,.09)
-for x in (-.69,.69):
- cyl("White sleeves",(x,.02,1.55),.19,.92,white,rot=(0,pi/2,0)); uv("Gloved hand",(x*1.32,-.02,1.15),(.17,.16,.2),hoodmat)
-cyl("Neck",(0,.05,2.35),.18,.3,skin); uv("Face mostly hidden",(0,-.11,2.68),(.34,.29,.43),skin)
-bpy.ops.mesh.primitive_torus_add(major_radius=.39,minor_radius=.13,major_segments=48,minor_segments=12,location=(0,-.18,2.76),rotation=(pi/2,0,0)); bpy.context.object.name="Pulled up white hood"; bpy.context.object.data.materials.append(hoodmat)
-uv("Hood crown",(0,.08,2.98),(.48,.43,.38),hoodmat)
-for j in range(7):
- x=-.23+j*.075; s=uv("Silver white hair strand",(x,-.405,2.88-(j%3)*.035),(.045,.035,.22),hair); s.rotation_euler[1]=(j-3)*.09
-cube("Deep hood shadow",(0,-.408,2.7),(.42,.035,.24),black,.06)
-for x in (-.105,.105): uv("Eyes",(x,-.432,2.72),(.035,.018,.018),hoodmat)
+# Dara: kneeling in grief; hood up, face hidden, white coat, black trousers.
+# All limbs are built between joint positions so the pose is readable in silhouette.
+def limb(n,a,b,radius,material):
+    mid=(Vector(a)+Vector(b))/2
+    direction=Vector(b)-Vector(a)
+    bpy.ops.mesh.primitive_cylinder_add(vertices=20, radius=radius, depth=direction.length, location=mid)
+    o=bpy.context.object; o.name=n; o.rotation_euler=direction.to_track_quat('Z','Y').to_euler()
+    o.data.materials.append(material); o.modifiers.new("Soft cloth edges","BEVEL").width=.07
+    return o
+# Knees rest on the rain-soaked pavement; shins and shoes trail behind.
+for x in (-.28,.28):
+    uv("Black trouser thigh",(x,.27,.72),(.25,.39,.49),black)
+    uv("Kneeling knee",(x,-.02,.30),(.24,.27,.22),black)
+    limb("Black lower trouser",(x,-.02,.28),(x,.73,.20),.17,black)
+    uv("White shoe",(x,.91,.16),(.23,.43,.15),hoodmat)
+# Coat torso pitched forward, with a long split hem.
+torso=uv("Dara forward-bent coat",(0,.02,1.18),(.58,.39,.70),white)
+torso.rotation_euler[0]=-.20
+coat= cube("Long white coat hem",(0,.16,.70),(1.08,.64,.68),white,.16)
+coat.rotation_euler[0]=-.12
+# Shoulders slope down; arms fold inward and hands meet near the pavement.
+for side in (-1,1):
+    shoulder=(side*.48,-.01,1.48)
+    elbow=(side*.43,-.42,.83)
+    wrist=(side*.20,-.48,.36)
+    limb("Fallen white sleeve upper",shoulder,elbow,.19,white)
+    limb("Fallen white sleeve forearm",elbow,wrist,.15,white)
+    uv("White gloved hand",(side*.18,-.50,.28),(.16,.13,.12),hoodmat)
+# Bowed head and pulled-forward hood conceal most of Dara's face.
+cyl("Neck",(0,-.05,1.77),.15,.24,skin)
+head=uv("Dara bowed head",(0,-.20,1.98),(.34,.32,.39),skin)
+head.rotation_euler[0]=-.30
+bpy.ops.mesh.primitive_torus_add(major_radius=.38,minor_radius=.13,major_segments=40,minor_segments=10,location=(0,-.29,2.04),rotation=(pi/2,0,0))
+hood=bpy.context.object; hood.name="Pulled forward white hood"; hood.data.materials.append(hoodmat)
+uv("White hood crown",(0,-.02,2.22),(.46,.43,.34),hoodmat)
+# Deep shadow under the hood; only a hint of the face is visible.
+cube("Deep hood shadow",(0,-.505,1.99),(.40,.025,.22),black,.06)
+for j in range(9):
+    x=-.25+j*.0625
+    strand=uv("Silver white hair strand",(x,-.40,2.12-(j%3)*.035),(.035,.035,.20),hair)
+    strand.rotation_euler[1]=(j-4)*.08
 for x in (-4.8,4.8): cyl("Street lamp pole",(x,4,4),.055,8,dark); cube("Street lamp head",(x,4,7.9),(.3,.7,.12),cyan,.04)
 rain=mat("Rain streaks",(.3,.48,.62),0,.2,(.15,.35,.5),.8)
 for i in range(110):
