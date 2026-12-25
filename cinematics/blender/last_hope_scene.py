@@ -271,7 +271,7 @@ if bpy.app.version >= (4, 2, 0):
     scene.render.engine = "BLENDER_EEVEE_NEXT"
 else:
     scene.render.engine = "BLENDER_EEVEE"
-scene.render.resolution_x=int(os.environ.get("RES_X","960")); scene.render.resolution_y=int(os.environ.get("RES_Y","540")); scene.render.resolution_percentage=100; scene.render.fps=24; scene.frame_start=1; scene.frame_end=int(os.environ.get("FRAME_END","120")); scene.view_settings.view_transform='AgX'
+scene.render.resolution_x=int(os.environ.get("RES_X","960")); scene.render.resolution_y=int(os.environ.get("RES_Y","540")); scene.render.resolution_percentage=100; scene.render.fps=24; scene.frame_start=int(os.environ.get("FRAME_START","1")); scene.frame_end=int(os.environ.get("FRAME_END","120")); scene.view_settings.view_transform='AgX'
 
 # ---- High-fidelity Eevee cinematic quality profile ----
 # Keep quality scalable: CI preview uses 1280x720; final renders can override via env.
