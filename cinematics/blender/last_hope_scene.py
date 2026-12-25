@@ -436,6 +436,86 @@ for _m in (white,hoodmat,hood_outer,black):
         _m.node_tree.links.new(_bump.outputs["Normal"],_bsdf.inputs["Normal"])
 print("DARA_SCULPT_MESH_PASS_COMPLETE", len([o for o in bpy.data.objects if o.name.startswith("Dara |")]), "custom character mesh parts")
 
+
+# ---- DARA DEFORMATION RIG: skeletal animation and facial expression controls ----
+# A real armature is added; custom quad surfaces receive region-based skin weights.
+bpy.ops.object.select_all(action='DESELECT')
+bpy.ops.object.armature_add(enter_editmode=True, location=(0,0,0))
+_rig=bpy.context.object; _rig.name="Dara | performance armature"
+_arm=_rig.data; _arm.name="Dara | humanoid skeleton"
+_root=_arm.edit_bones[0]; _root.name="root"; _root.head=(0,0,0); _root.tail=(0,0,.35)
+def _bone(name,head_pos,tail_pos,parent,connected=False):
+    b=_arm.edit_bones.new(name); b.head=head_pos; b.tail=tail_pos
+    if parent: b.parent=_arm.edit_bones.get(parent)
+    b.use_connect=connected
+    return b
+_bone("pelvis",(0,.10,.72),(0,.08,1.02),"root")
+_bone("spine",(0,.08,1.02),(0,-.04,1.34),"pelvis")
+_bone("chest",(0,-.04,1.34),(0,-.10,1.57),"spine")
+_bone("neck",(0,-.10,1.57),(0,-.16,1.79),"chest")
+_bone("head",(0,-.16,1.79),(0,-.20,2.18),"neck")
+for _side,_label in ((-1,"L"),(1,"R")):
+    _bone("upper_arm."+_label,(_side*.42,-.02,1.48),(_side*.46,-.34,1.02),"chest")
+    _bone("forearm."+_label,(_side*.46,-.34,1.02),(_side*.22,-.49,.53),"upper_arm."+_label)
+    _bone("hand."+_label,(_side*.22,-.49,.53),(_side*.18,-.59,.27),"forearm."+_label)
+    _bone("thigh."+_label,(_side*.285,.16,.92),(_side*.285,-.02,.39),"pelvis")
+    _bone("shin."+_label,(_side*.285,-.02,.39),(_side*.285,.65,.18),"thigh."+_label)
+bpy.ops.object.mode_set(mode='OBJECT')
+_rig.show_in_front=True
+_rig.data.display_type='STICK'
+
+def _bind_dara_mesh(ob):
+    if ob.type!="MESH" or not ob.name.startswith("Dara |"): return
+    name=ob.name.lower()
+    # Pick anatomical chain; distribute torso weights smoothly across spine levels.
+    if "head" in name or "hood" in name or "hair" in name or "eyelid" in name or "cheek" in name or "nose" in name:
+        bone="head"
+    elif "neck" in name: bone="neck"
+    elif "finger" in name or "hand" in name: bone="hand.L" if ".L" in name else "hand.R"
+    elif "sleeve" in name:
+        side="L" if "(-1" in name or "L" in name else "R"
+        bone="upper_arm."+side
+    elif "trouser" in name or "shoe" in name or "leg" in name:
+        side="L" if "L" in name else "R"
+        bone="thigh."+side if "upper" in name else "shin."+side
+    else:
+        bone="spine"
+    group=ob.vertex_groups.new(name=bone)
+    # Full surface assignment gives stable, predictable deformation. Torso uses
+    # vertical blending to preserve a soft breathing arc instead of a rigid block.
+    for v in ob.data.vertices:
+        z=(ob.matrix_world @ v.co).z
+        if "torso" in name or "coat side panel" in name:
+            pelvis_w=max(0,min(1,(1.18-z)*2.8))
+            chest_w=max(0,min(1,(z-1.05)*2.5))
+            spine_w=max(.05,1-pelvis_w-chest_w)
+            for bn,w in (("pelvis",pelvis_w),("spine",spine_w),("chest",chest_w)):
+                if w>.001: ob.vertex_groups.get(bn).add([v.index],w,'REPLACE') if ob.vertex_groups.get(bn) else ob.vertex_groups.new(name=bn).add([v.index],w,'REPLACE')
+        else:
+            group.add([v.index],1.0,'REPLACE')
+    mod=ob.modifiers.new("Dara skeletal deformation","ARMATURE"); mod.object=_rig
+    mod.use_vertex_groups=True
+
+for _ob in list(bpy.context.scene.objects):
+    if _ob.name.startswith("Dara |"):
+        _bind_dara_mesh(_ob)
+
+# Facial expression shape keys on the dense head surface: restrained grief,
+# a subtle lower-lip drop and brow tension, keyed as a cinematic performance.
+if head.type=="MESH":
+    head.shape_key_add(name="Basis")
+    _mouth=head.shape_key_add(name="Grief_Mouth")
+    _brow=head.shape_key_add(name="Inner_Brow_Tension")
+    for _v in head.data.vertices:
+        _co=_v.co
+        # Mesh vertices are authored in scene space; expression is localized to face.
+        if _co.z < 1.91 and _co.z > 1.82 and _co.y < -.37:
+            _mouth.data[_v.index].co.y -= .018
+            _mouth.data[_v.index].co.z -= .012
+        if _co.z > 2.06 and _co.z < 2.15 and _co.y < -.36 and abs(_co.x)<.12:
+            _brow.data[_v.index].co.z += .012
+
+
 world=bpy.context.scene.world or bpy.data.worlds.new("Night atmosphere"); bpy.context.scene.world=world; world.use_nodes=True; world.node_tree.nodes["Background"].inputs[0].default_value=(.008,.014,.03,1); world.node_tree.nodes["Background"].inputs[1].default_value=.28
 def area(n,loc,power,color,size,target):
  bpy.ops.object.light_add(type='AREA',location=loc); l=bpy.context.object; l.name=n; l.data.energy=power; l.data.color=color; l.data.shape='DISK'; l.data.size=size; l.rotation_euler=(Vector(target)-l.location).to_track_quat('-Z','Y').to_euler()
@@ -495,17 +575,28 @@ cam.data.dof.use_dof=True
 cam.data.dof.focus_object=head
 cam.data.dof.aperture_fstop=5.6
 
-# ---- Character performance and environmental animation pass ----
-# Subtle grief movement: a restrained bowed-head tremor and shallow breathing.
-for _obj, _rot in ((head, (-.30, 0, -.025)), (torso, (-.20, 0, .008))):
-    _obj.rotation_euler = _rot
-    _obj.keyframe_insert(data_path="rotation_euler", frame=1)
-    _obj.rotation_euler[2] += .018
-    _obj.keyframe_insert(data_path="rotation_euler", frame=42)
-    _obj.rotation_euler[2] -= .012
-    _obj.keyframe_insert(data_path="rotation_euler", frame=86)
-    _obj.rotation_euler[2] = _rot[2]
-    _obj.keyframe_insert(data_path="rotation_euler", frame=120)
+# ---- Cinematic character performance: breathing, grief, hand tremor, face ----
+_pose=_rig.pose.bones
+def _pose_key(bone,frame,rotation):
+    pb=_pose[bone]; pb.rotation_mode='XYZ'; pb.rotation_euler=rotation
+    pb.keyframe_insert(data_path="rotation_euler",frame=frame,group="Dara performance")
+for _frame,_breath in ((1,0),(30,.012),(60,0),(90,.014),(120,0)):
+    _pose_key("spine",_frame,(-.008-_breath,0,0))
+    _pose_key("chest",_frame,(-.012-_breath*1.4,0,0))
+for _frame,_tilt in ((1,0),(38,.025),(78,-.012),(120,0)):
+    _pose_key("head",_frame,(-.012,_tilt,-.018+_tilt*.3))
+for _label in ("L","R"):
+    for _frame,_tremor in ((1,0),(32,.012),(64,-.008),(96,.006),(120,0)):
+        _pose_key("forearm."+_label,_frame,(0,_tremor,0))
+# Animate the facial grief shape keys with restrained emotional intensity.
+if head.data.shape_keys:
+    _grief=head.data.shape_keys.key_blocks.get("Grief_Mouth")
+    _brow=head.data.shape_keys.key_blocks.get("Inner_Brow_Tension")
+    for _frame,_value in ((1,.15),(42,.75),(82,.45),(120,.25)):
+        if _grief:
+            _grief.value=_value; _grief.keyframe_insert(data_path="value",frame=_frame)
+        if _brow:
+            _brow.value=_value*.7; _brow.keyframe_insert(data_path="value",frame=_frame)
 # Falling rain streaks move continuously through the shot.
 for _obj in [o for o in scene.objects if o.name.startswith("Rain streak")]:
     _start = _obj.location.copy()
