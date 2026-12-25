@@ -187,6 +187,38 @@ cam.data.dof.use_dof=True
 cam.data.dof.focus_object=head
 cam.data.dof.aperture_fstop=5.6
 
+# ---- Character performance and environmental animation pass ----
+# Subtle grief movement: a restrained bowed-head tremor and shallow breathing.
+for _obj, _rot in ((head, (-.30, 0, -.025)), (torso, (-.20, 0, .008))):
+    _obj.rotation_euler = _rot
+    _obj.keyframe_insert(data_path="rotation_euler", frame=1)
+    _obj.rotation_euler[2] += .018
+    _obj.keyframe_insert(data_path="rotation_euler", frame=42)
+    _obj.rotation_euler[2] -= .012
+    _obj.keyframe_insert(data_path="rotation_euler", frame=86)
+    _obj.rotation_euler[2] = _rot[2]
+    _obj.keyframe_insert(data_path="rotation_euler", frame=120)
+# Falling rain streaks move continuously through the shot.
+for _obj in [o for o in scene.objects if o.name.startswith("Rain streak")]:
+    _start = _obj.location.copy()
+    _obj.keyframe_insert(data_path="location", frame=1)
+    _obj.location.z = _start.z - 5.0
+    _obj.keyframe_insert(data_path="location", frame=120)
+# A faint, irregular neon pulse gives the street a living city atmosphere.
+for _obj in [o for o in scene.objects if "Holo sign" in o.name]:
+    _obj.scale.z *= .985
+    _obj.keyframe_insert(data_path="scale", frame=1)
+    _obj.scale.z *= 1.03
+    _obj.keyframe_insert(data_path="scale", frame=60)
+    _obj.scale.z /= 1.03
+    _obj.keyframe_insert(data_path="scale", frame=120)
+# Smooth interpolation prevents mechanical stops between key poses.
+for _obj in scene.objects:
+    if _obj.animation_data and _obj.animation_data.action:
+        for _fc in _obj.animation_data.action.fcurves:
+            for _kp in _fc.keyframe_points:
+                _kp.interpolation = 'BEZIER'
+
 scene.use_nodes=True; nodes=scene.node_tree.nodes; links=scene.node_tree.links; nodes.clear(); rl=nodes.new("CompositorNodeRLayers"); glow=nodes.new("CompositorNodeGlare"); glow.glare_type='FOG_GLOW'; glow.threshold=1.4; glow.quality='MEDIUM'; comp=nodes.new("CompositorNodeComposite"); links.new(rl.outputs["Image"],glow.inputs["Image"]); links.new(glow.outputs["Image"],comp.inputs["Image"])
 scene.render.image_settings.file_format='PNG'; scene.render.filepath=os.environ.get("FRAME_DIR","/tmp/zm_frames/")+"frame_"; scene.frame_set(1); os.makedirs(os.path.dirname(scene.render.filepath),exist_ok=True)
 bpy.ops.wm.save_as_mainfile(filepath=os.environ.get("BLEND_OUT","/tmp/zero_mercy_last_hope.blend")); bpy.ops.render.render(animation=True)
