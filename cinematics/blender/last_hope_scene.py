@@ -148,6 +148,45 @@ if bpy.app.version >= (4, 2, 0):
 else:
     scene.render.engine = "BLENDER_EEVEE"
 scene.render.resolution_x=int(os.environ.get("RES_X","960")); scene.render.resolution_y=int(os.environ.get("RES_Y","540")); scene.render.resolution_percentage=100; scene.render.fps=24; scene.frame_start=1; scene.frame_end=int(os.environ.get("FRAME_END","120")); scene.view_settings.view_transform='AgX'
+
+# ---- High-fidelity Eevee cinematic quality profile ----
+# Keep quality scalable: CI preview uses 1280x720; final renders can override via env.
+for _mat in (asphalt, white, hoodmat, black, dark):
+    _bsdf=_mat.node_tree.nodes.get("Principled BSDF")
+    if _bsdf:
+        _noise=_mat.node_tree.nodes.new("ShaderNodeTexNoise")
+        _noise.inputs["Scale"].default_value=145 if _mat==asphalt else 48
+        _noise.inputs["Detail"].default_value=3.0
+        _bump=_mat.node_tree.nodes.new("ShaderNodeBump")
+        _bump.inputs["Strength"].default_value=.16 if _mat==asphalt else .07
+        _bump.inputs["Distance"].default_value=.025 if _mat==asphalt else .012
+        _mat.node_tree.links.new(_noise.outputs["Fac"],_bump.inputs["Height"])
+        _mat.node_tree.links.new(_bump.outputs["Normal"],_bsdf.inputs["Normal"])
+# Filmic-quality camera and render controls.
+scene.render.resolution_percentage=100
+scene.render.image_settings.color_mode='RGB'
+scene.render.image_settings.file_format='PNG'
+scene.render.film_transparent=False
+scene.render.use_motion_blur=True
+scene.render.motion_blur_shutter=.35
+scene.render.image_settings.color_depth='8'
+scene.render.resolution_percentage=100
+scene.render.tile_x=256; scene.render.tile_y=256
+scene.render.use_persistent_data=True
+# Enable supported Eevee quality switches without breaking older Blender builds.
+if hasattr(scene, "eevee"):
+    ev=scene.eevee
+    if hasattr(ev,"taa_render_samples"): ev.taa_render_samples=int(os.environ.get("EEVEE_SAMPLES","64"))
+    if hasattr(ev,"taa_samples"): ev.taa_samples=32
+    if hasattr(ev,"use_gtao"): ev.use_gtao=True
+    if hasattr(ev,"gtao_distance"): ev.gtao_distance=3
+    if hasattr(ev,"gtao_factor"): ev.gtao_factor=1.35
+    if hasattr(ev,"use_raytracing"): ev.use_raytracing=True
+# Add subtle depth-of-field to focus the grief-stricken protagonist.
+cam.data.dof.use_dof=True
+cam.data.dof.focus_object=head
+cam.data.dof.aperture_fstop=5.6
+
 scene.use_nodes=True; nodes=scene.node_tree.nodes; links=scene.node_tree.links; nodes.clear(); rl=nodes.new("CompositorNodeRLayers"); glow=nodes.new("CompositorNodeGlare"); glow.glare_type='FOG_GLOW'; glow.threshold=1.4; glow.quality='MEDIUM'; comp=nodes.new("CompositorNodeComposite"); links.new(rl.outputs["Image"],glow.inputs["Image"]); links.new(glow.outputs["Image"],comp.inputs["Image"])
 scene.render.image_settings.file_format='PNG'; scene.render.filepath=os.environ.get("FRAME_DIR","/tmp/zm_frames/")+"frame_"; scene.frame_set(1); os.makedirs(os.path.dirname(scene.render.filepath),exist_ok=True)
 bpy.ops.wm.save_as_mainfile(filepath=os.environ.get("BLEND_OUT","/tmp/zero_mercy_last_hope.blend")); bpy.ops.render.render(animation=True)
