@@ -1,0 +1,60 @@
+name: ZERO MERCY Blender Cinematic Preview
+
+on:
+  workflow_dispatch:
+    inputs:
+      frame_end:
+        description: "Preview length in frames (24 fps)"
+        required: true
+        default: "120"
+      resolution:
+        description: "Render resolution"
+        required: true
+        type: choice
+        options: ["960x540", "1280x720"]
+        default: "960x540"
+  push:
+    paths:
+      - "cinematics/**"
+      - ".github/workflows/render-zero-mercy-cinematic.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Blender and FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y blender ffmpeg
+          blender --version
+          ffmpeg -version | head -n 1
+      - name: Render Blender scene
+        env:
+          FRAME_END: ${{ github.event.inputs.frame_end || '120' }}
+          RESOLUTION: ${{ github.event.inputs.resolution || '960x540' }}
+        run: |
+          mkdir -p output/frames
+          RES_X=$(echo "$RESOLUTION" | cut -d'x' -f1)
+          RES_Y=$(echo "$RESOLUTION" | cut -d'x' -f2)
+          FRAME_DIR="$PWD/output/frames/" BLEND_OUT="$PWD/output/zero_mercy_last_hope.blend" RES_X="$RES_X" RES_Y="$RES_Y" FRAME_END="$FRAME_END" \
+            blender -b -t 2 --python cinematics/blender/last_hope_scene.py
+      - name: Encode MP4
+        run: |
+          ffmpeg -y -framerate 24 -i output/frames/frame_%04d.png \
+            -c:v libx264 -preset medium -crf 20 -pix_fmt yuv420p \
+            -movflags +faststart output/ZERO_MERCY_The_Last_Hope_preview.mp4
+          ffprobe -v error -show_entries format=duration,size -of default=noprint_wrappers=1 output/ZERO_MERCY_The_Last_Hope_preview.mp4
+      - name: Upload cinematic files
+        uses: actions/upload-artifact@v4
+        with:
+          name: ZERO-MERCY-The-Last-Hope-Cinematic
+          path: |
+            output/ZERO_MERCY_The_Last_Hope_preview.mp4
+            output/zero_mercy_last_hope.blend
+          if-no-files-found: error
+          retention-days: 14
