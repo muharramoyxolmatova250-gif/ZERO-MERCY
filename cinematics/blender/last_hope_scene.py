@@ -15,7 +15,7 @@ def cube(n,l,s,m,b=0):
  if b: mod=o.modifiers.new("Soft edges","BEVEL"); mod.width=b; mod.segments=2
  return o
 def uv(n,l,s,m):
- bpy.ops.mesh.primitive_uv_sphere_add(segments=24,ring_count=12,location=l); o=bpy.context.object; o.name=n; o.scale=s; bpy.ops.object.transform_apply(location=False,rotation=False,scale=True); o.data.materials.append(m); bpy.ops.object.shade_smooth(); return o
+ bpy.ops.mesh.primitive_uv_sphere_add(segments=48,ring_count=32,location=l); o=bpy.context.object; o.name=n; o.scale=s; bpy.ops.object.transform_apply(location=False,rotation=False,scale=True); o.data.materials.append(m); bpy.ops.object.shade_smooth(); return o
 def cyl(n,l,r,d,m,rot=(0,0,0)):
  bpy.ops.mesh.primitive_cylinder_add(vertices=24,radius=r,depth=d,location=l,rotation=rot); o=bpy.context.object; o.name=n; o.data.materials.append(m); return o
 cube("Rain soaked street",(0,0,-.18),(34,52,.3),asphalt)
@@ -34,7 +34,7 @@ for i in range(18):
 def limb(n,a,b,radius,material):
     mid=(Vector(a)+Vector(b))/2
     direction=Vector(b)-Vector(a)
-    bpy.ops.mesh.primitive_cylinder_add(vertices=20, radius=radius, depth=direction.length, location=mid)
+    bpy.ops.mesh.primitive_cylinder_add(vertices=32, radius=radius, depth=direction.length, location=mid)
     o=bpy.context.object; o.name=n; o.rotation_euler=direction.to_track_quat('Z','Y').to_euler()
     o.data.materials.append(material); o.modifiers.new("Soft cloth edges","BEVEL").width=.07
     return o
@@ -189,6 +189,69 @@ for i in range(4):
     for side2 in (-1,1):
         cyl("Drone rotor",(x+side2*.38,y,z+.04),.16,.025,cyan)
         cube("Drone navigation light",(x+side2*.22,y-.02,z-.06),(.07,.035,.035),mag,.01)
+
+# ---- HERO CHARACTER DETAIL PASS: refined face, hair, fabric and gear ----
+# The hood remains pulled low; facial anatomy is only partly revealed in shadow.
+skin_shadow=mat("Facial shadow warm",(.16,.095,.085),0,.78)
+skin_light=mat("Facial highlight",(.58,.39,.32),0,.48)
+lipmat=mat("Muted natural lips",(.24,.105,.10),0,.55)
+eye_white=mat("Eye ivory",(.42,.39,.36),0,.32)
+iris=mat("Dark hazel iris",(.12,.075,.045),.08,.24)
+pupil=mat("Pupil",(.006,.008,.012),.05,.12)
+# Move the hood shadow behind the facial plane so the eyes and nose read subtly.
+shadow_obj=bpy.data.objects.get("Deep hood shadow")
+if shadow_obj: shadow_obj.location.y=-.465
+# Facial features face toward the camera (-Y), with a lowered, grieving gaze.
+for side in (-1,1):
+    eye=uv("Dara partially visible eye",(side*.125,-.505,2.035),(.055,.025,.031),eye_white)
+    uv("Dara iris",(side*.125,-.528,2.029),(.022,.010,.022),iris)
+    uv("Dara pupil",(side*.125,-.537,2.029),(.010,.006,.013),pupil)
+    brow=uv("Dara lowered eyebrow",(side*.125,-.505,2.092),(.075,.018,.022),hair)
+    brow.rotation_euler[1]=side*.10
+    uv("Dara cheek plane",(side*.19,-.48,1.94),(.105,.045,.12),skin_light)
+# Nose bridge and tip are softly shaped rather than a single sharp primitive.
+nose=uv("Dara nose bridge",(0,-.505,1.99),(.055,.055,.13),skin_light)
+nose.rotation_euler[0]=-.12
+uv("Dara nose tip",(0,-.548,1.925),(.052,.045,.045),skin_light)
+uv("Dara upper lip",(0,-.525,1.875),(.075,.018,.018),lipmat)
+uv("Dara lower lip",(0,-.523,1.855),(.062,.018,.016),skin_shadow)
+# Fine ear forms mostly concealed by the hood.
+for side in (-1,1):
+    ear=uv("Dara ear",(side*.315,-.19,1.99),(.055,.085,.115),skin)
+    uv("Ear inner shadow",(side*.35,-.245,1.99),(.018,.025,.055),skin_shadow)
+# Hair is layered into swept silver-white locks emerging under the hood.
+for i in range(13):
+    x=-.29+i*.048
+    start=(x,-.36,2.28-(abs(i-6)*.012))
+    end=(x*.72,-.47,2.12-(i%4)*.018)
+    curve_line("Layered silver hair lock",[start,(x*.92,-.43,2.20),end],hair,.018+(i%3)*.003)
+# Fine textile seams and folded fabric: narrow curves follow sleeves and coat hem.
+foldmat=mat("White fabric fold shadow",(.48,.54,.60),0,.72)
+for side in (-1,1):
+    for j in range(4):
+        z=.82+j*.13
+        curve_line("Sleeve fabric fold",[(side*.49,-.20,z),(side*.57,-.29,z+.035),(side*.53,-.37,z+.055)],foldmat,.012)
+    curve_line("Coat hem stitch",[(side*.48,-.20,.43),(side*.25,-.24,.39),(0,-.245,.38)],seam,.009)
+# Layered hood construction: outer shell, inner lining and stitched perimeter.
+hood_inner=mat("Hood inner graphite lining",(.10,.13,.17),.05,.82)
+bpy.ops.mesh.primitive_torus_add(major_radius=.345,minor_radius=.035,major_segments=64,minor_segments=12,location=(0,-.515,2.035),rotation=(pi/2,0,0))
+hood_edge=bpy.context.object; hood_edge.name="Tailored hood reinforced rim"; hood_edge.data.materials.append(hoodmat)
+# Compact shoulder-mounted identity light, kept subtle and integrated into the coat.
+for side in (-1,1):
+    cube("Shoulder armor insert",(side*.40,-.405,1.49),(.16,.035,.10),titanium,.025)
+    cube("Shoulder micro status light",(side*.40,-.428,1.49),(.075,.012,.018),cyan,.006)
+# Micro-details on boots and knee fabric improve close-up silhouette.
+for side in (-1,1):
+    cube("Boot ankle reinforcement",(side*.28,.62,.20),(.32,.18,.13),rubber,.035)
+    for j in range(3):
+        cube("Trouser knee stitch",(side*.28-.09+j*.09,-.278,.31),(.012,.012,.10),seam,.004)
+# Add physically layered street signage with readable fictional glyph-like typography.
+def add_sign_text(body, loc, size, material, rot=(pi/2,0,0)):
+    cu=bpy.data.curves.new("Futurist signage type","FONT"); cu.body=body; cu.size=size; cu.extrude=.002
+    ob=bpy.data.objects.new("Futurist signage typography",cu); bpy.context.collection.objects.link(ob); ob.location=loc; ob.rotation_euler=rot; ob.data.materials.append(material); return ob
+for side in (-1,1):
+    add_sign_text("N E O  /  09",(side*7.62,-3.5,7.45),.28,hoodmat)
+    add_sign_text("TRANSIT  //  04",(side*7.62,10.0,9.22),.20,cyan)
 
 world=bpy.context.scene.world or bpy.data.worlds.new("Night atmosphere"); bpy.context.scene.world=world; world.use_nodes=True; world.node_tree.nodes["Background"].inputs[0].default_value=(.008,.014,.03,1); world.node_tree.nodes["Background"].inputs[1].default_value=.28
 def area(n,loc,power,color,size,target):
