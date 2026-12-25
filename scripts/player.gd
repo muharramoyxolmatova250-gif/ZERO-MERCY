@@ -118,6 +118,9 @@ func _build_dara_visual() -> void:
 	white_hard.albedo_color = Color(0.76, 0.80, 0.84)
 	white_hard.metallic = 0.28
 	white_hard.roughness = 0.32
+	var black_trouser := StandardMaterial3D.new()
+	black_trouser.albedo_color = Color(0.018, 0.022, 0.03)
+	black_trouser.roughness = 0.86
 	var hood_shadow := StandardMaterial3D.new()
 	hood_shadow.albedo_color = Color(0.075, 0.09, 0.12)
 	hood_shadow.roughness = 0.95
@@ -153,14 +156,14 @@ func _build_dara_visual() -> void:
 		_add_dara_sphere("Eye_%s" % side, Vector3(side * 0.078, 1.805, -0.147), Vector3(0.022, 0.012, 0.008), eye_mat)
 		_add_dara_box("Brow_%s" % side, Vector3(side * 0.078, 1.832, -0.148), Vector3(0.064, 0.009, 0.008), hair)
 	_add_dara_box("FaceLowerShadow", Vector3(0.0, 1.72, -0.145), Vector3(0.22, 0.105, 0.018), hood_shadow)
-	# White techwear continues without dark trousers or colored footwear.
+	# White techwear jacket and hood contrast with matte-black trousers; boots stay white.
 	for side in [-1.0, 1.0]:
 		_add_dara_capsule("Shoulder_%s" % side, Vector3(side * 0.39, 1.42, 0.0), 0.18, 0.34, white_fabric)
 		_add_dara_capsule("UpperArm_%s" % side, Vector3(side * 0.43, 1.12, 0.0), 0.125, 0.49, white_fabric)
 		_add_dara_capsule("Forearm_%s" % side, Vector3(side * 0.46, 0.78, -0.025), 0.115, 0.39, white_fabric)
 		_add_dara_box("Cuff_%s" % side, Vector3(side * 0.46, 0.63, -0.025), Vector3(0.22, 0.10, 0.20), white_hard)
-		_add_dara_capsule("Thigh_%s" % side, Vector3(side * 0.17, 0.48, 0.0), 0.16, 0.52, white_fabric)
-		_add_dara_capsule("Shin_%s" % side, Vector3(side * 0.17, 0.16, -0.025), 0.115, 0.38, white_fabric)
+		_add_dara_capsule("Thigh_%s" % side, Vector3(side * 0.17, 0.48, 0.0), 0.16, 0.52, black_trouser)
+		_add_dara_capsule("Shin_%s" % side, Vector3(side * 0.17, 0.16, -0.025), 0.115, 0.38, black_trouser)
 		_add_dara_box("Boot_%s" % side, Vector3(side * 0.17, 0.055, -0.09), Vector3(0.25, 0.13, 0.38), white_hard)
 	_dara_visual_nodes["TorsoArmor"] = get_node_or_null("TorsoArmor")
 	_dara_visual_nodes["Head"] = _create_visual_joint("Head", Vector3(0.0, 1.78, 0.045))
