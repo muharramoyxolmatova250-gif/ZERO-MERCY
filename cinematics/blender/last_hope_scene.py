@@ -74,6 +74,61 @@ for x in (-4.8,4.8): cyl("Street lamp pole",(x,4,4),.055,8,dark); cube("Street l
 rain=mat("Rain streaks",(.3,.48,.62),0,.2,(.15,.35,.5),.8)
 for i in range(110):
  x=((i*7919)%3000)/100-15; y=((i*3571)%4400)/100-22; z=((i*1877)%900)/100+1; cyl("Rain streak",(x,y,z),.008,.32,rain,rot=(.15,.12,0))
+
+# ---- Art pass: tailored coat construction, wet-city dressing and character detail ----
+def curve_line(name, pts, material, bevel):
+    c=bpy.data.curves.new(name,"CURVE"); c.dimensions='3D'; c.bevel_depth=bevel; c.bevel_resolution=3
+    sp=c.splines.new('POLY'); sp.points.add(len(pts)-1)
+    for p,co in zip(sp.points,pts): p.co=(*co,1)
+    ob=bpy.data.objects.new(name,c); bpy.context.collection.objects.link(ob); ob.data.materials.append(material); return ob
+seam=mat("Tailoring seam silver",(.34,.40,.48),.25,.42)
+rubber=mat("Boot rubber",(.012,.018,.026),.05,.8)
+# Layered coat collar and angular lapels, tailored cuffs and visible panel seams.
+for side in (-1,1):
+    lap=cube("Sculpted coat lapel",(side*.24,-.355,1.40),(.20,.055,.48),hoodmat,.045); lap.rotation_euler[1]=side*.22
+    cube("Sleeve cuff",(side*.205,-.495,.42),(.31,.19,.12),hoodmat,.045)
+    for k in range(3):
+        uv("Glove finger",(side*.18+(k-1)*.055,-.60,.245),(.035,.075,.045),black)
+    curve_line("Coat seam",[(side*.43,-.32,1.55),(side*.49,-.34,1.12),(side*.47,-.31,.75)],seam,.012)
+    cube("Knee reinforced panel",(side*.28,-.255,.31),(.27,.035,.17),rubber,.04)
+    # Shoe sole and heel detail.
+    cube("White shoe sole",(side*.28,.91,.075),(.43,.78,.07),rubber,.035)
+    for j in range(4):
+        curve_line("Shoe lace",[(side*.28-.12+j*.07,.64,.235),(side*.28-.10+j*.07,.78,.24)],seam,.009)
+# Hood's structured edge and a layered shoulder yoke.
+curve_line("Hood face opening", [(-.34,-.49,2.03),(-.30,-.53,1.88),(0,-.55,1.82),(.30,-.53,1.88),(.34,-.49,2.03)],seam,.025)
+cube("Coat shoulder yoke",(0,-.355,1.53),(.78,.07,.12),hoodmat,.05)
+for side in (-1,1):
+    cube("Shoulder utility tab",(side*.40,-.37,1.52),(.12,.10,.22),white,.025)
+# Rainwater drainage, curb, manhole and broken street dressing.
+curb=mat("Curb concrete",(.055,.07,.09),.1,.8)
+for side in (-1,1):
+    cube("Raised curb",(side*15.7,0,.02),(.42,50,.18),curb,.06)
+for x,y in [(-5,-3),(6,5),(-8,12),(8,-12)]:
+    cyl("Street drain",(x,y,.012),.42,.025,rubber)
+    for a in range(8):
+        ang=a*pi/4
+        cube("Drain slot",(x+math.cos(ang)*.22,y+math.sin(ang)*.22,.03),(.035,.25,.012),seam,.005).rotation_euler[2]=ang
+# Dense facade greebles: ledges, vertical ribs, rooftop antennae and holographic billboards.
+for side in (-1,1):
+    for i in range(5):
+        y=-15+i*7.4; x=side*(10.5+(i%2)*1.8); h=13+(i%3)*4
+        for z in (3.2,6.4,9.6,12.8):
+            if z<h-1: cube("Facade horizontal ledge",(x-side*2.83,y,z),(.13,6.9,.10),seam,.025)
+        for yy in (-3.2,3.2):
+            cube("Facade vertical rib",(x-side*2.86,y+yy,h*.52),(.12,.12,h*.9),seam,.025)
+        cyl("Rooftop antenna",(x,y,h+.65),.035,1.3,cyan)
+# More layered city depth: elevated skybridges and distant towers.
+for side in (-1,1):
+    for y in (-8,8):
+        cube("Skybridge",(side*8.7,y,8.4),(4.2,1.1,.32),dark,.10)
+        for j in range(9):
+            cube("Skybridge illuminated glass",(side*8.7-1.8+j*.45,y-.57,8.42),(.25,.025,.20),cyan,.02)
+for i in range(7):
+    x=-14+i*4.6
+    cube("Distant skyline tower",(x,21,7+(i%3)*2),(3.8,3.0,14+(i%3)*4),dark,.10)
+    for z in range(3,17,3): cube("Distant tower windows",(x,19.47,z),(2.9,.025,.75),win,.015)
+
 world=bpy.context.scene.world or bpy.data.worlds.new("Night atmosphere"); bpy.context.scene.world=world; world.use_nodes=True; world.node_tree.nodes["Background"].inputs[0].default_value=(.008,.014,.03,1); world.node_tree.nodes["Background"].inputs[1].default_value=.28
 def area(n,loc,power,color,size,target):
  bpy.ops.object.light_add(type='AREA',location=loc); l=bpy.context.object; l.name=n; l.data.energy=power; l.data.color=color; l.data.shape='DISK'; l.data.size=size; l.rotation_euler=(Vector(target)-l.location).to_track_quat('-Z','Y').to_euler()
