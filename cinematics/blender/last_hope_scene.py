@@ -85,16 +85,14 @@ aim(1,(5.8,-11.8,3.1),(0,0,1.55)); aim(120,(2.9,-7.5,2.75),(0,0,2.0)); cam.data.
 scene=bpy.context.scene
 # Workbench is deliberately used for reliable headless rendering on GitHub runners.
 # It keeps the designed material palette and avoids the headless EEVEE GPU crash.
-scene.render.engine="BLENDER_WORKBENCH"
-scene.display.shading.light="STUDIO"
-scene.display.shading.studio_light="paint.sl"
-scene.display.shading.color_type="MATERIAL"
-scene.display.shading.show_shadows=True
-scene.display.shading.show_cavity=True
-scene.display.shading.cavity_type="BOTH"
-scene.display.shading.curvature_ridge_factor=1.2
-scene.display.shading.curvature_valley_factor=1.0
-scene.display.shading.show_specular_highlight=True
+# Switch to Blender's physically based Eevee renderer now that EGL libraries
+# are installed on the runner. This enables node materials, real scene lighting,
+# shadows, reflections and volumetric atmosphere (unlike Workbench).
+if bpy.app.version >= (4, 2, 0):
+    scene.render.engine = "BLENDER_EEVEE_NEXT"
+else:
+    scene.render.engine = "BLENDER_EEVEE"
+scene.eevee.taa_render_samples = 48 if hasattr(scene, "eevee") else 48
 scene.render.resolution_x=int(os.environ.get("RES_X","960")); scene.render.resolution_y=int(os.environ.get("RES_Y","540")); scene.render.resolution_percentage=100; scene.render.fps=24; scene.frame_start=1; scene.frame_end=int(os.environ.get("FRAME_END","120")); scene.view_settings.view_transform='AgX'
 scene.use_nodes=True; nodes=scene.node_tree.nodes; links=scene.node_tree.links; nodes.clear(); rl=nodes.new("CompositorNodeRLayers"); glow=nodes.new("CompositorNodeGlare"); glow.glare_type='FOG_GLOW'; glow.threshold=1.4; glow.quality='MEDIUM'; comp=nodes.new("CompositorNodeComposite"); links.new(rl.outputs["Image"],glow.inputs["Image"]); links.new(glow.outputs["Image"],comp.inputs["Image"])
 scene.render.image_settings.file_format='PNG'; scene.render.filepath=os.environ.get("FRAME_DIR","/tmp/zm_frames/")+"frame_"; scene.frame_set(1); os.makedirs(os.path.dirname(scene.render.filepath),exist_ok=True)
