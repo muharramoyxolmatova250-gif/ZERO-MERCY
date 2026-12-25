@@ -334,10 +334,11 @@ def _sculpted_head(name, center, scale, material, forward=-1):
             x=sx*radial*cos(th)*jaw
             y=sy*radial*sin(th)
             # Subtle cheek, brow and chin shaping on the forward-facing half.
-            front=max(0,-sin(th)*forward)
-            cheek=0.025*math.exp(-((z+.12)/.22)**2)*front
+            front=max(0,sin(th)*forward)
+            cheek=0.035*math.exp(-((z+.12)/.22)**2)*front
             brow=-.018*math.exp(-((z-.38)/.10)**2)*front
-            y += (cheek+brow)
+            y -= cheek
+            y += brow
             verts.append((cx+x,cy+y,cz+sz*z))
     for r in range(rings):
         for q in range(seg):
@@ -406,8 +407,8 @@ _hood=_sculpted_head("Dara | sculpted oversized hood shell",(0,-.105,2.105),(.40
 _hood.scale=(1.10,1.08,1.06)
 # Hood brow projects forward, hiding most of the face while preserving the silhouette.
 _loft_character("Dara | structured hood brow",[
-    (0,-.43,2.20,.31,.105),(0,-.48,2.16,.35,.09),
-    (0,-.50,2.105,.33,.075)],hood_outer,48,6,2)
+    (0,-.285,2.20,.31,.075),(0,-.325,2.16,.35,.065),
+    (0,-.345,2.105,.33,.055)],hood_outer,48,6,2)
 # Separate layered locks create fine silver-white hair beneath the hood.
 for _i in range(25):
     _x=-.255+_i*.021
@@ -435,6 +436,39 @@ for _m in (white,hoodmat,hood_outer,black):
         _m.node_tree.links.new(_noise.outputs["Fac"],_bump.inputs["Height"])
         _m.node_tree.links.new(_bump.outputs["Normal"],_bsdf.inputs["Normal"])
 print("DARA_SCULPT_MESH_PASS_COMPLETE", len([o for o in bpy.data.objects if o.name.startswith("Dara |")]), "custom character mesh parts")
+
+# High-detail visible eye construction, subtle brow ridges and ear anatomy.
+eye_white=mat("Dara eye | warm ivory",(.72,.66,.59),0,.24)
+iris=mat("Dara eye | deep hazel iris",(.12,.075,.045),.05,.22)
+pupil=mat("Dara eye | black pupil",(.004,.006,.009),.02,.12)
+browmat=mat("Dara brow | silver ash",(.38,.42,.48),.08,.5)
+for _side in (-1,1):
+    _cx=_side*.112
+    _loft_character("Dara | sculpted almond eye",[
+        (_cx-.065,-.455,2.045,.012,.018),(_cx-.035,-.476,2.052,.027,.026),
+        (_cx,-.482,2.051,.031,.028),(_cx+.035,-.476,2.052,.027,.026),
+        (_cx+.065,-.455,2.045,.012,.018)],eye_white,32,5,2)
+    _loft_character("Dara | iris",[
+        (_cx-.022,-.487,2.048,.008,.009),(_cx,-.493,2.048,.019,.013),
+        (_cx+.022,-.487,2.048,.008,.009)],iris,24,5,1)
+    _loft_character("Dara | pupil",[
+        (_cx-.008,-.499,2.048,.004,.005),(_cx,-.502,2.048,.009,.007),
+        (_cx+.008,-.499,2.048,.004,.005)],pupil,20,4,1)
+    curve_line("Dara | sculpted brow ridge",[
+        (_cx-.075,-.45,2.105),(_cx-.035,-.477,2.115),
+        (_cx+.02,-.478,2.112),(_cx+.07,-.45,2.098)],browmat,.012)
+    curve_line("Dara | upper eyelid contour",[
+        (_cx-.065,-.478,2.05),(_cx,-.493,2.075),
+        (_cx+.065,-.478,2.05)],skin_shadow,.008)
+    curve_line("Dara | lower eyelid contour",[
+        (_cx-.06,-.476,2.04),(_cx,-.49,2.027),
+        (_cx+.06,-.476,2.04)],skin_light,.006)
+    _loft_character("Dara | ear outer cartilage",[
+        (_side*.285,-.19,2.02,.025,.045),(_side*.315,-.20,1.98,.045,.07),
+        (_side*.30,-.19,1.92,.025,.04)],skin,24,5,1)
+    _loft_character("Dara | ear inner fold",[
+        (_side*.31,-.235,2.00,.012,.025),(_side*.33,-.24,1.97,.018,.035),
+        (_side*.31,-.23,1.94,.01,.02)],skin_shadow,20,4,1)
 
 
 # ---- DARA DEFORMATION RIG: skeletal animation and facial expression controls ----
