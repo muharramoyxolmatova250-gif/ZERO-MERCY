@@ -129,6 +129,67 @@ for i in range(7):
     cube("Distant skyline tower",(x,21,7+(i%3)*2),(3.8,3.0,14+(i%3)*4),dark,.10)
     for z in range(3,17,3): cube("Distant tower windows",(x,19.47,z),(2.9,.025,.75),win,.015)
 
+# ---- FUTURE-CITY AAA ART DIRECTION PASS ----
+# Distinctive megastructure silhouettes, elevated transit, holographic interfaces,
+# layered facade machinery and restrained luminous character tech.
+titanium=mat("Brushed titanium",(.12,.18,.24),.82,.24)
+glass=mat("Smart glass",(.012,.055,.085),.72,.12,(.005,.12,.18),.55)
+gold=mat("Warm warning LEDs",(.38,.16,.025),.5,.28,(1,.22,.025),2.2)
+for side in (-1,1):
+    # Tall stepped arcology towers beyond the street canyon.
+    for j in range(3):
+        x=side*(14.8+j*3.2); y=19+j*2.2; h=27+j*7
+        cube("Arcology megastructure",(x,y,h/2),(4.0,5.2,h),dark,.22)
+        cube("Arcology glass core",(x-side*2.04,y,h*.55),(.06,3.8,h*.68),glass,.025)
+        for z in range(4,h,4):
+            cube("Arcology luminous belt",(x,y-side*2.63,z),(4.1,.07,.10),cyan,.025)
+        for z in range(3,h,3):
+            for xx in (-1.25,0,1.25):
+                cube("Arcology window",(x+xx,y-side*2.66,z),(.62,.035,1.05),win,.02)
+    # Suspended transit pylons and a glowing maglev guideway.
+    for y in (-13,1,15):
+        cyl("Transit support",(side*12.5,y,8.2),.19,16.4,titanium)
+    cube("Elevated maglev guideway",(side*12.5,1,15.5),(.42,42,.45),titanium,.12)
+    cube("Maglev cyan underglow",(side*12.5,1,15.22),(.12,42,.07),cyan,.025)
+    for y in range(-17,21,4):
+        cube("Transit signal",(side*12.5,y,15.85),(.8,.12,.08),gold,.025)
+# Large holographic billboard frames with layered emissive borders.
+for side in (-1,1):
+    for y,z in [(-5,7.4),(10,9.2)]:
+        x=side*7.45
+        cube("Holo billboard glass",(x,y,z),(.09,3.1,2.0),glass,.06)
+        for dz in (-1.03,1.03):
+            cube("Billboard cyan frame",(x-side*.07,y,z+dz),(.07,3.25,.055),cyan,.015)
+        for dy in (-1.58,1.58):
+            cube("Billboard magenta frame",(x-side*.07,y+dy,z),(.07,.055,2.1),mag,.015)
+        for k in range(5):
+            cube("Hologram data line",(x-side*.09,y-1.0+k*.16,z-.48),(.035,1.75-(k%2)*.35,.025),cyan,.008)
+# Roadside kiosks, charging pillars, bollards and illuminated pavement strips.
+for side in (-1,1):
+    for y in (-14,-6,3,12):
+        x=side*5.8
+        cube("Autonomous city kiosk",(x,y,1.35),(.52,.55,2.7),dark,.12)
+        cube("Kiosk glass display",(x-side*.27,y,1.65),(.025,.38,1.25),glass,.025)
+        cube("Kiosk status light",(x-side*.29,y,2.28),(.025,.25,.035),mag,.01)
+        cyl("Smart street bollard",(side*3.4,y,.48),.095,.92,titanium)
+        cyl("Bollard cyan cap",(side*3.4,y,.96),.11,.08,cyan)
+    cube("Road edge light strip",(side*2.8,0,.025),(.045,48,.035),cyan,.01)
+# Technical detailing on Dara's coat: modular fasteners, utility harness,
+# wrist beacon and luminous seam accents, without changing the white/black palette.
+for side in (-1,1):
+    for z in (1.18,1.34,1.50):
+        uv("Coat magnetic clasp",(side*.37,-.405,z),(.035,.025,.035),titanium)
+    cube("Sleeve wrist interface",(side*.30,-.53,.47),(.19,.06,.10),titanium,.025)
+    cube("Wrist interface cyan display",(side*.30,-.565,.48),(.12,.012,.035),cyan,.008)
+    curve_line("Coat luminous piping",[(side*.49,-.37,1.52),(side*.53,-.38,1.10),(side*.49,-.36,.72)],cyan,.008)
+# A few physically scaled aerial drones in the far skyline add life and scale.
+for i in range(4):
+    x=-9+i*6; y=11+(i%2)*4; z=10+(i%3)*2
+    uv("Distant patrol drone",(x,y,z),(.32,.13,.09),titanium)
+    for side2 in (-1,1):
+        cyl("Drone rotor",(x+side2*.38,y,z+.04),.16,.025,cyan)
+        cube("Drone navigation light",(x+side2*.22,y-.02,z-.06),(.07,.035,.035),mag,.01)
+
 world=bpy.context.scene.world or bpy.data.worlds.new("Night atmosphere"); bpy.context.scene.world=world; world.use_nodes=True; world.node_tree.nodes["Background"].inputs[0].default_value=(.008,.014,.03,1); world.node_tree.nodes["Background"].inputs[1].default_value=.28
 def area(n,loc,power,color,size,target):
  bpy.ops.object.light_add(type='AREA',location=loc); l=bpy.context.object; l.name=n; l.data.energy=power; l.data.color=color; l.data.shape='DISK'; l.data.size=size; l.rotation_euler=(Vector(target)-l.location).to_track_quat('-Z','Y').to_euler()
@@ -136,7 +197,7 @@ area("Cold cyan rim",(-4,-1,7),1800,(.12,.48,1),7,(0,0,1.5)); area("Magenta boun
 bpy.ops.object.camera_add(location=(4.8,-10.5,3.2)); cam=bpy.context.object; cam.name="Cinematic camera"
 def aim(f,loc,target):
  cam.location=loc; cam.rotation_euler=(Vector(target)-cam.location).to_track_quat('-Z','Y').to_euler(); cam.keyframe_insert(data_path="location",frame=f); cam.keyframe_insert(data_path="rotation_euler",frame=f)
-aim(1,(5.8,-11.8,3.1),(0,0,1.55)); aim(120,(2.9,-7.5,2.75),(0,0,2.0)); cam.data.lens=42; bpy.context.scene.camera=cam
+aim(1,(5.1,-10.4,2.75),(0,0.15,1.48)); aim(120,(2.5,-7.2,2.45),(0,0.15,1.85)); cam.data.lens=38; bpy.context.scene.camera=cam
 scene=bpy.context.scene
 # Workbench is deliberately used for reliable headless rendering on GitHub runners.
 # It keeps the designed material palette and avoids the headless EEVEE GPU crash.
