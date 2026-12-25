@@ -295,7 +295,8 @@ scene.render.use_motion_blur=True
 scene.render.motion_blur_shutter=.35
 scene.render.image_settings.color_depth='8'
 scene.render.resolution_percentage=100
-scene.render.tile_x=256; scene.render.tile_y=256
+if hasattr(scene.render, "tile_x"): scene.render.tile_x=256
+if hasattr(scene.render, "tile_y"): scene.render.tile_y=256
 scene.render.use_persistent_data=True
 # Enable supported Eevee quality switches without breaking older Blender builds.
 if hasattr(scene, "eevee"):
