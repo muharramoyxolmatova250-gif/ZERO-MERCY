@@ -97,62 +97,74 @@ func _exit_tree() -> void:
 
 
 func _build_dara_visual() -> void:
-	# Detailed real-time 3D cyberpunk character proxy. Replace with the final
-	# scanned/sculpted hero asset when the licensed character art is integrated.
+	# ZERO MERCY hero look: faithful Modulo-era Yuji-inspired silhouette.
+	# Keep the character name/story as Dara; replace the old cyber-armor proxy
+	# with the silver hooded jacket, relaxed pink hair and facial scars.
 	var old_body := get_node_or_null("BodyMesh") as MeshInstance3D
 	if old_body != null:
 		old_body.visible = false
-	var armor := StandardMaterial3D.new()
-	armor.albedo_color = Color(0.018, 0.027, 0.045)
-	armor.metallic = 0.82
-	armor.roughness = 0.24
-	armor.clearcoat_enabled = true
-	armor.clearcoat = 0.8
-	var dark_fabric := StandardMaterial3D.new()
-	dark_fabric.albedo_color = Color(0.035, 0.045, 0.065)
-	dark_fabric.roughness = 0.88
-	var cyan := StandardMaterial3D.new()
-	cyan.albedo_color = Color(0.0, 0.72, 0.95)
-	cyan.metallic = 0.25
-	cyan.shading_mode = BaseMaterial3D.SHADING_MODE_PER_PIXEL
-	cyan.emission_enabled = true
-	cyan.emission = Color(0.0, 0.52, 1.0)
-	cyan.emission_energy_multiplier = 1.5
-	var magenta := StandardMaterial3D.new()
-	magenta.albedo_color = Color(0.9, 0.035, 0.24)
-	magenta.emission_enabled = true
-	magenta.emission = Color(0.8, 0.015, 0.12)
-	magenta.emission_energy_multiplier = 0.8
-	_add_dara_capsule("TorsoArmor", Vector3(0.0, 1.05, 0.0), 0.34, 0.78, armor)
-	_add_dara_box("ChestPlate", Vector3(0.0, 1.22, -0.285), Vector3(0.43, 0.34, 0.12), armor)
-	_add_dara_box("ChestCore", Vector3(0.0, 1.24, -0.354), Vector3(0.12, 0.19, 0.025), cyan)
-	_add_dara_capsule("Neck", Vector3(0.0, 1.55, 0.0), 0.105, 0.2, dark_fabric)
-	_add_dara_sphere("Head", Vector3(0.0, 1.78, 0.0), Vector3(0.235, 0.29, 0.22), dark_fabric)
-	_add_dara_box("FacePlate", Vector3(0.0, 1.755, -0.194), Vector3(0.285, 0.19, 0.055), armor)
-	_add_dara_box("Visor", Vector3(0.0, 1.84, -0.226), Vector3(0.31, 0.065, 0.035), cyan)
-	for eye_side in [-1.0, 1.0]:
-		_add_dara_sphere("Eye_%s" % eye_side, Vector3(eye_side * 0.078, 1.805, -0.229), Vector3(0.026, 0.014, 0.012), cyan)
-		_add_dara_box("Brow_%s" % eye_side, Vector3(eye_side * 0.078, 1.835, -0.222), Vector3(0.075, 0.012, 0.018), armor)
-	_add_dara_box("JawSeam", Vector3(0.0, 1.685, -0.222), Vector3(0.13, 0.012, 0.018), magenta)
-	_add_dara_box("CheekLight_L", Vector3(-0.15, 1.755, -0.19), Vector3(0.035, 0.018, 0.02), cyan)
-	_add_dara_box("CheekLight_R", Vector3(0.15, 1.755, -0.19), Vector3(0.035, 0.018, 0.02), cyan)
+	var skin := StandardMaterial3D.new()
+	skin.albedo_color = Color(0.82, 0.57, 0.43)
+	skin.roughness = 0.82
+	var hair := StandardMaterial3D.new()
+	hair.albedo_color = Color(0.66, 0.31, 0.34)
+	hair.roughness = 0.72
+	var silver := StandardMaterial3D.new()
+	silver.albedo_color = Color(0.68, 0.72, 0.76)
+	silver.metallic = 0.42
+	silver.roughness = 0.28
+	silver.clearcoat_enabled = true
+	silver.clearcoat = 0.55
+	var silver_dark := StandardMaterial3D.new()
+	silver_dark.albedo_color = Color(0.32, 0.36, 0.41)
+	silver_dark.metallic = 0.28
+	silver_dark.roughness = 0.42
+	var inner := StandardMaterial3D.new()
+	inner.albedo_color = Color(0.12, 0.13, 0.17)
+	inner.roughness = 0.88
+	var trouser := StandardMaterial3D.new()
+	trouser.albedo_color = Color(0.10, 0.12, 0.16)
+	trouser.roughness = 0.86
+	var shoe := StandardMaterial3D.new()
+	shoe.albedo_color = Color(0.075, 0.085, 0.10)
+	shoe.roughness = 0.72
+	var scar := StandardMaterial3D.new()
+	scar.albedo_color = Color(0.34, 0.12, 0.13)
+	# Hood and neck opening: hood stays raised as in Yuji's Modulo appearances.
+	_add_dara_sphere("HoodBack", Vector3(0.0, 1.68, 0.105), Vector3(0.34, 0.39, 0.22), silver_dark)
+	_add_dara_capsule("TorsoArmor", Vector3(0.0, 1.05, 0.0), 0.34, 0.78, silver)
+	_add_dara_capsule("HoodieInner", Vector3(0.0, 1.49, 0.0), 0.20, 0.30, inner)
+	_add_dara_box("JacketFront", Vector3(0.0, 1.16, -0.285), Vector3(0.47, 0.55, 0.07), silver)
+	_add_dara_box("JacketZip", Vector3(0.0, 1.15, -0.326), Vector3(0.012, 0.52, 0.012), silver_dark)
+	_add_dara_box("HoodDrawstring_L", Vector3(-0.075, 1.47, -0.25), Vector3(0.012, 0.22, 0.012), silver_dark)
+	_add_dara_box("HoodDrawstring_R", Vector3(0.075, 1.47, -0.25), Vector3(0.012, 0.22, 0.012), silver_dark)
+	_add_dara_capsule("Neck", Vector3(0.0, 1.55, 0.0), 0.105, 0.2, skin)
+	_add_dara_sphere("Head", Vector3(0.0, 1.78, 0.0), Vector3(0.225, 0.285, 0.205), skin)
+	# Soft, slightly longer salmon-pink hair with a relaxed, broken fringe.
+	_add_dara_sphere("HairCap", Vector3(0.0, 1.98, 0.015), Vector3(0.245, 0.16, 0.225), hair)
+	for i in range(7):
+		var x := -0.17 + float(i) * 0.056
+		_add_dara_capsule("HairFringe_%02d" % i, Vector3(x, 1.91 - absf(x) * 0.10, -0.16), 0.045, 0.17, hair)
+	for i in range(5):
+		var x := -0.15 + float(i) * 0.075
+		_add_dara_capsule("HairBack_%02d" % i, Vector3(x, 1.91, 0.16), 0.045, 0.20, hair)
 	for side in [-1.0, 1.0]:
-		_add_dara_capsule("Shoulder_%s" % side, Vector3(side * 0.39, 1.42, 0.0), 0.17, 0.32, armor)
-		_add_dara_capsule("UpperArm_%s" % side, Vector3(side * 0.43, 1.12, 0.0), 0.115, 0.48, dark_fabric)
-		_add_dara_capsule("Forearm_%s" % side, Vector3(side * 0.46, 0.78, -0.025), 0.105, 0.38, armor)
-		_add_dara_box("WristLight_%s" % side, Vector3(side * 0.46, 0.63, -0.12), Vector3(0.19, 0.045, 0.08), cyan)
-		_add_dara_capsule("Thigh_%s" % side, Vector3(side * 0.17, 0.48, 0.0), 0.16, 0.52, dark_fabric)
-		_add_dara_capsule("Shin_%s" % side, Vector3(side * 0.17, 0.16, -0.025), 0.115, 0.38, armor)
-		_add_dara_box("KneePlate_%s" % side, Vector3(side * 0.17, 0.34, -0.125), Vector3(0.22, 0.16, 0.07), magenta)
-		_add_dara_box("Boot_%s" % side, Vector3(side * 0.17, 0.055, -0.09), Vector3(0.24, 0.13, 0.38), armor)
+		_add_dara_sphere("Eye_%s" % side, Vector3(side * 0.082, 1.80, -0.198), Vector3(0.027, 0.018, 0.012), inner)
+		_add_dara_box("Brow_%s" % side, Vector3(side * 0.082, 1.842, -0.195), Vector3(0.075, 0.014, 0.018), hair)
+	_add_dara_box("Scar_RightEye", Vector3(0.145, 1.82, -0.198), Vector3(0.105, 0.012, 0.009), scar)
+	_add_dara_box("Scar_Cheek", Vector3(0.13, 1.735, -0.193), Vector3(0.09, 0.01, 0.009), scar)
+	_add_dara_box("Mouth", Vector3(0.0, 1.705, -0.202), Vector3(0.07, 0.009, 0.008), scar)
+	for side in [-1.0, 1.0]:
+		var suffix := "-1.0" if side < 0.0 else "1.0"
+		_add_dara_capsule("Shoulder_%s" % side, Vector3(side * 0.39, 1.42, 0.0), 0.18, 0.34, silver)
+		_add_dara_capsule("UpperArm_%s" % side, Vector3(side * 0.43, 1.12, 0.0), 0.125, 0.49, silver)
+		_add_dara_capsule("Forearm_%s" % side, Vector3(side * 0.46, 0.78, -0.025), 0.115, 0.39, silver)
+		_add_dara_box("Cuff_%s" % side, Vector3(side * 0.46, 0.63, -0.025), Vector3(0.22, 0.10, 0.20), silver_dark)
+		_add_dara_capsule("Thigh_%s" % side, Vector3(side * 0.17, 0.48, 0.0), 0.16, 0.52, trouser)
+		_add_dara_capsule("Shin_%s" % side, Vector3(side * 0.17, 0.16, -0.025), 0.115, 0.38, trouser)
+		_add_dara_box("Boot_%s" % side, Vector3(side * 0.17, 0.055, -0.09), Vector3(0.25, 0.13, 0.38), shoe)
 	_dara_visual_nodes["TorsoArmor"] = get_node_or_null("TorsoArmor")
 	_dara_visual_nodes["Head"] = _create_visual_joint("Head", Vector3(0.0, 1.78, 0.0))
-	var head_pivot := _dara_visual_nodes["Head"] as Node3D
-	if head_pivot != null:
-		for face_part in ["FacePlate", "Visor", "Eye_-1.0", "Eye_1.0", "Brow_-1.0", "Brow_1.0", "JawSeam", "CheekLight_L", "CheekLight_R"]:
-			var feature := get_node_or_null(face_part) as Node3D
-			if feature != null:
-				feature.reparent(head_pivot, true)
 	for side in [-1.0, 1.0]:
 		var suffix := "-1.0" if side < 0.0 else "1.0"
 		_dara_visual_nodes["Shoulder_%s" % suffix] = _create_visual_joint("Shoulder_%s" % suffix, Vector3(side * 0.39, 1.42, 0.0))
