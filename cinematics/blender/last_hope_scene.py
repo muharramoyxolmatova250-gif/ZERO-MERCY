@@ -4,7 +4,9 @@ from math import sin, cos, pi
 bpy.ops.object.select_all(action='SELECT'); bpy.ops.object.delete(use_global=False)
 def mat(name,c,metal=0,rough=.5,em=None,strength=0):
  m=bpy.data.materials.new(name); m.diffuse_color=(*c,1); m.use_nodes=True; p=m.node_tree.nodes.get("Principled BSDF"); p.inputs["Base Color"].default_value=(*c,1); p.inputs["Metallic"].default_value=metal; p.inputs["Roughness"].default_value=rough
- if em: p.inputs["Emission Color"].default_value=(*em,1); p.inputs["Emission Strength"].default_value=strength
+ if em:
+  key="Emission Color" if "Emission Color" in p.inputs else "Emission"
+  p.inputs[key].default_value=(*em,1); p.inputs["Emission Strength"].default_value=strength
  return m
 asphalt=mat("Wet graphite asphalt",(.018,.025,.04),.35,.22); black=mat("Dara black trousers",(.008,.012,.02),.05,.72); white=mat("Dara white coat",(.78,.82,.86),.05,.38); hoodmat=mat("White hood fabric",(.92,.94,.96),0,.65); hair=mat("Silver white hair",(.72,.78,.86),.25,.3); skin=mat("Skin",(.48,.31,.25),0,.65); cyan=mat("Cyan neon",(.01,.22,.32),.25,.22,(.01,.45,.8),4); mag=mat("Magenta neon",(.35,.015,.18),.2,.25,(.9,.01,.22),3); win=mat("Lit windows",(.22,.35,.48),.15,.25,(.18,.48,.8),1.8); dark=mat("Building shell",(.025,.04,.065),.35,.38)
 def cube(n,l,s,m,b=0):
@@ -51,7 +53,10 @@ bpy.ops.object.camera_add(location=(4.8,-10.5,3.2)); cam=bpy.context.object; cam
 def aim(f,loc,target):
  cam.location=loc; cam.rotation_euler=(Vector(target)-cam.location).to_track_quat('-Z','Y').to_euler(); cam.keyframe_insert(data_path="location",frame=f); cam.keyframe_insert(data_path="rotation_euler",frame=f)
 aim(1,(5.8,-11.8,3.1),(0,0,1.55)); aim(120,(2.9,-7.5,2.75),(0,0,2.0)); cam.data.lens=42; bpy.context.scene.camera=cam
-scene=bpy.context.scene; scene.render.engine='BLENDER_EEVEE_NEXT'; scene.eevee.taa_render_samples=32; scene.render.resolution_x=int(os.environ.get("RES_X","960")); scene.render.resolution_y=int(os.environ.get("RES_Y","540")); scene.render.resolution_percentage=100; scene.render.fps=24; scene.frame_start=1; scene.frame_end=int(os.environ.get("FRAME_END","120")); scene.view_settings.view_transform='AgX'
+scene=bpy.context.scene
+engines=bpy.types.RenderSettings.bl_rna.properties["engine"].enum_items.keys()
+scene.render.engine="BLENDER_EEVEE_NEXT" if "BLENDER_EEVEE_NEXT" in engines else "BLENDER_EEVEE"
+scene.eevee.taa_render_samples=32; scene.render.resolution_x=int(os.environ.get("RES_X","960")); scene.render.resolution_y=int(os.environ.get("RES_Y","540")); scene.render.resolution_percentage=100; scene.render.fps=24; scene.frame_start=1; scene.frame_end=int(os.environ.get("FRAME_END","120")); scene.view_settings.view_transform='AgX'
 scene.use_nodes=True; nodes=scene.node_tree.nodes; links=scene.node_tree.links; nodes.clear(); rl=nodes.new("CompositorNodeRLayers"); glow=nodes.new("CompositorNodeGlare"); glow.glare_type='FOG_GLOW'; glow.threshold=1.4; glow.quality='MEDIUM'; comp=nodes.new("CompositorNodeComposite"); links.new(rl.outputs["Image"],glow.inputs["Image"]); links.new(glow.outputs["Image"],comp.inputs["Image"])
 scene.render.image_settings.file_format='PNG'; scene.render.filepath=os.environ.get("FRAME_DIR","/tmp/zm_frames/")+"frame_"; scene.frame_set(1); os.makedirs(os.path.dirname(scene.render.filepath),exist_ok=True)
 bpy.ops.wm.save_as_mainfile(filepath=os.environ.get("BLEND_OUT","/tmp/zero_mercy_last_hope.blend")); bpy.ops.render.render(animation=True)
