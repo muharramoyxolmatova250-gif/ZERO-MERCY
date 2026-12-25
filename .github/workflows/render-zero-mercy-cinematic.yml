@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       frame_end:
-        description: "Preview length in frames (24 fps)"
+        description: "Preview length in frames (24 fps; rendered in parallel chunks)"
         required: true
         default: "120"
       resolution:
@@ -23,33 +23,93 @@ permissions:
 
 jobs:
   render:
+    name: Render frames ${{ matrix.frame_start }}-${{ matrix.frame_end }}
     runs-on: ubuntu-24.04
     timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        include:
+          - chunk: 1
+            frame_start: 1
+            frame_end: 20
+          - chunk: 2
+            frame_start: 21
+            frame_end: 40
+          - chunk: 3
+            frame_start: 41
+            frame_end: 60
+          - chunk: 4
+            frame_start: 61
+            frame_end: 80
+          - chunk: 5
+            frame_start: 81
+            frame_end: 100
+          - chunk: 6
+            frame_start: 101
+            frame_end: 120
     steps:
       - uses: actions/checkout@v4
-      - name: Install Blender and FFmpeg
+      - name: Install Blender
         run: |
           sudo apt-get update
-          sudo apt-get install -y blender ffmpeg libegl1 libgl1 libgles2
+          sudo apt-get install -y blender libegl1 libgl1 libgles2
           blender --version
-          ffmpeg -version | head -n 1
-      - name: Render Blender scene
+      - name: Render assigned frame range
         env:
-          FRAME_END: ${{ github.event.inputs.frame_end || '120' }}
+          FRAME_START: ${{ matrix.frame_start }}
+          FRAME_END: ${{ matrix.frame_end }}
           RESOLUTION: ${{ github.event.inputs.resolution || '1280x720' }}
         run: |
           mkdir -p output/frames
           RES_X=$(echo "$RESOLUTION" | cut -d'x' -f1)
           RES_Y=$(echo "$RESOLUTION" | cut -d'x' -f2)
-          FRAME_DIR="$PWD/output/frames/" BLEND_OUT="$PWD/output/zero_mercy_last_hope.blend" RES_X="$RES_X" RES_Y="$RES_Y" FRAME_END="$FRAME_END" \
+          FRAME_DIR="$PWD/output/frames/" BLEND_OUT="$PWD/output/zero_mercy_last_hope.blend" RES_X="$RES_X" RES_Y="$RES_Y" \
             blender -b -t 2 --python cinematics/blender/last_hope_scene.py
+      - name: Upload rendered frame chunk
+        uses: actions/upload-artifact@v4
+        with:
+          name: zero-mercy-frames-${{ matrix.chunk }}
+          path: output/frames/frame_*.png
+          if-no-files-found: error
+          retention-days: 14
+      - name: Upload Blender scene file
+        if: matrix.chunk == 1
+        uses: actions/upload-artifact@v4
+        with:
+          name: zero-mercy-blend
+          path: output/zero_mercy_last_hope.blend
+          if-no-files-found: error
+          retention-days: 14
+
+  encode:
+    name: Assemble final cinematic
+    runs-on: ubuntu-24.04
+    needs: render
+    timeout-minutes: 20
+    steps:
+      - name: Download all rendered frame chunks
+        uses: actions/download-artifact@v4
+        with:
+          pattern: zero-mercy-frames-*
+          merge-multiple: true
+          path: output/frames
+      - name: Download Blender scene
+        uses: actions/download-artifact@v4
+        with:
+          name: zero-mercy-blend
+          path: output
       - name: Encode MP4
         run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          test "$(find output/frames -name 'frame_*.png' | wc -l)" -eq 120
           ffmpeg -y -framerate 24 -i output/frames/frame_%04d.png \
-            -c:v libx264 -preset medium -crf 20 -pix_fmt yuv420p \
+            -c:v libx264 -preset medium -crf 18 -pix_fmt yuv420p \
             -movflags +faststart output/ZERO_MERCY_The_Last_Hope_preview.mp4
           ffprobe -v error -show_entries format=duration,size -of default=noprint_wrappers=1 output/ZERO_MERCY_The_Last_Hope_preview.mp4
-      - name: Upload cinematic files
+      - name: Upload final cinematic
         uses: actions/upload-artifact@v4
         with:
           name: ZERO-MERCY-The-Last-Hope-Cinematic
