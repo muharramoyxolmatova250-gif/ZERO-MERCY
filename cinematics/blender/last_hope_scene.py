@@ -460,6 +460,7 @@ for _side,_label in ((-1,"L"),(1,"R")):
     _bone("hand."+_label,(_side*.22,-.49,.53),(_side*.18,-.59,.27),"forearm."+_label)
     _bone("thigh."+_label,(_side*.285,.16,.92),(_side*.285,-.02,.39),"pelvis")
     _bone("shin."+_label,(_side*.285,-.02,.39),(_side*.285,.65,.18),"thigh."+_label)
+    _bone("foot."+_label,(_side*.285,.65,.18),(_side*.285,1.03,.14),"shin."+_label)
 bpy.ops.object.mode_set(mode='OBJECT')
 _rig.show_in_front=True
 _rig.data.display_type='STICK'
@@ -467,32 +468,51 @@ _rig.data.display_type='STICK'
 def _bind_dara_mesh(ob):
     if ob.type!="MESH" or not ob.name.startswith("Dara |"): return
     name=ob.name.lower()
-    # Pick anatomical chain; distribute torso weights smoothly across spine levels.
+    center_x=sum((ob.matrix_world @ v.co).x for v in ob.data.vertices)/max(1,len(ob.data.vertices))
+    side="L" if center_x<0 else "R"
+    groups={}
+    def get_group(bn):
+        if bn not in groups: groups[bn]=ob.vertex_groups.new(name=bn)
+        return groups[bn]
+    # Side-aware weights prevent left/right limbs from being driven by one bone.
     if "head" in name or "hood" in name or "hair" in name or "eyelid" in name or "cheek" in name or "nose" in name:
-        bone="head"
-    elif "neck" in name: bone="neck"
-    elif "finger" in name or "hand" in name: bone="hand.L" if ".L" in name else "hand.R"
+        get_group("head")
+        for v in ob.data.vertices: groups["head"].add([v.index],1.0,'REPLACE')
+    elif "neck" in name:
+        get_group("neck")
+        for v in ob.data.vertices: groups["neck"].add([v.index],1.0,'REPLACE')
+    elif "finger" in name or "hand" in name:
+        get_group("hand."+side)
+        for v in ob.data.vertices: groups["hand."+side].add([v.index],1.0,'REPLACE')
     elif "sleeve" in name:
-        side="L" if "(-1" in name or "L" in name else "R"
-        bone="upper_arm."+side
-    elif "trouser" in name or "shoe" in name or "leg" in name:
-        side="L" if "L" in name else "R"
-        bone="thigh."+side if "upper" in name else "shin."+side
-    else:
-        bone="spine"
-    group=ob.vertex_groups.new(name=bone)
-    # Full surface assignment gives stable, predictable deformation. Torso uses
-    # vertical blending to preserve a soft breathing arc instead of a rigid block.
-    for v in ob.data.vertices:
-        z=(ob.matrix_world @ v.co).z
-        if "torso" in name or "coat side panel" in name:
+        get_group("upper_arm."+side); get_group("forearm."+side)
+        for v in ob.data.vertices:
+            z=(ob.matrix_world @ v.co).z
+            w=max(0,min(1,(z-.72)/.42))
+            if w>0: groups["upper_arm."+side].add([v.index],w,'REPLACE')
+            if w<1: groups["forearm."+side].add([v.index],1-w,'REPLACE')
+    elif "trouser" in name:
+        get_group("thigh."+side); get_group("shin."+side)
+        for v in ob.data.vertices:
+            z=(ob.matrix_world @ v.co).z
+            w=max(0,min(1,(z-.30)/.40))
+            if w>0: groups["thigh."+side].add([v.index],w,'REPLACE')
+            if w<1: groups["shin."+side].add([v.index],1-w,'REPLACE')
+    elif "shoe" in name:
+        get_group("foot."+side)
+        for v in ob.data.vertices: groups["foot."+side].add([v.index],1.0,'REPLACE')
+    elif "torso" in name or "coat side panel" in name:
+        get_group("pelvis"); get_group("spine"); get_group("chest")
+        for v in ob.data.vertices:
+            z=(ob.matrix_world @ v.co).z
             pelvis_w=max(0,min(1,(1.18-z)*2.8))
             chest_w=max(0,min(1,(z-1.05)*2.5))
             spine_w=max(.05,1-pelvis_w-chest_w)
             for bn,w in (("pelvis",pelvis_w),("spine",spine_w),("chest",chest_w)):
-                if w>.001: ob.vertex_groups.get(bn).add([v.index],w,'REPLACE') if ob.vertex_groups.get(bn) else ob.vertex_groups.new(name=bn).add([v.index],w,'REPLACE')
-        else:
-            group.add([v.index],1.0,'REPLACE')
+                if w>.001: groups[bn].add([v.index],w,'REPLACE')
+    else:
+        get_group("spine")
+        for v in ob.data.vertices: groups["spine"].add([v.index],1.0,'REPLACE')
     mod=ob.modifiers.new("Dara skeletal deformation","ARMATURE"); mod.object=_rig
     mod.use_vertex_groups=True
 
