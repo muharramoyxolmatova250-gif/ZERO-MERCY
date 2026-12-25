@@ -253,6 +253,189 @@ for side in (-1,1):
     add_sign_text("N E O  /  09",(side*7.62,-3.5,7.45),.28,hoodmat)
     add_sign_text("TRANSIT  //  04",(side*7.62,10.0,9.22),.20,cyan)
 
+
+# ---- DARA: replace primitive stand-in with continuous sculpted character meshes ----
+# The earlier block is retained as scene history, but its primitive character pieces
+# are removed here. The replacement is built from dense quad surface meshes.
+_hero_prefixes = (
+    "Black trouser", "Kneeling knee", "White shoe", "Dara forward-bent coat",
+    "Long white coat hem", "Fallen white sleeve", "White gloved hand", "Neck",
+    "Dara bowed head", "Pulled forward white hood", "White hood crown",
+    "Deep hood shadow", "Silver white hair", "Sculpted coat lapel", "Sleeve cuff",
+    "Glove finger", "Coat seam", "Knee reinforced panel", "White shoe sole",
+    "Shoe lace", "Hood face opening", "Coat shoulder yoke", "Shoulder utility tab",
+    "Coat magnetic clasp", "Sleeve wrist interface", "Wrist interface cyan",
+    "Coat luminous piping", "Dara partially visible eye", "Dara iris", "Dara pupil",
+    "Dara lowered eyebrow", "Dara cheek plane", "Dara nose", "Dara upper lip",
+    "Dara lower lip", "Dara ear", "Ear inner shadow", "Layered silver hair lock",
+    "Sleeve fabric fold", "Coat hem stitch", "Tailored hood reinforced rim",
+    "Shoulder armor insert", "Shoulder micro status light", "Boot ankle reinforcement",
+    "Trouser knee stitch",
+)
+for _obj in list(bpy.data.objects):
+    if _obj.name.startswith(_hero_prefixes):
+        bpy.data.objects.remove(_obj, do_unlink=True)
+
+def _smooth_mesh_object(name, verts, faces, material, subdiv=1):
+    mesh=bpy.data.meshes.new(name+"_quad_surface")
+    mesh.from_pydata(verts,[],faces); mesh.materials.append(material); mesh.update()
+    ob=bpy.data.objects.new(name,mesh); bpy.context.collection.objects.link(ob)
+    for poly in mesh.polygons: poly.use_smooth=True
+    if subdiv:
+        mod=ob.modifiers.new("Sculpt surface refinement","SUBSURF")
+        mod.levels=subdiv; mod.render_levels=subdiv
+    return ob
+
+def _loft_character(name, control, material, sides=40, steps=5, subdiv=1):
+    # Smooth interpolated centerline with elliptical cross-sections creates a
+    # continuous anatomical/cloth surface rather than stacked geometric primitives.
+    samples=[]
+    for i in range(len(control)-1):
+        p0=control[max(0,i-1)]; p1=control[i]; p2=control[i+1]; p3=control[min(len(control)-1,i+2)]
+        for j in range(steps):
+            t=j/steps; t2=t*t; t3=t2*t
+            vals=[]
+            for k in range(5):
+                vals.append(.5*((2*p1[k])+(-p0[k]+p2[k])*t+(2*p0[k]-5*p1[k]+4*p2[k]-p3[k])*t2+(-p0[k]+3*p1[k]-3*p2[k]+p3[k])*t3))
+            samples.append(vals)
+    samples.append(list(control[-1]))
+    verts=[]; faces=[]
+    for i,s in enumerate(samples):
+        prev=Vector(samples[max(0,i-1)][:3]); nxt=Vector(samples[min(len(samples)-1,i+1)][:3])
+        tangent=(nxt-prev).normalized()
+        ref=Vector((0,1,0))
+        if abs(tangent.dot(ref))>.92: ref=Vector((1,0,0))
+        axis_a=tangent.cross(ref).normalized()
+        axis_b=tangent.cross(axis_a).normalized()
+        center=Vector(s[:3]); rx=max(.002,s[3]); ry=max(.002,s[4])
+        for q in range(sides):
+            ang=2*pi*q/sides
+            point=center+axis_a*(rx*cos(ang))+axis_b*(ry*sin(ang))
+            verts.append(tuple(point))
+    for i in range(len(samples)-1):
+        for q in range(sides):
+            a=i*sides+q; b=i*sides+(q+1)%sides
+            faces.append((a,b,b+sides,a+sides))
+    faces.append(tuple(range(sides-1,-1,-1)))
+    faces.append(tuple((len(samples)-1)*sides+q for q in range(sides)))
+    return _smooth_mesh_object(name,verts,faces,material,subdiv)
+
+def _sculpted_head(name, center, scale, material, forward=-1):
+    # Dense deformed latitude/longitude surface: narrower jaw, broad temples,
+    # rounded cranium and a gently projected facial plane.
+    seg=64; rings=40; verts=[]; faces=[]
+    cx,cy,cz=center; sx,sy,sz=scale
+    for r in range(rings+1):
+        phi=.001+(pi-.002)*r/rings
+        z=cos(phi); radial=sin(phi)
+        jaw=.82+.18*((z+1)*.5)
+        for q in range(seg):
+            th=2*pi*q/seg
+            x=sx*radial*cos(th)*jaw
+            y=sy*radial*sin(th)
+            # Subtle cheek, brow and chin shaping on the forward-facing half.
+            front=max(0,-sin(th)*forward)
+            cheek=0.025*math.exp(-((z+.12)/.22)**2)*front
+            brow=-.018*math.exp(-((z-.38)/.10)**2)*front
+            y += (cheek+brow)
+            verts.append((cx+x,cy+y,cz+sz*z))
+    for r in range(rings):
+        for q in range(seg):
+            a=r*seg+q; b=r*seg+(q+1)%seg
+            faces.append((a,b,b+seg,a+seg))
+    return _smooth_mesh_object(name,verts,faces,material,1)
+
+# Legs: tapered continuous meshes following the exact kneeling silhouette.
+for _side in (-1,1):
+    _x=_side*.285
+    _loft_character("Dara | continuous tailored trouser leg",[
+        (_x,.18,.91,.205,.245),(_x,.04,.69,.225,.235),
+        (_x,-.035,.40,.205,.205),(_x,.00,.27,.165,.17),
+        (_x,.34,.225,.145,.16),(_x,.70,.18,.135,.15)],black,48,7,2)
+    _loft_character("Dara | sculpted white shoe upper",[
+        (_x,.53,.205,.13,.14),(_x,.68,.19,.19,.25),
+        (_x,.88,.16,.205,.30),(_x,1.06,.14,.17,.22)],hoodmat,48,7,2)
+    _loft_character("Dara | shoe sole profile",[
+        (_x,.48,.075,.14,.16),(_x,.72,.065,.205,.27),
+        (_x,.94,.065,.21,.28),(_x,1.08,.075,.16,.19)],rubber,40,6,1)
+
+# Coat torso: a single shaped shell with a forward-bent spine and tailored waist.
+torso=_loft_character("Dara | continuous sculpted coat torso",[
+    (0,.19,.48,.49,.29),(0,.11,.72,.54,.32),
+    (0,.00,1.02,.55,.34),(0,-.075,1.28,.58,.35),
+    (0,-.10,1.48,.49,.31),(0,-.075,1.60,.36,.27)],white,64,8,2)
+# Long split coat panels flow from the waist to the pavement.
+for _side in (-1,1):
+    _loft_character("Dara | long coat side panel",[
+        (_side*.28,.12,.94,.18,.22),(_side*.38,.15,.70,.19,.20),
+        (_side*.42,.16,.43,.20,.17),(_side*.39,.13,.20,.17,.13)],white,40,7,2)
+# Bent sleeves are tapered, continuous meshes with broad shoulder and wrist transitions.
+for _side in (-1,1):
+    _loft_character("Dara | anatomical coat sleeve",[
+        (_side*.43,-.015,1.48,.205,.22),(_side*.49,-.16,1.25,.19,.19),
+        (_side*.46,-.34,1.02,.155,.16),(_side*.37,-.43,.78,.135,.14),
+        (_side*.22,-.48,.53,.115,.12),(_side*.18,-.50,.39,.105,.105)],hoodmat,48,7,2)
+    _loft_character("Dara | hand and joined fingers",[
+        (_side*.18,-.50,.39,.105,.09),(_side*.18,-.55,.31,.095,.07),
+        (_side*.18,-.60,.255,.075,.055)],skin_light,40,6,2)
+    for _finger in range(4):
+        _fx=_side*.18+(_finger-1.5)*.038
+        _loft_character("Dara | individual sculpted finger",[
+            (_fx,-.59,.27,.021,.024),(_fx,-.625,.235,.019,.022),
+            (_fx,-.64,.205,.014,.017)],skin_light,16,5,1)
+
+# Neck and head are modeled as smooth anatomy; the lowered head remains shaded by hood.
+_loft_character("Dara | neck anatomy",[(0,-.055,1.52,.13,.14),(0,-.12,1.68,.14,.15),(0,-.16,1.79,.15,.15)],skin,40,6,2)
+head=_sculpted_head("Dara | high density sculpted head",(0,-.205,1.96),(.295,.285,.365),skin)
+# Face planes and nose bridge are custom loft meshes, not primitive spheres.
+_loft_character("Dara | nose bridge and tip",[
+    (0,-.455,2.075,.035,.032),(0,-.49,2.015,.043,.04),
+    (0,-.535,1.955,.052,.047),(0,-.548,1.93,.038,.035)],skin_light,32,6,2)
+for _side in (-1,1):
+    _loft_character("Dara | subtle cheek contour",[
+        (_side*.13,-.445,1.99,.075,.045),(_side*.19,-.445,1.94,.082,.048),
+        (_side*.18,-.43,1.90,.055,.035)],skin_light,32,5,1)
+    _loft_character("Dara | lowered eyelid",[
+        (_side*.065,-.472,2.055,.045,.016),(_side*.12,-.475,2.05,.052,.018),
+        (_side*.17,-.46,2.055,.035,.014)],skin_shadow,24,5,1)
+
+# Hood shell: dense smooth surface with a deep face opening and layered cloth thickness.
+hood_outer=mat("Dara hood | rain-shedding white technical fabric",(.88,.91,.94),0,.48)
+hood_inner=mat("Dara hood | dark inner lining",(.075,.09,.12),.02,.82)
+_hood=_sculpted_head("Dara | sculpted oversized hood shell",(0,-.105,2.105),(.405,.385,.43),hood_outer)
+_hood.scale=(1.10,1.08,1.06)
+# Hood brow projects forward, hiding most of the face while preserving the silhouette.
+_loft_character("Dara | structured hood brow",[
+    (0,-.43,2.20,.31,.105),(0,-.48,2.16,.35,.09),
+    (0,-.50,2.105,.33,.075)],hood_outer,48,6,2)
+# Separate layered locks create fine silver-white hair beneath the hood.
+for _i in range(25):
+    _x=-.255+_i*.021
+    _z=2.275-abs(_i-12)*.003
+    curve_line("Dara | individual silver-white hair strand",[
+        (_x,-.22,_z),(_x*.96,-.34,_z-.045),(_x*.82,-.435,2.12-(_i%5)*.012)],hair,.008+(_i%3)*.0015)
+# Tailoring details follow the new sculpted silhouette.
+for _side in (-1,1):
+    curve_line("Dara | coat seam",[
+        (_side*.48,-.18,1.49),(_side*.54,-.24,1.14),
+        (_side*.50,-.21,.77),(_side*.42,-.06,.43)],seam,.009)
+    for _k in range(5):
+        _z=.80+_k*.105
+        curve_line("Dara | sleeve cloth compression fold",[
+            (_side*.40,-.40,_z),(_side*.49,-.43,_z+.035),
+            (_side*.54,-.37,_z+.055)],foldmat,.009)
+# Fine textile displacement for close-up cloth and skin response.
+for _m in (white,hoodmat,hood_outer,black):
+    _bsdf=_m.node_tree.nodes.get("Principled BSDF")
+    if _bsdf and not any(n.bl_idname=="ShaderNodeBump" for n in _m.node_tree.nodes):
+        _noise=_m.node_tree.nodes.new("ShaderNodeTexNoise"); _noise.inputs["Scale"].default_value=95
+        _noise.inputs["Detail"].default_value=4
+        _bump=_m.node_tree.nodes.new("ShaderNodeBump"); _bump.inputs["Strength"].default_value=.12
+        _bump.inputs["Distance"].default_value=.018
+        _m.node_tree.links.new(_noise.outputs["Fac"],_bump.inputs["Height"])
+        _m.node_tree.links.new(_bump.outputs["Normal"],_bsdf.inputs["Normal"])
+print("DARA_SCULPT_MESH_PASS_COMPLETE", len([o for o in bpy.data.objects if o.name.startswith("Dara |")]), "custom character mesh parts")
+
 world=bpy.context.scene.world or bpy.data.worlds.new("Night atmosphere"); bpy.context.scene.world=world; world.use_nodes=True; world.node_tree.nodes["Background"].inputs[0].default_value=(.008,.014,.03,1); world.node_tree.nodes["Background"].inputs[1].default_value=.28
 def area(n,loc,power,color,size,target):
  bpy.ops.object.light_add(type='AREA',location=loc); l=bpy.context.object; l.name=n; l.data.energy=power; l.data.color=color; l.data.shape='DISK'; l.data.size=size; l.rotation_euler=(Vector(target)-l.location).to_track_quat('-Z','Y').to_euler()
