@@ -509,7 +509,7 @@ def _bind_dara_mesh(ob):
         if bn not in groups: groups[bn]=ob.vertex_groups.new(name=bn)
         return groups[bn]
     # Side-aware weights prevent left/right limbs from being driven by one bone.
-    if "head" in name or "hood" in name or "hair" in name or "eyelid" in name or "cheek" in name or "nose" in name:
+    if "head" in name or "hood" in name or "hair" in name or "eyelid" in name or "eye" in name or "brow" in name or "ear" in name or "cheek" in name or "nose" in name:
         get_group("head")
         for v in ob.data.vertices: groups["head"].add([v.index],1.0,'REPLACE')
     elif "neck" in name:
