@@ -12,7 +12,7 @@ on:
         required: true
         type: choice
         options: ["960x540", "1280x720"]
-        default: "960x540"
+        default: "1280x720"
   push:
     paths:
       - "cinematics/**"
@@ -36,7 +36,7 @@ jobs:
       - name: Render Blender scene
         env:
           FRAME_END: ${{ github.event.inputs.frame_end || '120' }}
-          RESOLUTION: ${{ github.event.inputs.resolution || '960x540' }}
+          RESOLUTION: ${{ github.event.inputs.resolution || '1280x720' }}
         run: |
           mkdir -p output/frames
           RES_X=$(echo "$RESOLUTION" | cut -d'x' -f1)
