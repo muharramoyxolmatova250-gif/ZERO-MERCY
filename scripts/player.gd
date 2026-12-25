@@ -97,77 +97,76 @@ func _exit_tree() -> void:
 
 
 func _build_dara_visual() -> void:
-	# ZERO MERCY hero look: faithful Modulo-era Yuji-inspired silhouette.
-	# Keep the character name/story as Dara; replace the old cyber-armor proxy
-	# with the silver hooded jacket, relaxed pink hair and facial scars.
+	# Original ZERO MERCY hero identity: all-white raised hood, shadowed face,
+	# and a distinctive frost-silver swept-back cut. No borrowed character marks.
 	var old_body := get_node_or_null("BodyMesh") as MeshInstance3D
 	if old_body != null:
 		old_body.visible = false
 	var skin := StandardMaterial3D.new()
-	skin.albedo_color = Color(0.82, 0.57, 0.43)
-	skin.roughness = 0.82
+	skin.albedo_color = Color(0.62, 0.48, 0.39)
+	skin.roughness = 0.9
 	var hair := StandardMaterial3D.new()
-	hair.albedo_color = Color(0.66, 0.31, 0.34)
-	hair.roughness = 0.72
-	var silver := StandardMaterial3D.new()
-	silver.albedo_color = Color(0.68, 0.72, 0.76)
-	silver.metallic = 0.42
-	silver.roughness = 0.28
-	silver.clearcoat_enabled = true
-	silver.clearcoat = 0.55
-	var silver_dark := StandardMaterial3D.new()
-	silver_dark.albedo_color = Color(0.32, 0.36, 0.41)
-	silver_dark.metallic = 0.28
-	silver_dark.roughness = 0.42
-	var inner := StandardMaterial3D.new()
-	inner.albedo_color = Color(0.12, 0.13, 0.17)
-	inner.roughness = 0.88
-	var trouser := StandardMaterial3D.new()
-	trouser.albedo_color = Color(0.10, 0.12, 0.16)
-	trouser.roughness = 0.86
-	var shoe := StandardMaterial3D.new()
-	shoe.albedo_color = Color(0.075, 0.085, 0.10)
-	shoe.roughness = 0.72
-	var scar := StandardMaterial3D.new()
-	scar.albedo_color = Color(0.34, 0.12, 0.13)
-	# Hood and neck opening: hood stays raised as in Yuji's Modulo appearances.
-	_add_dara_sphere("HoodBack", Vector3(0.0, 1.68, 0.105), Vector3(0.34, 0.39, 0.22), silver_dark)
-	_add_dara_capsule("TorsoArmor", Vector3(0.0, 1.05, 0.0), 0.34, 0.78, silver)
-	_add_dara_capsule("HoodieInner", Vector3(0.0, 1.49, 0.0), 0.20, 0.30, inner)
-	_add_dara_box("JacketFront", Vector3(0.0, 1.16, -0.285), Vector3(0.47, 0.55, 0.07), silver)
-	_add_dara_box("JacketZip", Vector3(0.0, 1.15, -0.326), Vector3(0.012, 0.52, 0.012), silver_dark)
-	_add_dara_box("HoodDrawstring_L", Vector3(-0.075, 1.47, -0.25), Vector3(0.012, 0.22, 0.012), silver_dark)
-	_add_dara_box("HoodDrawstring_R", Vector3(0.075, 1.47, -0.25), Vector3(0.012, 0.22, 0.012), silver_dark)
-	_add_dara_capsule("Neck", Vector3(0.0, 1.55, 0.0), 0.105, 0.2, skin)
-	_add_dara_sphere("Head", Vector3(0.0, 1.78, 0.0), Vector3(0.225, 0.285, 0.205), skin)
-	# Soft, slightly longer salmon-pink hair with a relaxed, broken fringe.
-	_add_dara_sphere("HairCap", Vector3(0.0, 1.98, 0.015), Vector3(0.245, 0.16, 0.225), hair)
-	for i in range(7):
-		var x := -0.17 + float(i) * 0.056
-		_add_dara_capsule("HairFringe_%02d" % i, Vector3(x, 1.91 - absf(x) * 0.10, -0.16), 0.045, 0.17, hair)
+	hair.albedo_color = Color(0.78, 0.82, 0.86)
+	hair.metallic = 0.12
+	hair.roughness = 0.58
+	var white_fabric := StandardMaterial3D.new()
+	white_fabric.albedo_color = Color(0.91, 0.93, 0.95)
+	white_fabric.roughness = 0.72
+	white_fabric.clearcoat_enabled = true
+	white_fabric.clearcoat = 0.18
+	var white_hard := StandardMaterial3D.new()
+	white_hard.albedo_color = Color(0.76, 0.80, 0.84)
+	white_hard.metallic = 0.28
+	white_hard.roughness = 0.32
+	var hood_shadow := StandardMaterial3D.new()
+	hood_shadow.albedo_color = Color(0.075, 0.09, 0.12)
+	hood_shadow.roughness = 0.95
+	var seam := StandardMaterial3D.new()
+	seam.albedo_color = Color(0.48, 0.54, 0.60)
+	seam.roughness = 0.6
+	var eye_mat := StandardMaterial3D.new()
+	eye_mat.albedo_color = Color(0.10, 0.16, 0.20)
+	eye_mat.roughness = 0.3
+	# Oversized raised hood: rear shell, cheek-side panels and deep front brim.
+	_add_dara_sphere("HoodBack", Vector3(0.0, 1.78, 0.105), Vector3(0.34, 0.39, 0.25), white_hard)
+	_add_dara_box("HoodSide_L", Vector3(-0.235, 1.79, -0.015), Vector3(0.105, 0.43, 0.29), white_fabric)
+	_add_dara_box("HoodSide_R", Vector3(0.235, 1.79, -0.015), Vector3(0.105, 0.43, 0.29), white_fabric)
+	_add_dara_box("HoodFrontBrim", Vector3(0.0, 2.005, -0.115), Vector3(0.47, 0.105, 0.27), white_hard)
+	_add_dara_box("HoodOpeningShadow", Vector3(0.0, 1.835, -0.145), Vector3(0.34, 0.235, 0.025), hood_shadow)
+	_add_dara_capsule("TorsoArmor", Vector3(0.0, 1.05, 0.0), 0.35, 0.80, white_fabric)
+	_add_dara_capsule("HoodieInner", Vector3(0.0, 1.49, 0.0), 0.20, 0.30, white_fabric)
+	_add_dara_box("JacketFront", Vector3(0.0, 1.16, -0.285), Vector3(0.49, 0.57, 0.075), white_fabric)
+	_add_dara_box("JacketZip", Vector3(0.0, 1.15, -0.326), Vector3(0.012, 0.52, 0.012), seam)
+	_add_dara_box("HoodDrawstring_L", Vector3(-0.085, 1.48, -0.255), Vector3(0.012, 0.20, 0.012), white_hard)
+	_add_dara_box("HoodDrawstring_R", Vector3(0.085, 1.48, -0.255), Vector3(0.012, 0.20, 0.012), white_hard)
+	_add_dara_capsule("Neck", Vector3(0.0, 1.55, 0.035), 0.105, 0.20, skin)
+	_add_dara_sphere("Head", Vector3(0.0, 1.78, 0.045), Vector3(0.215, 0.275, 0.19), skin)
+	# Only a little frost-silver hair escapes the hood; asymmetric swept-back tufts.
+	_add_dara_sphere("HairCap", Vector3(0.0, 1.995, 0.09), Vector3(0.205, 0.105, 0.18), hair)
 	for i in range(5):
-		var x := -0.15 + float(i) * 0.075
-		_add_dara_capsule("HairBack_%02d" % i, Vector3(x, 1.91, 0.16), 0.045, 0.20, hair)
+		var x := -0.12 + float(i) * 0.06
+		_add_dara_capsule("HairFringe_%02d" % i, Vector3(x, 1.94 - absf(x) * 0.07, -0.095), 0.027, 0.13, hair)
+	for i in range(4):
+		var x := -0.11 + float(i) * 0.075
+		_add_dara_capsule("HairSweep_%02d" % i, Vector3(x, 2.015, 0.20 + float(i % 2) * 0.035), 0.03, 0.16, hair)
 	for side in [-1.0, 1.0]:
-		_add_dara_sphere("Eye_%s" % side, Vector3(side * 0.082, 1.80, -0.198), Vector3(0.027, 0.018, 0.012), inner)
-		_add_dara_box("Brow_%s" % side, Vector3(side * 0.082, 1.842, -0.195), Vector3(0.075, 0.014, 0.018), hair)
-	_add_dara_box("Scar_RightEye", Vector3(0.145, 1.82, -0.198), Vector3(0.105, 0.012, 0.009), scar)
-	_add_dara_box("Scar_Cheek", Vector3(0.13, 1.735, -0.193), Vector3(0.09, 0.01, 0.009), scar)
-	_add_dara_box("Mouth", Vector3(0.0, 1.705, -0.202), Vector3(0.07, 0.009, 0.008), scar)
+		_add_dara_sphere("Eye_%s" % side, Vector3(side * 0.078, 1.805, -0.147), Vector3(0.022, 0.012, 0.008), eye_mat)
+		_add_dara_box("Brow_%s" % side, Vector3(side * 0.078, 1.832, -0.148), Vector3(0.064, 0.009, 0.008), hair)
+	_add_dara_box("FaceLowerShadow", Vector3(0.0, 1.72, -0.145), Vector3(0.22, 0.105, 0.018), hood_shadow)
+	# White techwear continues without dark trousers or colored footwear.
 	for side in [-1.0, 1.0]:
-		var suffix := "-1.0" if side < 0.0 else "1.0"
-		_add_dara_capsule("Shoulder_%s" % side, Vector3(side * 0.39, 1.42, 0.0), 0.18, 0.34, silver)
-		_add_dara_capsule("UpperArm_%s" % side, Vector3(side * 0.43, 1.12, 0.0), 0.125, 0.49, silver)
-		_add_dara_capsule("Forearm_%s" % side, Vector3(side * 0.46, 0.78, -0.025), 0.115, 0.39, silver)
-		_add_dara_box("Cuff_%s" % side, Vector3(side * 0.46, 0.63, -0.025), Vector3(0.22, 0.10, 0.20), silver_dark)
-		_add_dara_capsule("Thigh_%s" % side, Vector3(side * 0.17, 0.48, 0.0), 0.16, 0.52, trouser)
-		_add_dara_capsule("Shin_%s" % side, Vector3(side * 0.17, 0.16, -0.025), 0.115, 0.38, trouser)
-		_add_dara_box("Boot_%s" % side, Vector3(side * 0.17, 0.055, -0.09), Vector3(0.25, 0.13, 0.38), shoe)
+		_add_dara_capsule("Shoulder_%s" % side, Vector3(side * 0.39, 1.42, 0.0), 0.18, 0.34, white_fabric)
+		_add_dara_capsule("UpperArm_%s" % side, Vector3(side * 0.43, 1.12, 0.0), 0.125, 0.49, white_fabric)
+		_add_dara_capsule("Forearm_%s" % side, Vector3(side * 0.46, 0.78, -0.025), 0.115, 0.39, white_fabric)
+		_add_dara_box("Cuff_%s" % side, Vector3(side * 0.46, 0.63, -0.025), Vector3(0.22, 0.10, 0.20), white_hard)
+		_add_dara_capsule("Thigh_%s" % side, Vector3(side * 0.17, 0.48, 0.0), 0.16, 0.52, white_fabric)
+		_add_dara_capsule("Shin_%s" % side, Vector3(side * 0.17, 0.16, -0.025), 0.115, 0.38, white_fabric)
+		_add_dara_box("Boot_%s" % side, Vector3(side * 0.17, 0.055, -0.09), Vector3(0.25, 0.13, 0.38), white_hard)
 	_dara_visual_nodes["TorsoArmor"] = get_node_or_null("TorsoArmor")
-	_dara_visual_nodes["Head"] = _create_visual_joint("Head", Vector3(0.0, 1.78, 0.0))
+	_dara_visual_nodes["Head"] = _create_visual_joint("Head", Vector3(0.0, 1.78, 0.045))
 	var head_pivot := _dara_visual_nodes["Head"] as Node3D
 	if head_pivot != null:
-		for face_part in ["HairCap", "HairFringe_00", "HairFringe_01", "HairFringe_02", "HairFringe_03", "HairFringe_04", "HairFringe_05", "HairFringe_06", "HairBack_0", "HairBack_1", "HairBack_2", "HairBack_3", "HairBack_4", "Eye_-1.0", "Eye_1.0", "Brow_-1.0", "Brow_1.0", "Scar_RightEye", "Scar_Cheek", "Mouth"]:
+		for face_part in ["HairCap", "HairFringe_00", "HairFringe_01", "HairFringe_02", "HairFringe_03", "HairFringe_04", "HairSweep_0", "HairSweep_1", "HairSweep_2", "HairSweep_3", "Eye_-1.0", "Eye_1.0", "Brow_-1.0", "Brow_1.0", "FaceLowerShadow"]:
 			var feature := get_node_or_null(face_part) as Node3D
 			if feature != null:
 				feature.reparent(head_pivot, true)
