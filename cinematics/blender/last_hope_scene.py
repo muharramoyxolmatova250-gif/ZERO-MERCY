@@ -323,22 +323,30 @@ def _loft_character(name, control, material, sides=40, steps=5, subdiv=1):
 def _sculpted_head(name, center, scale, material, forward=-1):
     # Dense deformed latitude/longitude surface: narrower jaw, broad temples,
     # rounded cranium and a gently projected facial plane.
-    seg=64; rings=40; verts=[]; faces=[]
+    # Dense quad head surface with anatomically shaped jaw, cheekbones,
+    # brow, eye sockets, nose bridge, philtrum and chin. This is a sculpted
+    # procedural base mesh, not a purchased character asset.
+    seg=128; rings=96; verts=[]; faces=[]
     cx,cy,cz=center; sx,sy,sz=scale
     for r in range(rings+1):
         phi=.001+(pi-.002)*r/rings
         z=cos(phi); radial=sin(phi)
-        jaw=.82+.18*((z+1)*.5)
+        jaw=.78+.22*((z+1)*.5)
         for q in range(seg):
             th=2*pi*q/seg
             x=sx*radial*cos(th)*jaw
             y=sy*radial*sin(th)
-            # Subtle cheek, brow and chin shaping on the forward-facing half.
             front=max(0,sin(th)*forward)
-            cheek=0.035*math.exp(-((z+.12)/.22)**2)*front
-            brow=-.018*math.exp(-((z-.38)/.10)**2)*front
-            y -= cheek
-            y += brow
+            # Facial planes are blended smoothly into the cranium.
+            cheek=.040*math.exp(-(((abs(x/sx)-.48)/.22)**2+((z+.10)/.20)**2))*front
+            brow=.026*math.exp(-(((abs(x/sx)-.38)/.25)**2+((z-.31)/.09)**2))*front
+            socket=.018*math.exp(-(((abs(x/sx)-.39)/.22)**2+((z-.20)/.10)**2))*front
+            nose=.072*math.exp(-((x/sx)/.17)**2-((z-.02)/.32)**2)*front
+            tip=.045*math.exp(-((x/sx)/.20)**2-((z+.12)/.10)**2)*front
+            chin=.025*math.exp(-((x/sx)/.42)**2-((z+.62)/.12)**2)*front
+            philtrum=.010*math.exp(-((x/sx)/.12)**2-((z+.34)/.09)**2)*front
+            y -= cheek+brow+nose+tip+chin+philtrum
+            y += socket
             verts.append((cx+x,cy+y,cz+sz*z))
     for r in range(rings):
         for q in range(seg):
@@ -589,6 +597,24 @@ if bpy.app.version >= (4, 2, 0):
 else:
     scene.render.engine = "BLENDER_EEVEE"
 scene.render.resolution_x=int(os.environ.get("RES_X","960")); scene.render.resolution_y=int(os.environ.get("RES_Y","540")); scene.render.resolution_percentage=100; scene.render.fps=24; scene.frame_start=int(os.environ.get("FRAME_START","1")); scene.frame_end=int(os.environ.get("FRAME_END","120")); scene.view_settings.view_transform='AgX'
+
+# Physically softer skin response with fine pore-scale surface breakup.
+_bsdf_skin=skin.node_tree.nodes.get("Principled BSDF")
+if _bsdf_skin:
+    if "Subsurface Weight" in _bsdf_skin.inputs:
+        _bsdf_skin.inputs["Subsurface Weight"].default_value=.12
+    elif "Subsurface" in _bsdf_skin.inputs:
+        _bsdf_skin.inputs["Subsurface"].default_value=.12
+    if "Subsurface Radius" in _bsdf_skin.inputs:
+        _bsdf_skin.inputs["Subsurface Radius"].default_value=(1.0,.42,.22)
+    _skin_noise=skin.node_tree.nodes.new("ShaderNodeTexNoise")
+    _skin_noise.inputs["Scale"].default_value=235
+    _skin_noise.inputs["Detail"].default_value=4.5
+    _skin_bump=skin.node_tree.nodes.new("ShaderNodeBump")
+    _skin_bump.inputs["Strength"].default_value=.085
+    _skin_bump.inputs["Distance"].default_value=.009
+    skin.node_tree.links.new(_skin_noise.outputs["Fac"],_skin_bump.inputs["Height"])
+    skin.node_tree.links.new(_skin_bump.outputs["Normal"],_bsdf_skin.inputs["Normal"])
 
 # ---- High-fidelity Eevee cinematic quality profile ----
 # Keep quality scalable: CI preview uses 1280x720; final renders can override via env.
