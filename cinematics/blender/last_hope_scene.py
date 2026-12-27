@@ -611,8 +611,8 @@ if _bsdf_skin:
     _skin_noise.inputs["Scale"].default_value=235
     _skin_noise.inputs["Detail"].default_value=4.5
     _skin_bump=skin.node_tree.nodes.new("ShaderNodeBump")
-    _skin_bump.inputs["Strength"].default_value=.085
-    _skin_bump.inputs["Distance"].default_value=.009
+    _skin_bump.inputs["Strength"].default_value=.045
+    _skin_bump.inputs["Distance"].default_value=.004
     skin.node_tree.links.new(_skin_noise.outputs["Fac"],_skin_bump.inputs["Height"])
     skin.node_tree.links.new(_skin_bump.outputs["Normal"],_bsdf_skin.inputs["Normal"])
 
@@ -631,6 +631,13 @@ for _mat in (asphalt, white, hoodmat, black, dark):
         _mat.node_tree.links.new(_bump.outputs["Normal"],_bsdf.inputs["Normal"])
 # Filmic-quality camera and render controls.
 scene.render.resolution_percentage=100
+# Cinematic realism pass: tighter portrait framing, richer filmic contrast,
+# finer textile response and less exaggerated skin micro-bump.
+cam.data.lens = 48
+try:
+    scene.view_settings.look = 'AgX - Medium High Contrast'
+except Exception:
+    pass
 scene.render.image_settings.color_mode='RGB'
 scene.render.image_settings.file_format='PNG'
 scene.render.film_transparent=False
@@ -644,7 +651,7 @@ scene.render.use_persistent_data=True
 # Enable supported Eevee quality switches without breaking older Blender builds.
 if hasattr(scene, "eevee"):
     ev=scene.eevee
-    if hasattr(ev,"taa_render_samples"): ev.taa_render_samples=int(os.environ.get("EEVEE_SAMPLES","64"))
+    if hasattr(ev,"taa_render_samples"): ev.taa_render_samples=int(os.environ.get("EEVEE_SAMPLES","128"))
     if hasattr(ev,"taa_samples"): ev.taa_samples=32
     if hasattr(ev,"use_gtao"): ev.use_gtao=True
     if hasattr(ev,"gtao_distance"): ev.gtao_distance=3
