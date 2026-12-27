@@ -36,9 +36,15 @@
       "tile_id_end": 870399,
       "format": "gzip JSON",
       "generation_status": "generated_validated_committed"
+    },
+    {
+      "tile_id_start": 870400,
+      "tile_id_end": 1126399,
+      "format": "gzip JSON",
+      "generation_status": "generated_validated_committed"
     }
   ],
-  "prebuilt_descriptor_count": 870400,
+  "prebuilt_descriptor_count": 1126400,
   "runtime_fallback_for_all_other_global_cells": true,
   "verified_osm_dem_overlay": {
     "osm_cells_with_files": 818,
