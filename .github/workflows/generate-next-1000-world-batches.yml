@@ -1,3 +1,4 @@
+ # workflow trigger refresh
 name: Generate next 1000 ZERO MERCY world batches 2400-3399
 
 on:
@@ -42,10 +43,10 @@ jobs:
           for idx, path in zip(range(2400, 3400), files):
               with gzip.open(path, "rt", encoding="utf-8") as f:
                   obj = json.load(f)
-              assert obj["batch_index"] == idx, path
-              assert len(obj["tiles"]) == 256, path
+              assert obj["batch_index"] == idx
+              assert len(obj["tiles"]) == 256
               ids = [tile["tile_id"] for tile in obj["tiles"]]
-              assert ids == list(range(idx * 256, (idx + 1) * 256)), path
+              assert ids == list(range(idx * 256, (idx + 1) * 256))
               assert all(tile["source"] == "ZERO_MERCY_FICTIONAL_GAME_DATA" for tile in obj["tiles"])
               total += len(ids)
           assert total == 256000, total
@@ -54,7 +55,7 @@ jobs:
               "- Batches: 1,000\n- Tiles: 256,000\n"
               "- Tile IDs: 614,400–870,399\n- Batch size: 256\n"
               "- Format: gzip-compressed JSON\n"
-              "- Provenance: deterministic fictional gameplay descriptors; not real OSM or measured DEM.\n",
+              "- Provenance: fictional gameplay descriptors; not real OSM or measured DEM.\n",
               encoding="utf-8")
           print(f"VALIDATED batches=1000 tiles={total} ids=614400-870399")
           PY
@@ -65,9 +66,9 @@ jobs:
           from pathlib import Path
           p = Path("data/world/playable_map_manifest.json")
           m = json.loads(p.read_text(encoding="utf-8"))
-          ranges = m["prebuilt_descriptor_coverage"]
-          ranges.append({"tile_id_start": 614400, "tile_id_end": 870399,
-                         "format": "gzip JSON", "generation_status": "generated_validated_committed"})
+          m["prebuilt_descriptor_coverage"].append({
+              "tile_id_start": 614400, "tile_id_end": 870399,
+              "format": "gzip JSON", "generation_status": "generated_validated_committed"})
           m["prebuilt_descriptor_count"] = 870400
           p.write_text(json.dumps(m, indent=2) + "\n", encoding="utf-8")
           PY
