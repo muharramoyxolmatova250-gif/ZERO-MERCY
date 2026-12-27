@@ -1,0 +1,81 @@
+name: Generate next 1000 ZERO MERCY world batches 2400-3399
+
+on:
+  push:
+    branches:
+      - global-all-earth-batches
+    paths:
+      - .github/workflows/generate-next-1000-world-batches.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - name: Checkout map branch
+        uses: actions/checkout@v4
+        with:
+          ref: global-all-earth-batches
+          fetch-depth: 0
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Generate 1000 deterministic batches (256,000 tiles)
+        run: |
+          python tools/geodata/build_zero_mercy_full_world.py \
+            --start-batch 2400 --count 1000 \
+            --out data/generated_batches_2400_3399
+      - name: Validate every batch and tile ID
+        run: |
+          python - <<'PY'
+          import gzip, json
+          from pathlib import Path
+          root = Path("data/generated_batches_2400_3399")
+          files = sorted(root.glob("batch_*.json.gz"))
+          assert len(files) == 1000, f"expected 1000, got {len(files)}"
+          total = 0
+          for idx, path in zip(range(2400, 3400), files):
+              with gzip.open(path, "rt", encoding="utf-8") as f:
+                  obj = json.load(f)
+              assert obj["batch_index"] == idx, path
+              assert len(obj["tiles"]) == 256, path
+              ids = [tile["tile_id"] for tile in obj["tiles"]]
+              assert ids == list(range(idx * 256, (idx + 1) * 256)), path
+              assert all(tile["source"] == "ZERO_MERCY_FICTIONAL_GAME_DATA" for tile in obj["tiles"])
+              total += len(ids)
+          assert total == 256000, total
+          (root / "README.md").write_text(
+              "# ZERO MERCY generated world batches 2400–3399\n\n"
+              "- Batches: 1,000\n- Tiles: 256,000\n"
+              "- Tile IDs: 614,400–870,399\n- Batch size: 256\n"
+              "- Format: gzip-compressed JSON\n"
+              "- Provenance: deterministic fictional gameplay descriptors; not real OSM or measured DEM.\n",
+              encoding="utf-8")
+          print(f"VALIDATED batches=1000 tiles={total} ids=614400-870399")
+          PY
+      - name: Extend playable map manifest
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p = Path("data/world/playable_map_manifest.json")
+          m = json.loads(p.read_text(encoding="utf-8"))
+          ranges = m["prebuilt_descriptor_coverage"]
+          ranges.append({"tile_id_start": 614400, "tile_id_end": 870399,
+                         "format": "gzip JSON", "generation_status": "generated_validated_committed"})
+          m["prebuilt_descriptor_count"] = 870400
+          p.write_text(json.dumps(m, indent=2) + "\n", encoding="utf-8")
+          PY
+      - name: Commit generated batches and manifest
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/generated_batches_2400_3399 data/world/playable_map_manifest.json
+          git commit -m "Generate 1000 ZERO MERCY world batches 2400-3399 (256000 tiles)"
+          git pull --rebase origin global-all-earth-batches
+          git push origin HEAD:global-all-earth-batches
