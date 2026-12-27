@@ -11,7 +11,7 @@ on:
         description: "Render resolution"
         required: true
         type: choice
-        options: ["960x540", "1280x720"]
+        options: ["960x540", "1280x720", "1920x1080"]
         default: "1280x720"
   push:
     paths:
@@ -61,6 +61,7 @@ jobs:
           FRAME_START: ${{ matrix.frame_start }}
           FRAME_END: ${{ matrix.frame_end }}
           RESOLUTION: ${{ github.event.inputs.resolution || '1280x720' }}
+          EEVEE_SAMPLES: "128"
         run: |
           mkdir -p output/frames
           RES_X=$(echo "$RESOLUTION" | cut -d'x' -f1)
