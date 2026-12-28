@@ -43,3 +43,5 @@ for batch_id in range(FIRST_BATCH, FIRST_BATCH + BATCH_COUNT):
         with gzip.GzipFile(fileobj=raw, mode="wb", mtime=0, compresslevel=6) as gz:
             gz.write(json.dumps(payload, separators=(",", ":"), ensure_ascii=False).encode("utf-8"))
 print(f"Generated {BATCH_COUNT} gzip batch files; {BATCH_COUNT*TILES_PER_BATCH} procedural tiles.")
+
+# Trigger generation workflow after workflow file registration.
