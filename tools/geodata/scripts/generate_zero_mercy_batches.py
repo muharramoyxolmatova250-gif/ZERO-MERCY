@@ -58,3 +58,5 @@ for batch_id in range(BATCHES):
         with gzip.GzipFile(fileobj=raw, mode="wb", mtime=0, compresslevel=9) as gz:
             gz.write(json.dumps(payload, separators=(",",":"), ensure_ascii=False).encode("utf-8"))
 print(f"Generated {BATCHES} gzip batch files; {BATCHES*TILES_PER_BATCH} procedural tiles.")
+
+# Workflow activation commit.
