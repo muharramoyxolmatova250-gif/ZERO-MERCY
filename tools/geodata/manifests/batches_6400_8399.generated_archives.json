@@ -1,0 +1,71 @@
+{
+  "schema": "zero-mercy-generated-batch-archive-manifest-v1",
+  "range": {
+    "first_batch": 6400,
+    "last_batch": 8399,
+    "batch_count": 2000,
+    "batch_size": 256,
+    "tile_count": 512000,
+    "tile_id_start": 1638400,
+    "tile_id_end": 2150399
+  },
+  "grid": {
+    "columns": 3600,
+    "rows": 1800,
+    "tile_degrees": 0.1
+  },
+  "content": "Actual deterministic procedural tile records: 5x5 synthetic terrain samples, road seeds, building seeds, geographic bounds. Not real OSM or measured DEM.",
+  "storage_note": "Archive files were generated in the assistant working environment. This repository manifest records their names and SHA-256 hashes; the archive binaries themselves are not uploaded in this commit.",
+  "archives": [
+    {
+      "file": "ZERO_MERCY_batches_6400_6599.zip",
+      "size_bytes": 10886024,
+      "sha256": "be8ddd63ffabb80be862378c32520796db7f7e12dc7b7993214ea31bc9d81deb"
+    },
+    {
+      "file": "ZERO_MERCY_batches_6600_6799.zip",
+      "size_bytes": 10917293,
+      "sha256": "d5c852afde55cc49cd960d569be63cb613761d192980b525236d5b51d6dd0a07"
+    },
+    {
+      "file": "ZERO_MERCY_batches_6800_6999.zip",
+      "size_bytes": 10897353,
+      "sha256": "4d14a09ed94930224899c01c0439da3002b04c0de2447effa0414337ce413b98"
+    },
+    {
+      "file": "ZERO_MERCY_batches_7000_7199.zip",
+      "size_bytes": 10881828,
+      "sha256": "edfba4fb66001866319c9c36285146a3095fe21f99ee2b6f8ac053d26ff11f98"
+    },
+    {
+      "file": "ZERO_MERCY_batches_7200_7399.zip",
+      "size_bytes": 10818327,
+      "sha256": "533897cab05e75b39922ba5c10fed34ff2a3b392cf12f11ea17626e7673e9dae"
+    },
+    {
+      "file": "ZERO_MERCY_batches_7400_7599.zip",
+      "size_bytes": 10794795,
+      "sha256": "d000907653ce81a2abc6e55baa812143508c2b72afbec875df62c27f1f2988fa"
+    },
+    {
+      "file": "ZERO_MERCY_batches_7600_7799.zip",
+      "size_bytes": 10779016,
+      "sha256": "103ac31447f45c224f54738d8ae8f08e24fa4dd137843b6ccb6783e4066b3319"
+    },
+    {
+      "file": "ZERO_MERCY_batches_7800_7999.zip",
+      "size_bytes": 10861762,
+      "sha256": "b213fda8d5f21a18c6443fa76414607c3056d05029bd984b0f9af87066db66fa"
+    },
+    {
+      "file": "ZERO_MERCY_batches_8000_8199.zip",
+      "size_bytes": 10883135,
+      "sha256": "1f758e930a3145f9005d0a2c4b70ac11bf8f1cf55dca8d1363ccf179173b6fad"
+    },
+    {
+      "file": "ZERO_MERCY_batches_8200_8399.zip",
+      "size_bytes": 10843984,
+      "sha256": "dabce30a6cfc7770e052ca968b9e744cd39fa5ede39932bfc41f6f345ac39a80"
+    }
+  ]
+}
