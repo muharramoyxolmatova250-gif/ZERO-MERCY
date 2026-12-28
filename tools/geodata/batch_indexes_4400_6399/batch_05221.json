@@ -1,0 +1,1 @@
+{"schema":"zero-mercy-batch-index-v1","batch_index":5221,"tile_count":256,"tile_id_start":1336576,"tile_id_end":1336831,"grid":{"columns":3600,"rows":1800,"tile_degrees":0.1},"seed_rule":"seed=((tile_id+1)*2654435761) mod 2^32","runtime_generator":"tools/geodata/build_procedural_world_tile.py","notice":"Synthetic procedural placeholder; not real OSM or measured DEM."}
