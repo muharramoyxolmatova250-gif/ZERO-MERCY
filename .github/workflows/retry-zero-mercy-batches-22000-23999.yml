@@ -1,0 +1,31 @@
+name: Retry ZERO MERCY batch generation 22000-23999
+on:
+  push:
+    branches: [global-all-earth-batches]
+    paths:
+      - ".github/workflows/retry-zero-mercy-batches-22000-23999.yml"
+permissions:
+  contents: write
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: global-all-earth-batches
+          fetch-depth: 1
+          sparse-checkout: |
+            tools/geodata/scripts/generate_zero_mercy_batches_22000_23999.py
+            .github/workflows
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Generate 2,000 batches
+        run: python tools/geodata/scripts/generate_zero_mercy_batches_22000_23999.py
+      - name: Commit generated batches
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/procedural_tiles/generated_from_zero_22000_23999
+          git commit -m "Add 2,000 ZERO MERCY tile batches 22000-23999"
+          git push origin global-all-earth-batches
