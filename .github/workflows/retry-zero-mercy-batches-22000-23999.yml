@@ -17,6 +17,7 @@ jobs:
           sparse-checkout: |
             tools/geodata/scripts/generate_zero_mercy_batches_22000_23999.py
             .github/workflows
+            data/procedural_tiles/generated_from_zero_22000_23999
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
