@@ -1,0 +1,10 @@
+{
+  "format": "zero-mercy-procedural-tile-batch-manifest-v1",
+  "first_batch": 24000,
+  "last_batch": 25999,
+  "batch_count": 2000,
+  "tiles_per_batch": 256,
+  "tile_count": 512000,
+  "data_kind": "synthetic procedural data; not real OSM or measured DEM",
+  "generator": "tools/geodata/scripts/generate_zero_mercy_batches_24000_25999.py"
+}
