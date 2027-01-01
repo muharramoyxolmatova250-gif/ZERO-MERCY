@@ -1,5 +1,5 @@
 name: Generate ZERO MERCY batches 24000-25999
-# Triggered to publish the generated batch payloads to the repository.
+# Publish the generated batch payloads to the repository.
 on:
   push:
     branches: [main]
